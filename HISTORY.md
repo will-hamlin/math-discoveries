@@ -6,6 +6,8 @@
 
 Completed the [full graph theorem and feasibility test](formal/Zykov/Question.lean). The statement uses mathlib’s graph definitions. The [construction](results/induced-zykov/PROOF.md) now uses a weighted matching argument at low degrees, and the [dense proof](results/induced-zykov/DENSE.md) covers equal and unequal row totals together.
 
+The [illustrated proof](results/induced-zykov/note.pdf) includes a 19-vertex example and a diagram showing how to round two odd circuits. The project passed a [fresh kernel replay](formal/README.md#build-and-audit).
+
 ## 28 December 2026 — Formalizing the realization argument
 
 Added [Lean proofs](formal/) of the cut criteria, integer transportation, half-integral rounding and the distribution of counts to simple graphs. The audit can be run with `python -B verify.py --zykov` after setting up mathlib.

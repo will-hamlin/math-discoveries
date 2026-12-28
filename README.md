@@ -6,10 +6,10 @@ Counterexamples and proofs by [Will Hamlin](https://github.com/will-hamlin) with
 
 ## Results
 
-| # | Problem | Answer | Verification |
-| ---: | :--- | :--- | :---: |
-| 1 | [Must a most reliable edge addition maximize vertex connectivity?](results/vertex-reliability/) | No. On seven vertices the best score is 101/128. The only edge that raises connectivity scores 99/128. | [✅ Lean](lean/Discoveries/Seven.lean) |
-| 2 | [Galvin–Marmorino, Question 6.3. Can we prescribe a balanced union of cliques?](results/induced-zykov/) | Yes. Every feasible triple admits a graph inducing the requested union of cliques. | [✅ Lean](formal/Zykov/Question.lean) |
+| # | Problem | Answer | Note | Verification |
+| ---: | :--- | :--- | :---: | :---: |
+| 1 | [Must a most reliable edge addition maximize vertex connectivity?](results/vertex-reliability/) | No. On seven vertices with ½ survival probability, the best addition succeeds in 101 of 128 cases. The only addition that raises connectivity succeeds in 99. | [PDF](results/vertex-reliability/note.pdf) | [✅ Lean](lean/Discoveries/Seven.lean) |
+| 2 | [Galvin–Marmorino, Question 6.3. Can we prescribe a balanced union of cliques?](results/induced-zykov/) | Yes. Every feasible triple admits a regular graph inducing the requested union of cliques. | [PDF](results/induced-zykov/note.pdf) | [✅ Lean](formal/Zykov/Question.lean) |
 
 A check mark covers the main statement in the [catalogue](CONTENTS.md). Each entry identifies any further conclusions proved on paper. A formal proof establishes the encoded statement. Historical priority and external review are separate questions.
 

@@ -1,6 +1,6 @@
 # A formal answer to Galvin and Marmorino’s Question 6.3
 
-[Main theorem](Zykov/Question.lean) · [Original question](https://arxiv.org/pdf/2410.19959v1#page=28) · [Written proof](../results/induced-zykov/PROOF.md) · [Audit](Audit.lean)
+[Main theorem](Zykov/Question.lean) · [Original question](https://arxiv.org/pdf/2410.19959v1#page=28) · [Written proof](../results/induced-zykov/PROOF.md) · [Illustrated note](../results/induced-zykov/note.pdf) · [Audit](Audit.lean)
 
 **Yes.** The conclusion is an induced subgraph isomorphic to the complement of a Turán graph. In the following statement, every mathematical definition comes from Lean or mathlib.
 
@@ -16,7 +16,7 @@ theorem galvin_marmorino (n d a : ℕ)
         Nonempty (H.induce (S : Set (Fin n)) ≃g (turanGraph s a)ᶜ)
 ```
 
-The input and output graphs may be different. The target has $`s`$ vertices, with $`s=\lfloor n/2\rfloor`$ when $`d\le n/2`$ and $`s=n-d`$ when $`d\ge n/2`$. In [mathlib’s Turán graph](https://github.com/leanprover-community/mathlib4/blob/v4.33.1/Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean#L62-L66), two vertices are adjacent exactly when their indices have different residues modulo $`a`$. In its complement each residue class is a clique. Their sizes differ by at most one. Isomorphism of the **induced** graph checks edges and nonedges.
+The input and output graphs may be different. At order zero the target is empty. Otherwise the target has $`s`$ vertices, with $`s=\lfloor n/2\rfloor`$ when $`d\le n/2`$ and $`s=n-d`$ when $`d\ge n/2`$. In [mathlib’s Turán graph](https://github.com/leanprover-community/mathlib4/blob/v4.33.1/Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean#L62-L66), two vertices are adjacent exactly when their indices have different residues modulo $`a`$. In its complement each residue class is a clique. Their sizes differ by at most one. Isomorphism of the **induced** graph checks edges and nonedges.
 
 The same file proves [`graph_criteria`](Zykov/Question.lean), a numerical characterization of feasible triples for $`1\le d<n`$ and $`1\le a\le s`$. The [matrix statement](Zykov/Main.lean) also gives equality of the constructed graph’s independence number with $`a`$ in that range.
 
@@ -31,6 +31,14 @@ lake env lean Audit.lean
 ```
 
 The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and mathlib to v4.33.1. The first command downloads the imported mathlib modules and their dependencies. A full `lake exe cache get` works too. The [audit](Audit.lean) prints each named theorem’s axiom dependencies. The expected set is a subset of `propext`, `Classical.choice` and `Quot.sound`. After fetching the cache, `python -B verify.py --zykov` from the repository root builds this project and enforces that check.
+
+For an additional check after the build, run the following command from this directory.
+
+```sh
+lake env leanchecker --fresh --verbose Zykov
+```
+
+This replays the project and its imports in a fresh Lean kernel environment. It can take several minutes. The axiom audit above checks the assumptions used by each theorem separately.
 
 ## Where to inspect the proof
 

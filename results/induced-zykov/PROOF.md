@@ -1,6 +1,6 @@
 # A prescribed induced union of cliques in a regular graph
 
-[Overview](README.md) · [Lean theorem](../../formal/Zykov/Question.lean) · [Flow lemma](FLOW.md) · [Dense endpoint](DENSE.md) · [Sources](SOURCES.md)
+[Overview](README.md) · [Complete proof as a PDF](note.pdf) · [Lean theorem](../../formal/Zykov/Question.lean) · [Flow lemma](FLOW.md) · [Dense endpoint](DENSE.md) · [Sources](SOURCES.md)
 
 Let $`Z(s,a)`$ denote the disjoint union of $`a`$ cliques whose sizes differ by at most one and sum to $`s`$. Put
 
@@ -8,7 +8,7 @@ Let $`Z(s,a)`$ denote the disjoint union of $`a`$ cliques whose sizes differ by 
 s=\min\{\lfloor n/2\rfloor,n-d\}, \qquad y=n-s .
 ```
 
-For a simple graph $`G`$, write $`\alpha(G)`$ for the largest size of an independent set. We call $`(n,d,a)`$ **feasible** if some simple $`d`$-regular graph on $`n`$ vertices has $`\alpha(G)\le a`$.
+Take $`s=0`$ when $`n=0`$. For a simple graph $`G`$, write $`\alpha(G)`$ for the largest size of an independent set. We call $`(n,d,a)`$ **feasible** if some simple $`d`$-regular graph on $`n`$ vertices has $`\alpha(G)\le a`$.
 
 **Theorem.** Let $`1\le d<n`$ and $`1\le a\le s`$ be integers. Every feasible triple admits a realization inducing $`Z(s,a)`$. In particular the realization has $`\alpha(G)=a`$. This answers [Galvin and Marmorino, Question 6.3](https://arxiv.org/pdf/2410.19959v1#page=28) affirmatively.
 

@@ -1,6 +1,6 @@
 # Can we prescribe a balanced union of cliques in a regular graph?
 
-[Proof](PROOF.md) · [Lean theorem](../../formal/Zykov/Question.lean) · [Flow and rounding](FLOW.md) · [Dense case](DENSE.md) · [Generator](construct.py) · [Independent check](check.py) · [Sources](SOURCES.md)
+[Proof](PROOF.md) · [Eight-page illustrated note](note.pdf) · [Lean theorem](../../formal/Zykov/Question.lean) · [Flow and rounding](FLOW.md) · [Dense case](DENSE.md) · [Generator](construct.py) · [Independent check](check.py) · [Sources](SOURCES.md)
 
 **Yes.** For every feasible triple in [Galvin and Marmorino’s Question 6.3](https://arxiv.org/pdf/2410.19959v1#page=28), a graph with the prescribed induced subgraph exists. The [formal proof](../../formal/) covers all orders.
 
@@ -10,7 +10,7 @@ Suppose an $`n`$-vertex graph exists in which every vertex has $`d`$ neighbors a
 s=\min(\lfloor n/2\rfloor,n-d)
 ```
 
-vertices. All edges inside each clique must be present and **no edges may run between the selected cliques**. The question allows choosing a new realization of the same parameters.
+vertices, with $`s=0`$ when $`n=0`$. All edges inside each clique must be present and **no edges may run between the selected cliques**. The question allows choosing a new realization of the same parameters.
 
 ## An example on 19 vertices
 
@@ -47,5 +47,9 @@ python -B verify.py
 The arguments are order, degree and independence bound. Use $`1\le d<n`$ and $`1\le a\le s`$. The output lists every edge and the selected parts. It also gives a partition certifying the independence bound. [The checker](check.py) works without the generator or its flow algorithm.
 
 **Verification status.** [Lean verifies the full statement](../../formal/Zykov/Question.lean) and the feasibility test. Python checks individual graphs independently of the formal proof. The [source notes](SOURCES.md) distinguish the argument from existing constructions and describe the larger reproducible checks. No external review or priority claim.
+
+## Rebuild the illustrated note
+
+From this directory, run `uv run paper/typeset.py`. The [build script](paper/typeset.py) checks the [19-vertex certificate](examples/19-6-4.json), draws both vector figures with ReportLab and compiles the [Typst source](paper/note.typ) to [the PDF](note.pdf). To keep the original, provide `--output copy.pdf`. The math checks above run independently of this optional typesetting step.
 
 [Back to the catalogue](../../CONTENTS.md)
