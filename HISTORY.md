@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 28 December 2026 — Formalizing the realization argument
+
+Added [Lean proofs](formal/) of the cut criteria, integer transportation, half-integral rounding and the distribution of counts to simple graphs. The audit can be run with `python -B verify.py --zykov` after setting up mathlib.
+
 ## 28 December 2026 — Prescribing an induced graph
 
 Added a [proposed solution to Galvin and Marmorino’s Question 6.3](results/induced-zykov/). The construction handles all feasible triples. The entry includes a generator, a separate certificate checker, four examples and tests of the key cut inequalities.

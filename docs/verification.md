@@ -29,6 +29,8 @@ Lean checks the proof terms with its kernel. The verification script audits the 
 
 ## Induced unions of cliques
 
+The [mathlib project](../formal/) checks the general flow, rounding and distribution lemmas at arbitrary order. After [fetching the cache](../formal/README.md), run `python -B verify.py --zykov`. Use `--lean --zykov` together to build and audit both proofs.
+
 The [general proof](../results/induced-zykov/PROOF.md) is written in mathematics. The [generator](../results/induced-zykov/construct.py) computes a graph directly from the three parameters. The [checker](../results/induced-zykov/check.py) reads just a certificate. It checks every edge, degree, selected part and independence bound without using the generator or a flow routine.
 
 To inspect a single graph or repeat the larger finite runs, use

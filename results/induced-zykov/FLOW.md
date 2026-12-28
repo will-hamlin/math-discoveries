@@ -1,6 +1,6 @@
 # From fractional edges to a simple graph
 
-[Main proof](PROOF.md) · [Dense endpoint](DENSE.md) · [Implementation](factor.py)
+[Main proof](PROOF.md) · [Dense endpoint](DENSE.md) · [Implementation](factor.py) · [Lean proofs](../../formal/)
 
 Treat a cell as one vertex of a smaller graph. An allowed pair of cells of sizes $`p,q`$ has capacity $`pq`$. All other pairs, including loops, have capacity zero. The demand of a cell is its size times the desired additional degree per vertex.
 
@@ -46,3 +46,7 @@ Start with any $`m_{ij}`$ distinct pairs between the two cells. If two vertices 
 Equivalently, [the code](factor.py) keeps a cyclic pointer in each cell. For a pair of sizes $`p,q`$, the first side receives $`\lfloor m_{ij}/p\rfloor`$ incidences per vertex and one more on the next $`m_{ij}\bmod p`$ vertices. Fill each vertex’s incidences from consecutive positions on the second side, advancing its pointer after every incidence. No row exceeds $`q`$, so no pair repeats. Each cell advances by its total incidence count modulo its size. All complete turns distribute incidences equally, and every pointer returns to zero.
 
 The same distribution claim for fractional totals follows simply by spreading each total uniformly over all pairs between the two cells.
+
+## Machine verification
+
+Lean checks the [one-set criterion](../../formal/Zykov/Cuts.lean), [integral factor theorem](../../formal/Zykov/Factor.lean) and [distribution lemma](../../formal/Zykov/Distribute.lean) for arbitrary finite types. The formal proof of rounding takes a half-integral solution with the fewest fractional edges. An even circuit would reduce that number. So would two circuits through one vertex. The remaining odd circuits are vertex-disjoint and the clique supplies their connecting edges. [Rounding.lean](../../formal/Zykov/Rounding.lean) gives this argument without assuming a particular circuit decomposition.

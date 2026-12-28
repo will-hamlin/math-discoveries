@@ -1,6 +1,7 @@
 """Run all reproducible checks from any working directory."""
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -9,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 LEAN = ROOT / "lean"
+FORMAL = ROOT / "formal"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 THEOREMS = {
     "Seven": {
@@ -19,15 +21,29 @@ THEOREMS = {
         "profiles",
         "index_check",
     },
+    "Zykov": {
+        "transport",
+        "cuts_of_covered",
+        "cuts_of_hall",
+        "integral_factor",
+        "distribute",
+    },
 }
+
+
+def notes():
+    """Skip hidden directories, in particular the entire mathlib checkout."""
+    for directory, folders, files in os.walk(ROOT):
+        folders[:] = [name for name in folders if not name.startswith(".")]
+        for name in files:
+            if name.endswith(".md"):
+                yield Path(directory) / name
 
 
 def check_links():
     """Check inline relative links and the simple heading anchors used in the notes."""
     count = 0
-    for doc in ROOT.rglob("*.md"):
-        if any(part.startswith(".") for part in doc.relative_to(ROOT).parts):
-            continue
+    for doc in notes():
         for href in re.findall(r"\]\(([^)\s]+)\)", doc.read_text(encoding="utf-8")):
             url = urlsplit(href)
             if url.scheme in {"http", "https"}:
@@ -80,25 +96,39 @@ def check_lean():
     print(version.strip(), flush=True)
     if f"version {pinned}," not in version:
         raise ValueError(f"Expected Lean {pinned}")
-    for name in THEOREMS:
-        source = f"Discoveries/{name}.lean"
-        result = subprocess.run(
-            ["lean", "-s", "65536", "-M", "6500", "-j", "1", source],
-            cwd=LEAN,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            encoding="utf-8",
-            check=False,
-        )
-        print(result.stdout, end="", flush=True)
-        result.check_returncode()
-        audit_output(name, result.stdout)
+    check_report(
+        "Seven",
+        ["lean", "-s", "65536", "-M", "6500", "-j", "1", "Discoveries/Seven.lean"],
+        LEAN,
+    )
+
+
+def check_report(name, command, cwd):
+    result = subprocess.run(
+        command,
+        cwd=cwd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        encoding="utf-8",
+        check=False,
+    )
+    print(result.stdout, end="", flush=True)
+    result.check_returncode()
+    audit_output(name, result.stdout)
+
+
+def check_zykov():
+    subprocess.run(["lake", "build", "Zykov"], cwd=FORMAL, check=True)
+    check_report("Zykov", ["lake", "env", "lean", "Audit.lean"], FORMAL)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--lean", action="store_true", help="also check the Lean proofs"
+        "--lean", action="store_true", help="also check the seven-vertex Lean proof"
+    )
+    parser.add_argument(
+        "--zykov", action="store_true", help="build and audit the mathlib project"
     )
     args = parser.parse_args()
     check_links()
@@ -110,6 +140,8 @@ def main():
         subprocess.run([sys.executable, "-B", str(script)], cwd=ROOT, check=True)
     if args.lean:
         check_lean()
+    if args.zykov:
+        check_zykov()
     print("All requested checks passed.")
 
 

@@ -46,6 +46,6 @@ python -B verify.py
 
 The arguments are order, degree and independence bound. Use $`1\le d<n`$ and $`1\le a\le s`$. The output lists every edge and the selected parts. It also gives a partition certifying the independence bound. [The checker](check.py) works without the generator or its flow algorithm.
 
-**Verification status.** The general result has a written proof. Python checks finite instances. The [source notes](SOURCES.md) distinguish the new argument from existing constructions and describe the larger reproducible checks. No external review or priority claim.
+**Verification status.** The general result has a written proof. [Lean checks the flow, rounding and distribution lemmas](../../formal/) for arbitrary finite types. Python checks finite instances of the construction. The [source notes](SOURCES.md) distinguish the new argument from existing constructions and describe the larger reproducible checks. No external review or priority claim.
 
 [Back to the catalogue](../../CONTENTS.md)
