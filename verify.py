@@ -1,0 +1,117 @@
+"""Run all reproducible checks from any working directory."""
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parent
+LEAN = ROOT / "lean"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+THEOREMS = {
+    "Seven": {
+        "counterexample",
+        "two_profiles",
+        "sizeCount_profile",
+        "only_connectivity_increase",
+        "profiles",
+        "index_check",
+    },
+}
+
+
+def check_links():
+    """Check inline relative links and the simple heading anchors used in the notes."""
+    count = 0
+    for doc in ROOT.rglob("*.md"):
+        if any(part.startswith(".") for part in doc.relative_to(ROOT).parts):
+            continue
+        for href in re.findall(r"\]\(([^)\s]+)\)", doc.read_text(encoding="utf-8")):
+            url = urlsplit(href)
+            if url.scheme in {"http", "https"}:
+                continue
+            path = (doc.parent / unquote(url.path)).resolve() if url.path else doc
+            if path.is_dir():
+                path /= "README.md"
+            if (
+                url.scheme
+                or url.netloc
+                or not path.is_relative_to(ROOT)
+                or not path.is_file()
+            ):
+                raise ValueError(f"{doc.name}: broken local link {href}")
+            if url.fragment:
+                headings = re.findall(
+                    r"^#+ (.+)$", path.read_text(encoding="utf-8"), re.MULTILINE
+                )
+                anchors = {
+                    re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
+                    for h in headings
+                }
+                if unquote(url.fragment) not in anchors:
+                    raise ValueError(f"{doc.name}: unknown anchor {href}")
+            count += 1
+    print(f"{count} local links checked.", flush=True)
+
+
+def audit_output(name, output):
+    """Require a printed axiom report for each result named in THEOREMS."""
+    reports = re.findall(
+        r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
+        output,
+    )
+    expected = {f"{name}.{theorem}" for theorem in THEOREMS[name]}
+    for decl, names in reports:
+        axioms = {a.strip() for a in names.split(",") if a.strip()}
+        if extra := axioms - ALLOWED:
+            raise ValueError(f"Unexpected axiom(s) for {decl}: {sorted(extra)}")
+        expected.discard(decl)
+    if expected:
+        raise ValueError(f"Missing axiom checks for {sorted(expected)}")
+
+
+def check_lean():
+    pinned = (
+        (LEAN / "lean-toolchain").read_text(encoding="utf-8").strip().split(":v")[-1]
+    )
+    version = subprocess.check_output(["lean", "--version"], cwd=LEAN, text=True)
+    print(version.strip(), flush=True)
+    if f"version {pinned}," not in version:
+        raise ValueError(f"Expected Lean {pinned}")
+    for name in THEOREMS:
+        source = f"Discoveries/{name}.lean"
+        result = subprocess.run(
+            ["lean", "-s", "65536", "-M", "6500", "-j", "1", source],
+            cwd=LEAN,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            encoding="utf-8",
+            check=False,
+        )
+        print(result.stdout, end="", flush=True)
+        result.check_returncode()
+        audit_output(name, result.stdout)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--lean", action="store_true", help="also check the Lean proofs"
+    )
+    args = parser.parse_args()
+    check_links()
+    scripts = sorted((ROOT / "results").glob("*/verify.py"))
+    if not scripts:
+        raise ValueError("No result verifiers found")
+    for script in scripts:
+        print(f"Checking {script.parent.name}", flush=True)
+        subprocess.run([sys.executable, "-B", str(script)], cwd=ROOT, check=True)
+    if args.lean:
+        check_lean()
+    print("All requested checks passed.")
+
+
+if __name__ == "__main__":
+    main()

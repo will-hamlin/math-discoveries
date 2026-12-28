@@ -1,0 +1,28 @@
+# Verification
+
+[Home](../README.md) · [Catalogue](../CONTENTS.md)
+
+A ✅ refers to the main statement listed in the catalogue. Additional consequences are identified separately. The Python checks are independent of the Lean computations. All commands below start at the repository root.
+
+```sh
+python -B verify.py
+python -B verify.py --lean
+```
+
+Use Python 3.10 or newer. For the second command, install [Elan](https://github.com/leanprover/elan) and the version in [lean/lean-toolchain](../lean/lean-toolchain). Elan can fetch that version on first use. No mathlib dependency or graph database is needed. The script stops on failed checks, unexpected Lean axioms, or broken local Markdown links.
+
+## Vertex reliability
+
+[Seven.lean](../lean/Discoveries/Seven.lean) represents an undirected labeled graph by 21 Boolean entries, one per unordered pair. Vertices 0 through 6 correspond to A, B, C, 1, 2, 3, 4. A nonempty set is connected exactly when every partition into two nonempty sides has a crossing edge. The definition `robust g k` asks for connectivity after deleting fewer than `k` vertices.
+
+| Declaration | What to inspect |
+| --- | --- |
+| `index_check` and `covers` | Every unordered pair has a distinct index, all 128 sets are counted, and every 21-bit graph occurs. |
+| `base` and `moves` | The starting graph has ten edges and minimum degree two. Both insertions are valid. The scores are 101 and 99, and the cuts have sizes 2 and 3. |
+| `only_connectivity_increase` | Exactly one insertion survives every pair of vertex deletions. |
+| `universal_maximum` and `two_profiles` | With eleven edges the score is at most 101, and the connected-set counts are bounded coordinatewise by a single one of the two displayed rows. |
+| `counterexample` | The same starting graph satisfies the premise of the published implication and violates the conclusion at one half. |
+
+At ½ each of the 128 subsets has equal probability, so score divided by 128 is precisely reliability. The cut definition and the uniform distribution are the translations between the finite statements and the paper. [The independent census](../results/vertex-reliability/census.py) instead grows connected sets by flood fill and groups labeled graphs by degree sequence. [The Python verifier](../results/vertex-reliability/verify.py) checks the multiplicities and repeats the count for the witness by growing sets from singletons.
+
+Lean checks the proof terms with its kernel. The verification script audits the named declarations using `#print axioms`. The allowed standard axioms are `propext`, `Classical.choice` and `Quot.sound`. Axiom inspection alone cannot tell whether a formal statement matches its source. The correspondence above is part of the check.

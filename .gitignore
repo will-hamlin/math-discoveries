@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+.lake/
+*.olean
+*.ilean
+*.trace
+.DS_Store
+Thumbs.db
