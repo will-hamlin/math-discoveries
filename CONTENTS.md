@@ -35,3 +35,15 @@
 **✅ Lean verified.** `LinkStones.all_openings` classifies every opening and proves the count. `LinkStones.corner` proves the corner opening from a separate table, and `LinkStones.only_c3` solves a four-square endgame.
 
 **Computer-assisted.** Search programs found the reply tables. Lean and a separate Python checker verify them without relying on the search.
+
+## Partitions
+
+### 4. [Moving one square among any number of staircases](results/staircases/)
+
+[General proof](results/staircases/MANY.md) · [Two-shape proof](results/staircases/PROOF.md) · [Illustrated note](results/staircases/note.pdf) · [Lean](results/staircases/Many.lean) · [Python](results/staircases/verify.py) · [Prior solutions](results/staircases/STATUS.md) · [Search for the extension](results/staircases/EXTENSION-STATUS.md)
+
+**Extension of Conjecture 6.1.** Split squares among any positive number of Ferrers diagrams, keep the arrangements with the most distinct row lengths, and connect two when moving one square turns one into the other. Growing every arrangement by a reversible rule preserves the graph except when one more square would raise the best score. In that case the proof counts exactly which connections disappear.
+
+**✅ Lean verified.** `many_result` in [Many.lean](results/staircases/Many.lean) proves the general theorem. [Staircases.lean](results/staircases/Staircases.lean) proves all four parts of the original conjecture.
+
+**Prior work.** Blake Stone, Matthew Eucaristo and Infinilux [solved the two-shape conjecture earlier](results/staircases/STATUS.md). The proof here was found independently.

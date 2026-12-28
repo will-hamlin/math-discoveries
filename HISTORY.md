@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 28 December 2026 — Staircases with any number of shapes
+
+Added an [extension of Lyudogovskiy’s Conjecture 6.1](results/staircases/) to any positive number of shapes, with Lean proofs, finite checks and an illustrated note. The entry also proves the two-shape conjecture independently and credits its [earlier solutions](results/staircases/STATUS.md).
+
 ## 28 December 2026 — All openings of 8 × 8 LinkStones
 
 Added a [complete opening map](results/linkstones/) answering a question of Oginuma and Shinoda. The entry includes the reply tables, an independent Python checker, a Lean proof and an illustrated note. The literature check found no earlier solution for this board. Priority is not claimed.

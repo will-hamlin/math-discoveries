@@ -61,3 +61,15 @@ Run `python -B verify.py --linkstones` to build the Lean proofs. Allow several m
 | [`all_openings`](../results/linkstones/lean/All.lean) | The proof of that statement. |
 
 The [Python check](../results/linkstones/verify.py) verifies the same tables separately and compares the reduction with direct play on 4,096 small positions. For a second kernel pass, run `python -B results/linkstones/replay.py --recheck`.
+
+## Staircases
+
+After [setting up mathlib](../formal/README.md), run `python -B verify.py --staircases`. It builds the general theorem and the two-shape proof.
+
+| Declaration | What to inspect |
+| --- | --- |
+| [`AnyNumberOfDiagrams`](../results/staircases/Many.lean) | The general statement, given before its proof. The number of shapes is the parameter `gap`. |
+| [`many_result`](../results/staircases/Many.lean) | The proof for every positive number of shapes. |
+| [`Conjecture61`](../results/staircases/lean/Goal.lean) | The four claims of the original two-shape conjecture. |
+
+The [result page](../results/staircases/README.md#how-the-formal-statement-corresponds-to-the-paper) explains how row lengths, scores and connections are encoded. The [Python check](../results/staircases/verify.py) builds small cases separately.

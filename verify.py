@@ -154,6 +154,9 @@ def main():
     parser.add_argument(
         "--linkstones", action="store_true", help="build the LinkStones Lean proofs"
     )
+    parser.add_argument(
+        "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
+    )
     args = parser.parse_args()
     check_links()
     scripts = sorted((ROOT / "results").glob("*/verify.py"))
@@ -168,6 +171,9 @@ def main():
         check_zykov()
     if args.linkstones:
         check_replay("linkstones")
+    if args.staircases:
+        check_replay("staircases", "--many")
+        check_replay("staircases")
     print("All requested checks passed.")
 
 
