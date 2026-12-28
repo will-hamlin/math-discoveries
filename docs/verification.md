@@ -49,3 +49,15 @@ python -B results/induced-zykov/cuts.py
 ```
 
 The [check record](../results/induced-zykov/SOURCES.md#reproducible-checks) gives the exact ranges, counts and limits of those computations.
+
+## LinkStones
+
+Run `python -B verify.py --linkstones` to build the Lean proofs. Allow several minutes and a few GB of memory. No mathlib installation is needed.
+
+| Declaration | What to inspect |
+| --- | --- |
+| [`Move` and `Wins`](../results/linkstones/lean/Common.lean) | Each new stone touches a stone placed on an earlier turn. The player to move wins exactly when some move leaves a losing board, so the full board loses. |
+| [`OpeningGoal`](../results/linkstones/lean/OpeningGoal.lean) | The rule for all 64 squares and the count of 32. The player to move after the opening is the second player. |
+| [`all_openings`](../results/linkstones/lean/All.lean) | The proof of that statement. |
+
+The [Python check](../results/linkstones/verify.py) verifies the same tables separately and compares the reduction with direct play on 4,096 small positions. For a second kernel pass, run `python -B results/linkstones/replay.py --recheck`.

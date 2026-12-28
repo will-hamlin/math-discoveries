@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 28 December 2026 — All openings of 8 × 8 LinkStones
+
+Added a [complete opening map](results/linkstones/) answering a question of Oginuma and Shinoda. The entry includes the reply tables, an independent Python checker, a Lean proof and an illustrated note. The literature check found no earlier solution for this board. Priority is not claimed.
+
 ## 28 December 2026 — Question 6.3 verified in Lean
 
 Completed the [full graph theorem and feasibility test](formal/Zykov/Question.lean). The statement uses mathlib’s graph definitions. The [construction](results/induced-zykov/PROOF.md) now uses a weighted matching argument at low degrees, and the [dense proof](results/induced-zykov/DENSE.md) covers equal and unequal row totals together.

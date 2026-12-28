@@ -137,6 +137,12 @@ def check_zykov():
     check_report("Zykov", ["lake", "env", "lean", "Audit.lean"], FORMAL)
 
 
+def check_replay(name, *options):
+    """Run a result's own Lean build, which audits its statement and axioms."""
+    script = ROOT / "results" / name / "replay.py"
+    subprocess.run([sys.executable, "-B", str(script), *options], cwd=ROOT, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -144,6 +150,9 @@ def main():
     )
     parser.add_argument(
         "--zykov", action="store_true", help="build and audit the mathlib project"
+    )
+    parser.add_argument(
+        "--linkstones", action="store_true", help="build the LinkStones Lean proofs"
     )
     args = parser.parse_args()
     check_links()
@@ -157,6 +166,8 @@ def main():
         check_lean()
     if args.zykov:
         check_zykov()
+    if args.linkstones:
+        check_replay("linkstones")
     print("All requested checks passed.")
 
 
