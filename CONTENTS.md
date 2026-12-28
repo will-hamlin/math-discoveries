@@ -24,6 +24,34 @@
 
 **Independent computation.** A separate checker has validated 20,427 generated graphs through order 64. [Sources and scope](results/induced-zykov/SOURCES.md) distinguish the question from related counting problems and prior constructions.
 
+### 5. [A second eigenvalue above the Randić index minus log radius](results/bridge-radius/)
+
+[Proof](results/bridge-radius/PROOF.md) · [Lean](formal/Cazenave/BridgeAnswer.lean) · [Python](results/bridge-radius/verify.py) · [Source and prior work](results/bridge-radius/SOURCES.md)
+
+**Counterexample to an archive entry.** Entry 806941 of the Duhamel–Cazenave archive proposes $`\lambda_2\le R-\log r`$. Two copies of $`K_k`$, each missing one edge $`ab`$ and joined at the vertices $`a`$, have radius 3 and break the bound for every $`k\ge29`$.
+
+**✅ Lean verified.** [`BridgeRadius.answered`](formal/Cazenave/BridgeAnswer.lean) proves connectedness, radius 3, diameter 5 and the failure of the bound for every $`k\ge29`$.
+
+**Close precedents.** The source paper already uses two cliques joined by an edge for a related bound. The new step is raising the radius to 3.
+
+### 6. [Four Randić index bounds in Lean](results/cazenave-table/)
+
+[Row 1](results/cazenave-table/ROW-1.md) · [Row 10](results/cazenave-table/ROW-10.md) · [Row 11](results/cazenave-table/ROW-11.md) · [Row 22](results/cazenave-table/ROW-22.md) · [Lean](formal/Cazenave.lean) · [Python](results/cazenave-table/verify.py) · [Prior work](results/cazenave-table/README.md#prior-work)
+
+**Formal proofs of known answers.** Wangchaohong Ke settled these four rows of Cazenave’s Table 1 first. Rows 1, 11 and 22 hold. Row 10 fails.
+
+**✅ Lean verified.** The proofs cover the whole statements, the equality cases of row 1, and the infimum of $`2R-\rho`$ at every radius for row 10.
+
+### 7. [Four bounds on the Randić index by adjacency rank](results/randic-rank/)
+
+[Proof](results/randic-rank/PROOF.md) · [Python](results/randic-rank/verify.py) · [Source and prior work](results/randic-rank/SOURCES.md)
+
+**Counterexamples to four archive entries.** Entries 481680, 477903, 501180 and 2322190 of the Duhamel–Cazenave archive bound the Randić index using the adjacency rank and a largest eigenvalue. Chains of complete bipartite graphs, and one vertex joined to eight of them, break all four.
+
+**Corrected bounds.** The written proof shows $`R\le\lfloor q/2\rfloor\mu/2`$ and $`R\le(q+\rho)^2/8`$, with best possible constants.
+
+**Checked in Python.** The counterexamples are verified with exact arithmetic. There is no Lean proof.
+
 ## Combinatorial games
 
 ### 3. [Exactly half the openings win at 8 × 8 LinkStones](results/linkstones/)

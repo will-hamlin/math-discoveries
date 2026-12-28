@@ -44,6 +44,18 @@ THEOREMS = {
         "graph_criteria",
     },
 }
+EXPECTED = {
+    name: {f"{name}.{theorem}" for theorem in theorems}
+    for name, theorems in THEOREMS.items()
+}
+EXPECTED["Cazenave"] = {
+    "BridgeRadius.answered",
+    "RandicGap.Removal.answered",
+    "CliqueTails.answered",
+    "RadiusGap.answered",
+    "DiameterGap.answered",
+    "DiameterGap.degree_answered",
+}
 
 
 def notes():
@@ -88,12 +100,12 @@ def check_links():
 
 
 def audit_output(name, output):
-    """Require a printed axiom report for each result named in THEOREMS."""
+    """Require a printed axiom report for each result named in EXPECTED."""
     reports = re.findall(
         r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
         output,
     )
-    expected = {f"{name}.{theorem}" for theorem in THEOREMS[name]}
+    expected = set(EXPECTED[name])
     for decl, names in reports:
         axioms = {a.strip() for a in names.split(",") if a.strip()}
         if extra := axioms - ALLOWED:
@@ -137,6 +149,11 @@ def check_zykov():
     check_report("Zykov", ["lake", "env", "lean", "Audit.lean"], FORMAL)
 
 
+def check_cazenave():
+    subprocess.run(["lake", "build", "Cazenave"], cwd=FORMAL, check=True)
+    check_report("Cazenave", ["lake", "env", "lean", "CazenaveAudit.lean"], FORMAL)
+
+
 def check_replay(name, *options):
     """Run a result's own Lean build, which audits its statement and axioms."""
     script = ROOT / "results" / name / "replay.py"
@@ -157,6 +174,9 @@ def main():
     parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
+    parser.add_argument(
+        "--cazenave", action="store_true", help="build the Randić index proofs (mathlib)"
+    )
     args = parser.parse_args()
     check_links()
     scripts = sorted((ROOT / "results").glob("*/verify.py"))
@@ -174,6 +194,8 @@ def main():
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
+    if args.cazenave:
+        check_cazenave()
     print("All requested checks passed.")
 
 

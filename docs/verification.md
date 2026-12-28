@@ -73,3 +73,21 @@ After [setting up mathlib](../formal/README.md), run `python -B verify.py --stai
 | [`Conjecture61`](../results/staircases/lean/Goal.lean) | The four claims of the original two-shape conjecture. |
 
 The [result page](../results/staircases/README.md#how-the-formal-statement-corresponds-to-the-paper) explains how row lengths, scores and connections are encoded. The [Python check](../results/staircases/verify.py) builds small cases separately.
+
+## Randić index bounds
+
+After [setting up mathlib](../formal/README.md#randić-index-bounds), run `python -B verify.py --cazenave`. It builds the counterexample to entry 806941 and the four rows of Table 1, then audits their axioms.
+
+| Declaration | What to inspect |
+| --- | --- |
+| [`index` and `rho`](../formal/Cazenave/Question.lean) | The Randić index sums over mathlib’s edge set, so each edge counts once. The eigenvalues are mathlib’s, in decreasing order with multiplicity. Index 0 is the largest. |
+| [`BridgeQuestion.Goal`](../formal/Cazenave/BridgeQuestion.lean) | A graph on $`2k`$ vertices with radius 3 breaking the bound, for every $`k\ge29`$. |
+| [`RankQuestion.Goal`](../formal/Cazenave/RankQuestion.lean) | Row 1 with the rank of the Laplacian and the equality cases. |
+| [`TailQuestion.Goal`](../formal/Cazenave/TailQuestion.lean) | Row 10. The lower bound, graphs approaching it at every radius, and explicit failures at radius 3. |
+| [`RadiusQuestion.Goal`](../formal/Cazenave/RadiusQuestion.lean) and [`DiameterQuestion.Goal`](../formal/Cazenave/Question.lean) | Rows 11 and 22. The first includes the bound with the maximum degree. For row 22 that is [`degree_answered`](../formal/Cazenave/DiameterDegree.lean). |
+
+The [audit](../formal/CazenaveAudit.lean) checks that each final theorem proves the statement in its question file. The Python checks for [entry 806941](../results/bridge-radius/verify.py) and [the four rows](../results/cazenave-table/verify.py) do not use Lean.
+
+## Randić index and rank
+
+The [Python check](../results/randic-rank/verify.py) runs with `python -B verify.py`. It stores each large graph as classes of vertices with identical neighbors, computes the rank exactly and certifies each eigenvalue bound by a positive definite matrix of rational numbers. The corrected bounds are proved in the [note](../results/randic-rank/PROOF.md). There is no Lean proof.

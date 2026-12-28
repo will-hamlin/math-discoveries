@@ -52,3 +52,15 @@ This replays the project and its imports in a fresh Lean kernel environment. It 
 | Where does integrality enter? | [`transport`](Zykov/Transport.lean) gives directed integer loads. [`integral_factor`](Zykov/Factor.lean) averages them and [pairs odd circuits](Zykov/Rounding.lean). [`distribute`](Zykov/Distribute.lean) realizes the counts on individual vertices. |
 
 The proof has no finite search limit. Its existence argument is independent of the [executable generator](../results/induced-zykov/construct.py), whose output is checked separately.
+
+## Randić index bounds
+
+The same project holds the [`Cazenave`](Cazenave.lean) library, with a [counterexample to one archive entry](../results/bridge-radius/) and [proofs for four rows of Cazenave’s table](../results/cazenave-table/). From this directory run
+
+```sh
+lake exe cache get Mathlib.Analysis.Calculus.Deriv.Inv Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.Calculus.Deriv.Mul Mathlib.Analysis.Calculus.Deriv.Pow Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.Matrix.Spectrum Mathlib.Analysis.Real.Sqrt Mathlib.Analysis.SpecialFunctions.Exp Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Combinatorics.SimpleGraph.Basic Mathlib.Combinatorics.SimpleGraph.DegreeSum Mathlib.Combinatorics.SimpleGraph.Diam Mathlib.Combinatorics.SimpleGraph.LapMatrix Mathlib.Combinatorics.SimpleGraph.Walk.Operations Mathlib.Data.Fin.Tuple.Sort Mathlib.Data.Int.Interval Mathlib.Tactic.FieldSimp Mathlib.Tactic.GCongr Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
+lake build Cazenave
+lake env lean CazenaveAudit.lean
+```
+
+A full `lake exe cache get` works too. The [audit](CazenaveAudit.lean) checks that each final theorem proves the statement in its question file and prints the axioms used. `python -B verify.py --cazenave` from the repository root runs the build and the audit. Some files need several GB of memory. Set `LEAN_NUM_THREADS=4` to limit how many compile at once.

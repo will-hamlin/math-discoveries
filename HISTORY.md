@@ -2,6 +2,18 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 28 December 2026 — The Randić index and adjacency rank
+
+Added [counterexamples to four archive entries](results/randic-rank/) with an exact Python checker, and written proofs of corrected bounds. The [literature check](results/randic-rank/SOURCES.md) found no earlier answers.
+
+## 28 December 2026 — Four Randić index bounds in Lean
+
+Added [complete Lean proofs](results/cazenave-table/) for rows 1, 10, 11 and 22 of Cazenave’s Table 1, with written arguments and finite checks. Wangchaohong Ke [settled these rows earlier](results/cazenave-table/README.md#prior-work). The entry adds an elementary proof for row 1 and the exact infimum for row 10.
+
+## 28 December 2026 — Two cliques that break a second-eigenvalue bound
+
+Added a [counterexample to archive entry 806941](results/bridge-radius/), with a Lean proof for an infinite family and an exact Python checker. The [literature check](results/bridge-radius/SOURCES.md) found no earlier refutation and lists close precedents.
+
 ## 28 December 2026 — Staircases with any number of shapes
 
 Added an [extension of Lyudogovskiy’s Conjecture 6.1](results/staircases/) to any positive number of shapes, with Lean proofs, finite checks and an illustrated note. The entry also proves the two-shape conjecture independently and credits its [earlier solutions](results/staircases/STATUS.md).

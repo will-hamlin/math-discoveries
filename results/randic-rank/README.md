@@ -1,0 +1,38 @@
+# The Randić index is not controlled by rank and the largest eigenvalue
+
+[Proof](PROOF.md) · [Python check](verify.py) · [Source and prior work](SOURCES.md)
+
+**Four proposed bounds are false.** The [Duhamel–Cazenave archive](https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip) lists these as open for every connected simple graph on at least two vertices. Here $`R=\sum_{uv\in E}(d_ud_v)^{-1/2}`$ is the Randić index, $`q`$ the rank of the adjacency matrix, $`\rho`$ its largest eigenvalue, $`\mu`$ the largest Laplacian eigenvalue and $`D`$ the diameter.
+
+| Entry | Proposed bound | Vertices in our counterexample | $`R`$ | Right side |
+| ---: | :--- | ---: | ---: | ---: |
+| 481680 | $`R\le q^2+\mu`$ | 602 | at least 298 | at most 258 |
+| 477903 | $`R\le2^q+\mu`$ | 602 | at least 298 | at most 286 |
+| 501180 | $`R\le(q+\rho)^{\sqrt2}`$ | 1,039 | at least 497 | less than 497 |
+| 2322190 | $`R\le D(q+\rho)`$ | 193 | more than 88 | less than 80 |
+
+**The first graph.** Take three copies of the complete bipartite graph $`K_{100,100}`$. Between consecutive copies add one new vertex, joined to every vertex on the first side of both copies. This graph has 602 vertices and rank 6, and it breaks both of the first two bounds.
+
+**Why it works.** Vertices with the same neighbors add nothing to the rank. So a chain of $`s`$ large bipartite blocks keeps rank $`2s`$ however large the blocks are, while $`R`$ is about $`sk`$ and $`\mu`$ is about $`2k`$ for blocks $`K_{k,k}`$. Once $`s\ge3`$ the gap $`R-\mu`$ grows without limit.
+
+**What is true instead.** For every connected graph,
+
+```math
+R\le\frac{\lfloor q/2\rfloor}{2}\,\mu
+\qquad\text{and}\qquad
+R\le\frac{(q+\rho)^2}{8}.
+```
+
+The first constant is best possible at every rank. The second constant cannot be lowered, and with any exponent below 2 no constant works for all graphs. The first bound shows that $`R\le\mu`$ holds up to rank 5, so rank 6 is the first place where the first two entries’ correction terms are needed. There, no correction depending on $`q`$ alone can work.
+
+## Check it
+
+From the repository root, run
+
+```sh
+python -B results/randic-rank/verify.py
+```
+
+The [checker](verify.py) uses exact rational arithmetic and only the standard library. It confirms the rank of each graph, bounds each eigenvalue and compares the two sides. It also tests both corrected bounds on every connected labelled graph with at most five vertices. The general proofs are [written out](PROOF.md) and have **no Lean version**.
+
+[Back to the catalogue](../../CONTENTS.md)
