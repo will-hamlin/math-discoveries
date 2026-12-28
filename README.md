@@ -6,9 +6,10 @@ Counterexamples and proofs by [Will Hamlin](https://github.com/will-hamlin) with
 
 ## Results
 
-| # | Problem | Answer | Lean |
+| # | Problem | Answer | Verification |
 | ---: | :--- | :--- | :---: |
-| 1 | [Must a most reliable edge addition maximize vertex connectivity?](results/vertex-reliability/) | No. On seven vertices the best score is 101/128. The only edge that raises connectivity scores 99/128. | [✅](lean/Discoveries/Seven.lean) |
+| 1 | [Must a most reliable edge addition maximize vertex connectivity?](results/vertex-reliability/) | No. On seven vertices the best score is 101/128. The only edge that raises connectivity scores 99/128. | [✅ Lean](lean/Discoveries/Seven.lean) |
+| 2 | [Galvin–Marmorino, Question 6.3. Can we prescribe a balanced union of cliques?](results/induced-zykov/) | Proposed proof of **yes** for every feasible order, degree and independence bound. | [Written proof](results/induced-zykov/PROOF.md) |
 
 A check mark covers the main statement in the [catalogue](CONTENTS.md). Each entry identifies any further conclusions proved on paper. A formal proof establishes the encoded statement. Historical priority and external review are separate questions.
 

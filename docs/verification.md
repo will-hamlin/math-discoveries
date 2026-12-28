@@ -26,3 +26,17 @@ Use Python 3.10 or newer. For the second command, install [Elan](https://github.
 At ½ each of the 128 subsets has equal probability, so score divided by 128 is precisely reliability. The cut definition and the uniform distribution are the translations between the finite statements and the paper. [The independent census](../results/vertex-reliability/census.py) instead grows connected sets by flood fill and groups labeled graphs by degree sequence. [The Python verifier](../results/vertex-reliability/verify.py) checks the multiplicities and repeats the count for the witness by growing sets from singletons.
 
 Lean checks the proof terms with its kernel. The verification script audits the named declarations using `#print axioms`. The allowed standard axioms are `propext`, `Classical.choice` and `Quot.sound`. Axiom inspection alone cannot tell whether a formal statement matches its source. The correspondence above is part of the check.
+
+## Induced unions of cliques
+
+The [general proof](../results/induced-zykov/PROOF.md) is written in mathematics. The [generator](../results/induced-zykov/construct.py) computes a graph directly from the three parameters. The [checker](../results/induced-zykov/check.py) reads just a certificate. It checks every edge, degree, selected part and independence bound without using the generator or a flow routine.
+
+To inspect a single graph or repeat the larger finite runs, use
+
+```sh
+python -B results/induced-zykov/check.py results/induced-zykov/examples/19-6-4.json
+python -B results/induced-zykov/verify.py --through 64
+python -B results/induced-zykov/cuts.py
+```
+
+The [check record](../results/induced-zykov/SOURCES.md#reproducible-checks) gives the exact ranges, counts and limits of those computations.

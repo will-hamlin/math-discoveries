@@ -13,3 +13,11 @@
 **✅ Lean verified.** `Seven.counterexample` proves this assertion, `Seven.only_connectivity_increase` checks uniqueness of the connectivity improvement, and `Seven.two_profiles` bounds every survivor count for every eligible graph by one of two explicit rows.
 
 **Further results.** The written proofs establish [minimality](results/vertex-reliability/MINIMALITY.md), the [exact probability where the optimal design changes](results/vertex-reliability/PROOF.md#an-exact-switch), and [the choices of two spectral heuristics](results/vertex-reliability/SPECTRAL.md).
+
+### 2. [Galvin and Marmorino’s induced-subgraph question](results/induced-zykov/)
+
+[Proof](results/induced-zykov/PROOF.md) · [Flow lemma](results/induced-zykov/FLOW.md) · [Dense case](results/induced-zykov/DENSE.md) · [Generator](results/induced-zykov/construct.py) · [Source](results/induced-zykov/SOURCES.md)
+
+**Proposed affirmative answer to Question 6.3.** If a $`d`$-regular graph on $`n`$ vertices with independence number at most $`a`$ exists, one can choose such a graph to contain an induced balanced union of $`a`$ cliques on $`\min(\lfloor n/2\rfloor,n-d)`$ vertices. The proof also characterizes feasible triples.
+
+**Written proof and computational checks.** An independent checker has validated 20,427 generated graphs through order 64. The existence proof at arbitrary order uses a fractional construction and an integrality argument. The finite tests alone would not settle the question.
