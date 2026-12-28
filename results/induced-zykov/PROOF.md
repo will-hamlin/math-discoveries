@@ -1,6 +1,6 @@
 # A prescribed induced union of cliques in a regular graph
 
-[Overview](README.md) · [Flow lemma](FLOW.md) · [Dense endpoint](DENSE.md) · [Sources](SOURCES.md)
+[Overview](README.md) · [Lean theorem](../../formal/Zykov/Question.lean) · [Flow lemma](FLOW.md) · [Dense endpoint](DENSE.md) · [Sources](SOURCES.md)
 
 Let $`Z(s,a)`$ denote the disjoint union of $`a`$ cliques whose sizes differ by at most one and sum to $`s`$. Put
 
@@ -21,15 +21,21 @@ More precisely, feasibility is equivalent to $`nd`$ even, $`n\le a(d+1)`$, and t
 
 The normalization $`a\le s`$ is harmless. An independent set in a positive-degree regular graph has at most half the vertices, by counting its incident edges. All $`d`$ neighbors of any member are outside the set, giving the second bound $`n-d`$. If empty parts are allowed, any larger input bound can be replaced by $`s`$.
 
+The [mathlib statement](../../formal/Zykov/Question.lean) uses the complement of the Turán graph to include empty parts. It also covers $`d=0`$ and $`s=0`$. For degree zero any $`s`$ vertices form an independent set, and feasibility forces $`a\ge n`$. For $`s=0`$ take the empty set.
+
 ## 1. Necessary conditions
 
 Evenness follows by summing degrees. The closed neighborhoods of the members of any maximal independent set cover the graph, so $`n\le a(d+1)`$.
 
-**Odd order and two parts.** For $`a=2`$ the complement is triangle-free and $`r`$-regular with $`r=n-d-1\ge1`$. A positive-degree regular bipartite graph has equal part sizes. At odd order there is therefore a shortest odd cycle of length $`g\ge5`$. This cycle has no chord, since a chord creates a shorter odd cycle. Every outside vertex has at most two neighbors on the cycle. Otherwise the cyclic gaps between its neighbors are all at least two and at least one gap is odd. This odd gap has length at most $`g-4`$, so closing it through the outside vertex gives a shorter odd cycle. Counting neighbors on the cycle over all vertices yields $`5r\le gr\le2n`$.
+**Odd order and two parts.** For $`a=2`$ the complement is triangle-free and $`r`$-regular, with $`r=n-d-1\ge1`$. We show $`5r\le2n`$.
+
+Suppose $`5r>2n`$. Two vertices with a common neighbor have more than $`r/2`$ common neighbors. Indeed their neighborhoods both avoid the neighborhood of that common neighbor, so the union has size at most $`n-r`$. The intersection then has size at least $`3r-n>r/2`$.
+
+Fix a vertex $`x`$. Color a vertex red if its neighborhood meets $`N(x)`$, blue otherwise. Two red vertices see more than half of $`N(x)`$ each, so they have a common neighbor and cannot be adjacent. Two adjacent blue vertices would have disjoint neighborhoods, both disjoint from $`N(x)`$, forcing $`3r\le n`$. Thus every edge crosses the color classes. Counting edges from either side shows that the classes have equal size. This contradicts odd order.
 
 **One vertex short.** Suppose $`a\ge3`$ and $`n=a(d+1)-1`$. Take a maximum independent set. The covering bound forces its size to be $`a`$. Its closed neighborhoods cover every vertex exactly once except for one vertex covered twice.
 
-For each of the $`a-2`$ centers outside that overlap, its closed neighborhood is a clique. Two nonadjacent vertices there could otherwise replace the center and enlarge the independent set, since neither sees any other center. The clique has size $`d+1`$, so regularity makes it a whole component. Removing those components leaves a $`d`$-regular graph on $`2d+1`$ vertices with independence number at most two. Its complement is also $`d`$-regular. The odd-cycle bound gives $`5d\le 2(2d+1)`$, hence $`d\le2`$. Parity excludes $`d=1`$.
+For each of the $`a-2`$ centers outside that overlap, its closed neighborhood is a clique. Two nonadjacent vertices there could otherwise replace the center and enlarge the independent set, since neither sees any other center. The clique has size $`d+1`$, so regularity makes it a whole component. Removing those components leaves a $`d`$-regular graph on $`2d+1`$ vertices with independence number at most two. Its complement is also $`d`$-regular. The triangle-free degree bound gives $`5d\le 2(2d+1)`$, hence $`d\le2`$. Parity excludes $`d=1`$.
 
 ## 2. Constructions for one or two parts and the exceptional case
 
@@ -37,9 +43,16 @@ For $`a=1`$ we must have $`d=n-1`$. Use the complete graph.
 
 For $`a=2`$ we construct the **complement** $`H`$ of the desired graph. It must be triangle-free, $`r=n-d-1`$ regular, and contain an induced complete bipartite graph with balanced parts on $`s`$ vertices.
 
-**Even order.** Write $`n=2h`$. We have $`s-1\le r\le h`$. Use two copies of the integers modulo $`h`$. Join left $`i`$ to right $`i,i+1,\ldots,i+r-1`$. Put $`b=\lfloor s/2\rfloor`$. Left indices $`0,\ldots,b-1`$ and right indices $`b-1,\ldots,s-2`$ give the required subgraph, since every right-minus-left difference lies between zero and $`s-2`$.
+**Even order.** Write $`n=2h`$, $`p=\lfloor s/2\rfloor`$ and $`q=s-p`$. Then $`s-1\le r\le h`$. Use a bipartite complement with $`h`$ vertices on each side, and split off blocks of sizes $`p`$ and $`q`$ on the left and right. Prescribe the four edge counts below.
 
-**Odd order.** Write $`r=2k`$, where $`k\ge1`$ by parity and normalization, and $`n=5k+2u+\varepsilon`$ with $`u\ge0`$ and $`\varepsilon\in\{0,1\}`$. The odd-cycle bound makes this possible. Use five independent blocks in cyclic order. The last block is nonempty since $`\varepsilon=1`$ implies $`k`$ is even.
+| Left / right | Selected $`q`$ | Other $`h-q`$ |
+| :--- | ---: | ---: |
+| Selected $`p`$ | $`pq`$ | $`p(r-q)`$ |
+| Other $`h-p`$ | $`q(r-p)`$ | $`r(h-s)+pq`$ |
+
+All counts are nonnegative. The unused capacity in the last block pair is $`(h-r)(h-s)`$, and the other bounds follow from $`r\le h`$. Each row or column total is $`r`$ times its block size. The [distribution lemma](FLOW.md#distributing-counts) makes the degrees exactly $`r`$ while keeping the selected rectangle complete.
+
+**Odd order.** Write $`r=2k`$, where $`k\ge1`$ by parity and normalization, and $`n=5k+2u+\varepsilon`$ with $`u\ge0`$ and $`\varepsilon\in\{0,1\}`$. The triangle-free degree bound makes this possible. Use five independent blocks in cyclic order. The last block is nonempty since $`\varepsilon=1`$ implies $`k`$ is even.
 
 | Block | Size | Edges to the next block |
 | :--- | ---: | ---: |

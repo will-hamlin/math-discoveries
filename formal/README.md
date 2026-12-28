@@ -1,34 +1,46 @@
-# Lean proofs for Question 6.3
+# A formal answer to Galvin and Marmorino’s Question 6.3
 
-[Main argument](../results/induced-zykov/PROOF.md) · [Flow and rounding](../results/induced-zykov/FLOW.md) · [Audit](Audit.lean)
+[Main theorem](Zykov/Question.lean) · [Original question](https://arxiv.org/pdf/2410.19959v1#page=28) · [Written proof](../results/induced-zykov/PROOF.md) · [Audit](Audit.lean)
 
-The theorem [`columns`](Zykov/Columns.lean) constructs the requested graph for all normalized parameters with at least three parts, except when the order is one below the covering bound. This includes the degree, independence bound, part sizes and every adjacency inside the selected vertices. See [the definitions](Zykov/Problem.lean) for the precise conclusion. The necessary conditions and exceptional families are still covered by the written proof.
+**Yes.** The conclusion is an induced subgraph isomorphic to the complement of a Turán graph. In the following statement, every mathematical definition comes from Lean or mathlib.
 
-## Build
+```lean
+open SimpleGraph
+open scoped Classical
+
+theorem galvin_marmorino (n d a : ℕ)
+    (feasible_input : ∃ G : SimpleGraph (Fin n), G.IsRegularOfDegree d ∧ G.indepNum ≤ a) :
+    let s := min (n/2) (n-d)
+    ∃ H : SimpleGraph (Fin n), H.IsRegularOfDegree d ∧ H.indepNum ≤ a ∧
+      ∃ S : Finset (Fin n), S.card = s ∧
+        Nonempty (H.induce (S : Set (Fin n)) ≃g (turanGraph s a)ᶜ)
+```
+
+The input and output graphs may be different. The target has $`s`$ vertices, with $`s=\lfloor n/2\rfloor`$ when $`d\le n/2`$ and $`s=n-d`$ when $`d\ge n/2`$. In [mathlib’s Turán graph](https://github.com/leanprover-community/mathlib4/blob/v4.33.1/Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean#L62-L66), two vertices are adjacent exactly when their indices have different residues modulo $`a`$. In its complement each residue class is a clique. Their sizes differ by at most one. Isomorphism of the **induced** graph checks edges and nonedges.
+
+The same file proves [`graph_criteria`](Zykov/Question.lean), a numerical characterization of feasible triples for $`1\le d<n`$ and $`1\le a\le s`$. The [matrix statement](Zykov/Main.lean) also gives equality of the constructed graph’s independence number with $`a`$ in that range.
+
+## Build and audit
 
 Install [Elan](https://github.com/leanprover/elan). From this directory run
 
 ```sh
-lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.BigOperators Mathlib.Data.Int.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.GCongr Mathlib.Tactic.Positivity
+lake exe cache get Mathlib.Combinatorics.SimpleGraph.Extremal.Turan Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.BigOperators Mathlib.Data.Int.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.GCongr Mathlib.Tactic.Positivity
 lake build Zykov
 lake env lean Audit.lean
 ```
 
-The project pins Lean and mathlib to v4.33.1. The first command downloads the imported mathlib modules and their dependencies. A full `lake exe cache get` works too. The audit prints each listed theorem’s axiom dependencies. The expected set is a subset of `propext`, `Classical.choice` and `Quot.sound`.
+The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and mathlib to v4.33.1. The first command downloads the imported mathlib modules and their dependencies. A full `lake exe cache get` works too. The [audit](Audit.lean) prints each named theorem’s axiom dependencies. The expected set is a subset of `propext`, `Classical.choice` and `Quot.sound`. After fetching the cache, `python -B verify.py --zykov` from the repository root builds this project and enforces that check.
 
-## What the theorems check
+## Where to inspect the proof
 
-A [matrix](Zykov/Basic.lean) is an integer-valued function of two indices. A [mask](Zykov/Trails.lean) is symmetric, zero on the diagonal and has entries between zero and one. It is precisely the adjacency matrix of a simple graph.
-
-| Theorem | Meaning |
+| Question | Proof |
 | --- | --- |
-| [`transport`](Zykov/Transport.lean) | Equal totals and all directed cut inequalities give an integer matrix with the prescribed margins and capacity bounds. |
-| [`cuts_of_covered`](Zykov/Cuts.lean) | The one-set inequality in the note suffices for all cuts of the double cover. |
-| [`cuts_of_hall`](Zykov/Hall.lean) | If each allowed pair can carry the smaller demand, weighted Hall inequalities on independent sets suffice. |
-| [`integral_factor`](Zykov/Factor.lean) | With a clique meeting every allowed pair, even total demand suffices to round the two directed loads to symmetric integer counts. |
-| [`distribute`](Zykov/Distribute.lean) | Valid integer counts with integral cell averages give a simple graph with exactly those counts and degrees. |
-| [`low_endpoint`](Zykov/Low.lean) | Weighted matching inequalities handle the sparse endpoint, including a lone short column. |
-| [`dense_endpoint`](Zykov/Dense.lean) | All cuts hold at the dense endpoint, for equal or unequal row totals. |
-| [`columns`](Zykov/Columns.lean) | Interpolation and integer realization give the required graph on the original vertex type. |
+| What is the statement? | [`galvin_marmorino` and `graph_criteria`](Zykov/Question.lean) use mathlib’s `SimpleGraph`, `IsRegularOfDegree`, `indepNum`, `induce` and `turanGraph`. |
+| What connects the matrices to graphs? | [`Graphs.lean`](Zykov/Graphs.lean) identifies degrees and independent sets, and [`Induced.lean`](Zykov/Induced.lean) constructs the Turán-complement isomorphism from a balanced partition. |
+| Why do the parameters suffice? | [`sufficient`](Zykov/Sufficient.lean) combines [the two-row construction](Zykov/Columns.lean), [complete graphs](Zykov/Union.lean), [two parts](Zykov/Two.lean) and [the pentagon with triangles](Zykov/Sufficient.lean). |
+| Why are the restrictions necessary? | [`necessary`](Zykov/Necessary.lean) uses the [neighborhood count](Zykov/Neighborhoods.lean), [one-vertex-short obstruction](Zykov/Short.lean) and [triangle-free bound](Zykov/Triangle.lean). |
+| How do the two degree endpoints work? | [`low_endpoint`](Zykov/Low.lean) uses [weighted Hall inequalities](Zykov/Hall.lean). [`dense_endpoint`](Zykov/Dense.lean) checks every cut using [row estimates](Zykov/Spread.lean), [one lower cell](Zykov/Singleton.lean) or [several lower cells](Zykov/Many.lean). |
+| Where does integrality enter? | [`transport`](Zykov/Transport.lean) gives directed integer loads. [`integral_factor`](Zykov/Factor.lean) averages them and [pairs odd circuits](Zykov/Rounding.lean). [`distribute`](Zykov/Distribute.lean) realizes the counts on individual vertices. |
 
-The formalization proves transportation by induction on capacity. It [minimizes the number of fractional edges](Zykov/Optimal.lean), [pairs odd circuits](Zykov/Rounding.lean), then [allocates distinct vertex pairs](Zykov/Allocate.lean) and balances degrees by minimizing their sum of squares. These proofs are independent of the Python generator.
+The proof has no finite search limit. Its existence argument is independent of the [executable generator](../results/induced-zykov/construct.py), whose output is checked separately.

@@ -16,8 +16,10 @@
 
 ### 2. [Galvin and Marmorino’s induced-subgraph question](results/induced-zykov/)
 
-[Proof](results/induced-zykov/PROOF.md) · [Flow lemma](results/induced-zykov/FLOW.md) · [Dense case](results/induced-zykov/DENSE.md) · [Generator](results/induced-zykov/construct.py) · [Source](results/induced-zykov/SOURCES.md)
+[Proof](results/induced-zykov/PROOF.md) · [Lean](formal/Zykov/Question.lean) · [Flow lemma](results/induced-zykov/FLOW.md) · [Dense case](results/induced-zykov/DENSE.md) · [Generator](results/induced-zykov/construct.py) · [Source](results/induced-zykov/SOURCES.md)
 
-**Proposed affirmative answer to Question 6.3.** If a $`d`$-regular graph on $`n`$ vertices with independence number at most $`a`$ exists, one can choose such a graph to contain an induced balanced union of $`a`$ cliques on $`\min(\lfloor n/2\rfloor,n-d)`$ vertices. The proof also characterizes feasible triples.
+**Affirmative answer to Question 6.3.** If a $`d`$-regular graph on $`n`$ vertices with independence number at most $`a`$ exists, one can choose such a graph to contain an induced balanced union of $`a`$ cliques on $`\min(\lfloor n/2\rfloor,n-d)`$ vertices. The proof also characterizes feasible triples.
 
-**Written proof and partial formal verification.** [Lean checks the main construction](formal/) for at least three parts, excluding the one-vertex-short case. An independent checker has validated 20,427 generated graphs through order 64. The finite tests alone would not settle the question.
+**✅ Lean verified.** [`Zykov.galvin_marmorino`](formal/Zykov/Question.lean) states the full implication using mathlib graph definitions. The induced graph is isomorphic to the complement of a Turán graph. `Zykov.graph_criteria` proves the feasibility test in the normalized range. The [proof guide](formal/) maps the two results to the written argument.
+
+**Independent computation.** A separate checker has validated 20,427 generated graphs through order 64. [Sources and scope](results/induced-zykov/SOURCES.md) distinguish the question from related counting problems and prior constructions.

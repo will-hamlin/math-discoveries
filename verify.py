@@ -30,6 +30,18 @@ THEOREMS = {
         "low_endpoint",
         "dense_endpoint",
         "columns",
+        "two_parts",
+        "pentagon_triangles",
+        "triangle_bound",
+        "sufficient",
+        "necessary",
+        "feasible_iff",
+        "question_6_3",
+        "normalized_question",
+        "feasible_graph_iff",
+        "Copy.isomorphism",
+        "galvin_marmorino",
+        "graph_criteria",
     },
 }
 

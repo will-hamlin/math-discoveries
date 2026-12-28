@@ -29,9 +29,16 @@ Lean checks the proof terms with its kernel. The verification script audits the 
 
 ## Induced unions of cliques
 
-The [mathlib project](../formal/) checks the general flow, rounding and distribution lemmas at arbitrary order. After [fetching the cache](../formal/README.md), run `python -B verify.py --zykov`. Use `--lean --zykov` together to build and audit both proofs.
+The [mathlib project](../formal/) proves the full implication for all natural numbers $`n,d,a`$. After [fetching the cache](../formal/README.md), run `python -B verify.py --zykov`. Use `--lean --zykov` together to build and audit both proofs.
 
-The [general proof](../results/induced-zykov/PROOF.md) is written in mathematics. The [generator](../results/induced-zykov/construct.py) computes a graph directly from the three parameters. The [checker](../results/induced-zykov/check.py) reads just a certificate. It checks every edge, degree, selected part and independence bound without using the generator or a flow routine.
+| Declaration | What to inspect |
+| --- | --- |
+| [`galvin_marmorino`](../formal/Zykov/Question.lean) | The premise and conclusion use only standard graph notions. The output contains an induced subgraph isomorphic to the complement of the Turán graph. |
+| [`graph_criteria`](../formal/Zykov/Question.lean) | The four conditions in the proof are necessary and sufficient in the nonempty-parts range. |
+| [`question_6_3`](../formal/Zykov/Main.lean) | Selecting one representative per part proves the exact independence number in that range. |
+| [`feasible_graph_iff`](../formal/Zykov/Graphs.lean) and [`Copy.isomorphism`](../formal/Zykov/Induced.lean) | The matrix model agrees with mathlib on degree, independence and the induced graph. |
+
+The [generator](../results/induced-zykov/construct.py) computes a graph directly from the three parameters. The [checker](../results/induced-zykov/check.py) reads just a certificate. It checks every edge, degree, selected part and independence bound without using the generator or a flow routine. The formal theorem concerns existence. The executable is tested separately and can use a different realization.
 
 To inspect a single graph or repeat the larger finite runs, use
 
