@@ -20,4 +20,4 @@
 
 **Proposed affirmative answer to Question 6.3.** If a $`d`$-regular graph on $`n`$ vertices with independence number at most $`a`$ exists, one can choose such a graph to contain an induced balanced union of $`a`$ cliques on $`\min(\lfloor n/2\rfloor,n-d)`$ vertices. The proof also characterizes feasible triples.
 
-**Written proof and partial formal verification.** [Lean checks the flow and rounding argument](formal/), including distribution to individual vertices. An independent checker has validated 20,427 generated graphs through order 64. The finite tests alone would not settle the question.
+**Written proof and partial formal verification.** [Lean checks the main construction](formal/) for at least three parts, excluding the one-vertex-short case. An independent checker has validated 20,427 generated graphs through order 64. The finite tests alone would not settle the question.

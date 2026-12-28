@@ -27,7 +27,7 @@ The selected vertices induce three isolated edges and a triangle. Any independen
 
 Most cases follow the same plan as the example. Partition the vertices into two rows and $`a`$ columns. Start with the column cliques. Add edges only across columns and never wholly in the first row.
 
-1. At the low end of the degree range, use matchings between columns.
+1. At the low end of the degree range, check a weighted matching condition on the columns.
 2. At the high end, pass to the complement and bound the capacity of every relevant cut.
 3. Interpolate the fractional graphs. A flow produces half-integer edge counts. Euler circuits then make those counts integral while preserving the degrees.
 4. Distribute the counts across actual vertices. Odd-order graphs with independence number two and one exceptional cycle family use separate constructions.
@@ -46,6 +46,6 @@ python -B verify.py
 
 The arguments are order, degree and independence bound. Use $`1\le d<n`$ and $`1\le a\le s`$. The output lists every edge and the selected parts. It also gives a partition certifying the independence bound. [The checker](check.py) works without the generator or its flow algorithm.
 
-**Verification status.** The general result has a written proof. [Lean checks the flow, rounding and distribution lemmas](../../formal/) for arbitrary finite types. Python checks finite instances of the construction. The [source notes](SOURCES.md) distinguish the new argument from existing constructions and describe the larger reproducible checks. No external review or priority claim.
+**Verification status.** The general result has a written proof. [Lean checks the two-row construction](../../formal/) for all normalized triples with at least three parts and order different from $`a(d+1)-1`$. Python checks finite instances of the construction. The [source notes](SOURCES.md) distinguish the argument from existing constructions and describe the larger reproducible checks. No external review or priority claim.
 
 [Back to the catalogue](../../CONTENTS.md)

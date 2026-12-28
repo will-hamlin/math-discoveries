@@ -71,27 +71,31 @@ At degree $`y`$, the [dense endpoint lemma](DENSE.md) supplies the fractional gr
 
 ## 4. The low endpoint
 
-Put $`k=\lceil n/a\rceil`$ and $`t=ak-n`$. There are $`t`$ columns of size $`k-1`$ and $`a-t`$ of size $`k`$. Each column splits as equally as possible between its rows. To see this, write $`s=au+b`$ with $`0\le b<a`$. Every cell in either row has size $`u`$ or $`u+1`$, since $`y=s`$ or $`s+1`$. Among the odd columns, the extra vertices are split evenly between rows, with a possible surplus of one in the second row.
+Here $`y-s`$ is zero or one. Put $`k=\lceil n/a\rceil`$ and $`t=ak-n`$. There are $`t`$ short columns of size $`k-1`$ and the other columns have size $`k`$. Each column splits as equally as possible between its two cells. Indeed both rows use only $`u=\lfloor s/a\rfloor`$ and $`u+1`$.
 
-We use a simple fractional matching on the **extra vertices** of any family of $`m\ge2`$ odd columns accounting for all the odd columns. Let $`p`$ extras be in the first row and $`q`$ in the second. Then $`q=p`$ or $`q=p+1`$. Give each first-to-second pair weight $`1/q`$. These extras are in different columns. If $`q=p+1`$, give each pair of second-row extras weight $`1/(q(q-1))`$, valid since $`q\ge2`$. Every extra receives degree one.
+Set $`d_0=k-1`$ unless $`t=1`$, in which case set $`d_0=k`$. In the second case $`d=k-1`$ would give the excluded one-vertex-short parameters, so always $`d_0\le d`$. Write $`r_i=d_0+1-z_i`$ for each residual degree. The demands are $`x_i r_i`$ and $`y_i r_i`$. Every column has residual degree at most one, with the possible exception of a single short column of residual degree two.
 
-### No short column or at least two
+**A weighted matching test.** Let $`P,Q`$ be the total demands of the first and second rows respectively. We claim that it suffices to prove
 
-When $`t\ne1`$, take $`d_0=k-1\le d`$. Only the short columns need additional degree, one per vertex. If $`t=0`$ there is nothing to do. Otherwise take $`\lfloor(k-1)/2\rfloor`$ vertices in each cell of every short column as its core. In a cyclic ordering of the short columns, match each first-row core bijectively to the next second-row core. If the short size is odd, all long columns are even, so the extra-vertex rule completes the construction.
+```math
+z_i r_i \le P \le Q \qquad\text{for every }i.
+```
 
-### Exactly one short column
+Each allowed pair has capacity at least the smaller of its two demands, since at least one of its columns has residual degree at most one. In the bipartite double cover, replace each cell by one copy per unit of demand on each side and connect all copies of allowed pairs. A perfect matching gives a directed allocation within the original capacities, which can be averaged with its transpose. By Hall’s theorem it suffices to check $`b(S)\le b(N(S))`$ for sets of cells. Indeed a subset of copies has the same neighbors as all copies of its represented cells.
 
-When $`t=1`$, the one-vertex-short obstruction and the exclusion of its exceptional case imply $`d\ge k`$. Take $`d_0=k`$. The short column has $`h=k-1`$ vertices needing degree two. Each of the $`b=a-1\ge2`$ long columns has $`k`$ vertices needing degree one.
+It is enough to test independent sets of cells. In any set $`S`$, put $`R=S\setminus N(S)`$. This is independent. The neighbors of $`R`$ lie outside $`S`$, while $`S\setminus R`$ already lies in $`N(S)`$. Thus the inequality for $`R`$ gives the one for $`S`$.
 
-Select a core of $`L=\lfloor k/2\rfloor`$ vertices in each long cell. Denote the short cell sizes by $`x_0,y_0`$. We have $`2x_0\le h`$, since if the short column is odd it is the only odd one. Distribute the following total weights uniformly over all pairs of vertices of the indicated sets.
+- Two or more first-row cells see the entire second row, which supplies at least $`P`$.
+- A single first-row cell $`X_i`$ sees every second-row cell except $`Y_i`$. Its demand fits since $`x_i r_i+y_i r_i\le Q`$.
+- An independent set containing $`Y_i`$ lies in column $`i`$, and its neighbors include every other column. Its demand is at most $`P`$ and the others supply at least $`P+Q-P=Q`$.
 
-| From the short column | To the long columns | Total weight |
-| :--- | :--- | ---: |
-| First row | Second-row cores | $`2x_0`$ |
-| Second row | First-row cores | $`h`$ |
-| Second row | Second-row cores | $`h-2x_0`$ |
+**Checking the totals.** Write $`A,B`$ for the numbers of first- and second-row vertices in short columns. Then $`0\le B-A\le1`$. If short columns have even size they split equally. Otherwise all long columns split equally, so $`B-A=y-s`$.
 
-Both short cells receive degree two per vertex, and each long core vertex receives $`h/(bL)\le1`$, which also bounds each edge weight. Add the remaining degree $`1-h/(bL)`$ on a cyclic matching of long cores as before. If $`k`$ is odd, the extra vertices of the long columns are exactly all extras, and the same fractional matching applies. This finishes the low endpoint and the proof.
+When $`t\ne1`$, we have $`P=A,\ Q=B`$. For $`t=0`$ all demands vanish. For $`t\ge2`$, the sum $`A+B=t(k-1)`$ implies $`P\ge k-1`$, the largest column demand.
+
+When $`t=1`$, we have $`P=s+A,\ Q=y+B`$. Here $`2s\ge n-1=ak-2\ge3k-2`$ and $`2A\ge k-2`$. Hence $`P\ge2(k-1)`$, which covers both the short column demand $`2(k-1)`$ and each long column demand $`k`$.
+
+This proves the low endpoint. The [formal construction](../../formal/Zykov/Columns.lean) combines it with the [dense endpoint](DENSE.md) and the [rounding argument](FLOW.md).
 
 ## Consequence for counting
 

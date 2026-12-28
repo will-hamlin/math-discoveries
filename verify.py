@@ -27,6 +27,9 @@ THEOREMS = {
         "cuts_of_hall",
         "integral_factor",
         "distribute",
+        "low_endpoint",
+        "dense_endpoint",
+        "columns",
     },
 }
 

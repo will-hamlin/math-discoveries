@@ -2,7 +2,7 @@
 
 [Main argument](../results/induced-zykov/PROOF.md) · [Flow and rounding](../results/induced-zykov/FLOW.md) · [Audit](Audit.lean)
 
-This project checks the integer realization steps of the construction for arbitrary finite types. The parameter bounds and exceptional families are still covered by the written proof.
+The theorem [`columns`](Zykov/Columns.lean) constructs the requested graph for all normalized parameters with at least three parts, except when the order is one below the covering bound. This includes the degree, independence bound, part sizes and every adjacency inside the selected vertices. See [the definitions](Zykov/Problem.lean) for the precise conclusion. The necessary conditions and exceptional families are still covered by the written proof.
 
 ## Build
 
@@ -27,5 +27,8 @@ A [matrix](Zykov/Basic.lean) is an integer-valued function of two indices. A [ma
 | [`cuts_of_hall`](Zykov/Hall.lean) | If each allowed pair can carry the smaller demand, weighted Hall inequalities on independent sets suffice. |
 | [`integral_factor`](Zykov/Factor.lean) | With a clique meeting every allowed pair, even total demand suffices to round the two directed loads to symmetric integer counts. |
 | [`distribute`](Zykov/Distribute.lean) | Valid integer counts with integral cell averages give a simple graph with exactly those counts and degrees. |
+| [`low_endpoint`](Zykov/Low.lean) | Weighted matching inequalities handle the sparse endpoint, including a lone short column. |
+| [`dense_endpoint`](Zykov/Dense.lean) | All cuts hold at the dense endpoint, for equal or unequal row totals. |
+| [`columns`](Zykov/Columns.lean) | Interpolation and integer realization give the required graph on the original vertex type. |
 
 The formalization proves transportation by induction on capacity. It [minimizes the number of fractional edges](Zykov/Optimal.lean), [pairs odd circuits](Zykov/Rounding.lean), then [allocates distinct vertex pairs](Zykov/Allocate.lean) and balances degrees by minimizing their sum of squares. These proofs are independent of the Python generator.
