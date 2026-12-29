@@ -141,3 +141,9 @@ Run `python -B verify.py --circular` to check the [three-row cylinder](../result
 Run `python -B verify.py --star-kayles` for the [Lean proof](../results/star-kayles/lean/Audit.lean). The [replay script](../results/star-kayles/replay.py) checks the eight packed rows, rejects a false value for a path of one edge and audits the combined results. Add `--logic` to the local replay command for a shorter run with the table checks left as hypotheses.
 
 [The Python verifier](../results/star-kayles/verify.py) reconstructs the game on labeled graphs and independently checks the recurrence through the first period change at 76 spokes. Run `python -B results/star-kayles/verify.py --full` for 91 labeled boards through 12 edges. The [two C++ programs](../results/star-kayles/README.md#play-and-check) certify and cross-check all 4,097 rows separately. The Python verifier checks the larger table's format and reported extrema.
+
+## Blue Pins
+
+Run `python -B verify.py --blue-pins` for [both games](../results/blue-pins/). The [replay](../results/blue-pins/replay.py) checks ordinary Kayles first, then ten prefix offsets, every cut at every length, and the combined board theorem. It audits [23 statements](../results/blue-pins/lean/Audit.lean) and requires rejection of an altered two-pin value.
+
+The [Python tests](../results/blue-pins/verify.py) check the table entries, all 10,000 legal openings, three recurrences and labeled pins with literal recoloring. Run `python -B results/blue-pins/verify.py --full` for all lengths through 2,400 and direct play through 17 pins.

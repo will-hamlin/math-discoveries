@@ -126,6 +126,14 @@
 
 **Separate computation.** [Two programs](results/star-kayles/PROOF.md#6-the-larger-finite-certificates) certify the full values are eventually periodic through 4,096 spokes. At 76 spokes the [least period changes](results/star-kayles/period.png) from 12 to 48. A common period for all values at each arbitrary fixed spoke count remains open here.
 
+### 15. [Blue Pins](results/blue-pins/)
+
+[Proof](results/blue-pins/PROOF.md) · [Illustrated note](results/blue-pins/note.pdf) · [Puzzle](results/blue-pins/puzzle.png) · [Solver](results/blue-pins/blue.py) · [Scope](results/blue-pins/STATUS.md)
+
+**Two counterexamples to stronger claims suggested by the star problem.** A row with five blue pins in every 120 has unbounded values and an eventual six-step cycle of winners. On 120,000 pins a single move wins out of 10,000. In a second game with every cut allowed, bounded periodic extra options still permit unbounded values. Both games are variants we introduced. The original conjecture for stars remains unresolved here.
+
+**✅ Lean verified.** [The proof](results/blue-pins/lean/Audit.lean) checks both recurrences and their normal-play interpretation, including the [winning openings](results/blue-pins/lean/Together.lean) for any list of whole rows. The winning moves correspond exactly to Nim moves on the block counts.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

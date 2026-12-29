@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Ten thousand openings
+
+[Blue Pins](results/blue-pins/) has a [unique winning opening](results/blue-pins/answer.png) on every positive multiple of 120. [Lean](results/blue-pins/lean/Audit.lean) checks that the winner eventually repeats while game values keep growing, along with a [second example](results/blue-pins/lean/Traded.lean) retaining all cuts.
+
 ## 29 December 2026 — The missing 58
 
 [Star Kayles](results/star-kayles/) has a [complete list](results/star-kayles/losing.png) of losing positions. [Lean](results/star-kayles/lean/Audit.lean) also checks periodicity for each fixed value. [Two computations](results/star-kayles/periods.txt) give exact periods of the full value through 4,096 spokes. The general conjecture remains unresolved here.

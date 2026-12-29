@@ -203,6 +203,9 @@ def main():
         "--star-kayles", action="store_true", help="check Star Kayles winners and fixed values"
     )
     parser.add_argument(
+        "--blue-pins", action="store_true", help="check Blue Pins and the exchange variant"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -236,6 +239,8 @@ def main():
         check_replay("circular", "--recheck", "--negative")
     if args.star_kayles:
         check_replay("star-kayles", "--recheck", "--negative")
+    if args.blue_pins:
+        check_replay("blue-pins", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
