@@ -5,10 +5,12 @@
 Let $`A,D,L=D-A`$ be the adjacency, degree and Laplacian matrices of a connected simple graph on at least two vertices. Write $`q=\operatorname{rank} A`$, $`\rho=\lambda_{\max}(A)`$, $`\mu=\lambda_{\max}(L)`$, and $`R=\sum_{uv\in E}(d_ud_v)^{-1/2}`$. For each integer $`q\ge2`$,
 
 ```math
-\sup_{\operatorname{rank} A=q}\frac{R}{\mu}=\frac{\lfloor q/2\rfloor}{2}. \tag{1}
+\sup_{\operatorname{rank} A=q}\frac{R}{\mu}=\frac{\lfloor q/2\rfloor}{2},
+\qquad
+\sup_{\operatorname{rank} A=q}\frac{R}{\rho}=\lfloor q/2\rfloor. \tag{1}
 ```
 
-The supremum is attained only for $`q=2,3`$, by balanced complete bipartite and balanced complete tripartite graphs, respectively. Consequently $`R-\mu\le0`$ for $`q\le5`$, while $`R-\mu`$ is unbounded at **each** fixed $`q\ge6`$.
+The first supremum is attained only for $`q=2,3`$, by balanced complete bipartite and balanced complete tripartite graphs, respectively. Consequently $`R-\mu\le0`$ for $`q\le5`$, while $`R-\mu`$ is unbounded at **each** fixed $`q\ge6`$.
 
 ## Take a trace in the right basis
 
@@ -45,6 +47,23 @@ Fix $`s\ge1`$. Take $`s`$ disjoint copies of $`K_{k,k}`$ with sides $`X_i,Y_i`$.
 ```
 
 An old vertex meets at most two such edges, a new one at most $`2k`$. The possible edge between two new vertices costs at most twice the squared norm on those vertices. Thus $`\mu\le2k+2+2\sqrt{k}`$ in both constructions. Sending $`k`$ to infinity gives $`R/\mu\to s/2`$ by the upper bound in (1). In particular $`R-\mu\to+\infty`$ if $`s\ge3`$.
+
+**Adjacency.** Put weight 1 on each old vertex and 2 on each new
+vertex. An old vertex sees total weight at most $`k+4`$, and a new
+vertex at most $`2k+2`$. The maximum of the neighbor weight divided by
+the vertex weight gives $`\rho\le k+4`$. To see this, maximize the ratio
+of the absolute value of an eigenvector coordinate to its weight and
+apply the eigenvalue equation there. Along with the trace bound below,
+this proves the second supremum in (1).
+
+The same graph does both jobs. If $`a<s/2`$ and $`b<s`$, take the
+appropriate parity of chain with $`s`$ blocks and let $`k`$ grow.
+Both $`R-a\mu`$ and $`R-b\rho`$ tend to infinity. This includes negative
+coefficients by replacing them with zero. The
+[formal proof](../../formal/Cazenave/ChainGrowth.lean) chooses a single
+square block size for any requested error and proves the exact threshold
+for bounding $`R-\mu`$ at fixed rank. Its parameter $`s`$ counts the
+links, so it has one more block than links.
 
 ## Four explicit tests and a quadratic replacement
 
@@ -83,6 +102,17 @@ In an eigenbasis of $`A`$, the same trace $`2R=\operatorname{tr}(AN)`$ is bounde
 \frac{R}{(q+\rho)^2}\ge\frac{2s^2-s+1}{(4s+2)^2}\longrightarrow\frac18.
 ```
 
+In fact every smaller constant fails at **every sufficiently large
+rank**, including odd ranks. Set $`k=q`$ and $`s=\lfloor q/2\rfloor`$.
+Then $`R\ge s(q-2)\ge(q-1)(q-2)/2`$ and $`\rho\le q+4`$, so
+
+```math
+0\le (q+\rho)^2/8-R \le (2q+4)^2/8-(q-1)(q-2)/2
+=7q/2+1\le4q.
+```
+
+Dividing by $`(q+\rho)^2\ge q^2`$ gives a deficit of at most $`4/q`$
+in the ratio. [Lean verifies this estimate](../../formal/Cazenave/ChainQuadratic.lean).
 No smaller exponent works with a uniform constant.
 
 [Back to the result](README.md)

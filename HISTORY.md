@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — The rank-six threshold
+
+[Lean verifies](formal/Cazenave/ChainGrowth.lean) that the gap between the Randić index and the largest Laplacian eigenvalue is unbounded at each fixed rank from six onward. Both replacement coefficients are optimal at every rank. The [quadratic constant](formal/Cazenave/ChainQuadratic.lean) is optimal even if only graphs of large odd rank are allowed.
+
 ## 29 December 2026 — Two opening squares cover every winning length
 
 Solved [four-row LinkStones](results/four-rows/) for every width. The [illustrated puzzle](results/four-rows/puzzle.png) asks what changes between 2,027 and 2,028 columns. [Lean](results/four-rows/lean/Audit.lean) checks the exact rule for two openings and proves no single fixed opening always works.

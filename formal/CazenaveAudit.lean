@@ -10,9 +10,16 @@ example : DiameterQuestion.Goal := fun H ↦ DiameterGap.answered H
 
 example : RankBounds.Goal := RankBounds.answered
 example : RankBounds.Corrected := RankBounds.corrected
+example : RankBounds.SharpAtEachRank := RankBounds.sharp_at_each_rank
+example : RankBounds.GapThreshold := RankBounds.gap_threshold
+example : RankBounds.SharpQuadratic := RankBounds.sharp_quadratic
 
 #print axioms RankBounds.answered
 #print axioms RankBounds.corrected
+#print axioms RankBounds.sharp_at_each_rank
+#print axioms RankBounds.gap_threshold
+#print axioms RankBounds.quadratic_deficit
+#print axioms RankBounds.sharp_quadratic
 #print axioms RankBounds.gap_lower
 #print axioms BridgeRadius.answered
 #print axioms RandicGap.Removal.answered
