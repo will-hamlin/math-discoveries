@@ -82,6 +82,14 @@
 
 **✅ Lean verified.** [The audit](results/four-rows/lean/Audit.lean) covers the rules on occupied squares, the winner for every positive width, the impossibility of one fixed choice and the classification of every opening. The [103-state machine](results/four-rows/lean/machine.txt) also settles every position reached during play. Adding a column to a board of width $5k+3$ [multiplies the number of winning starts by eight](results/four-rows/lean/OpeningCount.lean).
 
+### 10. [Move one door](results/clique-tree/)
+
+[Puzzle](results/clique-tree/door.png) · [Solution](results/clique-tree/answer.png) · [Illustrated note](results/clique-tree/note.pdf) · [Proof](results/clique-tree/PROOF.md) · [Lean](results/clique-tree/lean/Audit.lean) · [Strategy](results/clique-tree/rooms.py) · [Prior work](results/clique-tree/STATUS.md)
+
+**Extension of the tree theorem.** On $T\square K_m$, pair adjacent rooms without reuse. Every path of $m$ rooms must meet a paired room, and every paired room must start such a path with all other rooms unpaired. The second player wins exactly when this can be done. With one seat per room this recovers Oginuma and Shinoda’s perfect matching theorem.
+
+**✅ Lean verified.** [The matching is unique](results/clique-tree/lean/SimplePaths.lean) whenever it exists. The proof gives [every winning opening on a corridor](results/clique-tree/lean/Starts.lean), the [solution to both floor plans](results/clique-tree/lean/Door.lean) and [all winning moves on the entire family](results/clique-tree/lean/TreeSolution.lean).
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

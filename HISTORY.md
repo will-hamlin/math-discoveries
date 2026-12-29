@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Moving one door
+
+A [pairing criterion](results/clique-tree/PROOF.md) extends the LinkStones theorem on trees to their Cartesian products with complete graphs. The [formal proof](results/clique-tree/lean/Audit.lean) covers every reachable position. The [puzzle](results/clique-tree/door.png) shows a one-door change that reverses the winner.
+
 ## 29 December 2026 — Four starts become 32
 
 A [103-state automaton](results/four-rows/SCAN.md) gives the winner of every four-row LinkStones position after a legal opening. The [opening map](results/four-rows/openings.png) and [proof](results/four-rows/lean/OpeningCount.lean) explain why going from $5k+3$ to $5k+4$ columns multiplies the number of winning starts by eight.

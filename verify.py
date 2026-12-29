@@ -188,6 +188,9 @@ def main():
         "--four-rows", action="store_true", help="build and recheck four-row LinkStones"
     )
     parser.add_argument(
+        "--clique-tree", action="store_true", help="build and recheck the room pairing theorem"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -211,6 +214,8 @@ def main():
         check_replay("cube-six", "--recheck", "--negative")
     if args.four_rows:
         check_replay("four-rows", "--recheck", "--negative")
+    if args.clique_tree:
+        check_replay("clique-tree", "--recheck")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
