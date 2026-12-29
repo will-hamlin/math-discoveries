@@ -31,11 +31,27 @@ MODULES = (
     "Short",
     "FourRows",
     "Minimum",
+    "Columns",
+    "Growth",
+    "Interval",
+    "ColumnGame",
+    "Detector",
+    "Invariant",
+    "ScanReplay",
+    "Scanner",
+    "OpenWord",
+    "OpeningMap",
+    "OpeningCount",
     "Audit",
 )
 REPORTS = {
     "FourRows": ("Strip.four_rows",),
-    "Audit": ("checkedRules", "checkedFourRows", "checkedOpenings", "checkedMinimum"),
+    "OpeningMap": ("Strip.Scan.every_position", "Strip.Scan.all_openings"),
+    "OpeningCount": ("Strip.Scan.eightfold",),
+    "Audit": (
+        "checkedRules", "checkedFourRows", "checkedOpenings", "checkedMinimum",
+        "checkedEveryPosition", "checkedAllOpenings", "checkedEightfold",
+    ),
 }
 AXIOMS = "[propext, Classical.choice, Quot.sound]"
 
@@ -75,7 +91,7 @@ def main():
     parser.add_argument(
         "--negative",
         action="store_true",
-        help="also require rejection of an illegal reply",
+        help="also require rejection of an illegal reply and a wrong automaton label",
     )
     args = parser.parse_args()
     tools = tool_directory(args.bin)
@@ -96,6 +112,8 @@ def main():
             raise SystemExit("The rules or goal differ from the frozen Game.lean")
         proof = work / "strategy.txt"
         shutil.copyfile(HERE / "lean" / "strategy.txt", proof)
+        machine = work / "machine.txt"
+        shutil.copyfile(HERE / "lean" / "machine.txt", machine)
 
         env = {**os.environ, "LEAN_PATH": str(work)}
         command = [str(lean), "-j2", "-M5300", "-s32768", "-DElab.async=false"]
@@ -138,7 +156,23 @@ def main():
                 print(result.stdout[:1200])
                 raise SystemExit("Expected a kernel error on the first damaged row")
             print("The kernel rejected an illegal reply in row 0.")
-    print("Lean verified the outcome on four rows and the optimal two-square rule.")
+            # The letter 1 is the top corner opening on the one-column board.
+            lines = machine.read_text(encoding="ascii").splitlines()
+            first = int(lines[0].split()[1])
+            row = lines[first].split()
+            row[-1] = str(1 - int(row[-1]))
+            lines[first] = " ".join(row)
+            machine.write_text("\n".join(lines) + "\n", encoding="ascii")
+            result = run("Scanner")
+            if (
+                not result.returncode
+                or "error: (kernel) application type mismatch" not in result.stdout
+                or "check_page FourScan" not in result.stdout
+            ):
+                print(result.stdout[:1200])
+                raise SystemExit("Expected a kernel error on the damaged automaton")
+            print("The kernel rejected a wrong outcome in the automaton.")
+    print("Lean verified all four-row positions after a legal opening and every opening rule.")
 
 
 if __name__ == "__main__":

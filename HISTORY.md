@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Four starts become 32
+
+A [103-state automaton](results/four-rows/SCAN.md) gives the winner of every four-row LinkStones position after a legal opening. The [opening map](results/four-rows/openings.png) and [proof](results/four-rows/lean/OpeningCount.lean) explain why going from $5k+3$ to $5k+4$ columns multiplies the number of winning starts by eight.
+
 ## 29 December 2026 — When equality holds
 
 [Lean classifies](formal/Cazenave/RankAttained.lean) the connected graphs attaining each of the three [replacement bounds](results/randic-rank/PROOF.md#which-graphs-attain-equality). Only a four-cycle and a star with four leaves attain the quadratic bound.

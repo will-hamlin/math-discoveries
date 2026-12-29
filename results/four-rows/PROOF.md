@@ -2,6 +2,10 @@
 
 [Statement and commands](README.md) · [Illustrated note](note.pdf) · [Formal statements](lean/Audit.lean)
 
+This is the independent strategy proof for two fixed choices. The
+[automaton proof](SCAN.md) classifies **every** opening and every
+subsequent legal position.
+
 ## The result
 
 Write $n$ for the width of the four-row board. A is the second square

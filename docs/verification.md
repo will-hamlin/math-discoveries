@@ -72,9 +72,11 @@ The [Python verifier](../results/cube-six/verify.py) checks the [first 14 masks]
 
 ## Four-row LinkStones
 
-Use `python -B verify.py --four-rows` for the [Lean replay](../results/four-rows/replay.py) with `leanchecker` from Lean 4.33.1. The script creates a fresh directory, checks the rules against their recorded digest, verifies all modules and axiom reports, rechecks the proof terms and tests rejection of an illegal reply.
+Use `python -B verify.py --four-rows` for the [Lean replay](../results/four-rows/replay.py) with `leanchecker` from Lean 4.33.1. The script creates a fresh directory, checks the rules against their recorded digest, verifies all modules and axiom reports, rechecks the proof terms and tests rejection of an illegal reply and an incorrect automaton bit.
 
 [Board.lean](../results/four-rows/lean/Board.lean) relates the [two-mask game](../results/four-rows/lean/Game.lean) to moves on previously occupied cells. [FourRows.lean](../results/four-rows/lean/FourRows.lean) and [Minimum.lean](../results/four-rows/lean/Minimum.lean) prove the winner and the optimal two-square rule. Read [the statements](../results/four-rows/lean/Audit.lean) with zero-based column first, then row. The [Python verifier](../results/four-rows/verify.py) checks a separate 108-pattern certificate. The [proof guide](../results/four-rows/PROOF.md) explains why both tables cover infinitely many boards.
+
+The [column proof](../results/four-rows/SCAN.md) checks more than the two fixed squares. The same rules give [every opening](../results/four-rows/lean/OpeningMap.lean), the [exact count](../results/four-rows/lean/OpeningCount.lean) and the winner in [every position after an opening](../results/four-rows/lean/Scanner.lean). The [independent program](../results/four-rows/scan.py) uses a one-column delay to check the automaton for all widths. It compares the answers and minimum-size moves with direct play on 12,750 reachable positions. Run [discover.py](../results/four-rows/discover.py) to reproduce the table from finite games.
 
 ## Staircases
 

@@ -7,6 +7,7 @@ from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import scan
 import verify as v
 
 
@@ -94,6 +95,45 @@ class TestFourRows(unittest.TestCase):
             v.build_lookup([(v.block(1), v.cells(1), v.NONE)])
         with self.assertRaisesRegex(ValueError, "Malformed template"):
             v.build_lookup([(v.block(1), v.cells(16), v.cells(32))])
+
+
+class TestAutomaton(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.machine = scan.read_table()
+
+    def test_counts(self):
+        for k in range(15):
+            expected = (6 * k, 8 * k, 4 * k, 2 * (k + 1), 16 * (k + 1))
+            for w, value in enumerate(expected):
+                n = 5 * k + w
+                actual = sum(
+                    not scan.outcome(self.machine, (0,) * i + (1 << r,) + (0,) * (n-i-1))
+                    for i in range(n) for r in range(4)
+                )
+                self.assertEqual(actual, value)
+
+    def test_total_and_empty(self):
+        self.assertIsNone(scan.reply(self.machine, (15, 15)))
+        for invalid in [(), (0, 0), (16,), (1, 0, 1), (1, 4)]:
+            with self.assertRaises(ValueError):
+                scan.outcome(self.machine, invalid)
+
+    def test_replies(self):
+        self.assertEqual(scan.reply(self.machine, (0, 1, 0, 0, 0, 0)), (1, 0, 1, 0, 0, 0))
+        for n, x, a, b in [(2027, 1, 1, 0), (2028, 3, 2, 4)]:
+            word = [0] * n
+            word[x] = a
+            self.assertTrue(scan.outcome(self.machine, word))
+            word[b] = a
+            self.assertFalse(scan.outcome(self.machine, word))
+
+    def test_table_mutation(self):
+        changed = list(self.machine)
+        first = changed[0][1]
+        changed[first] = changed[first][:-1] + (1 - changed[first][-1],)
+        with self.assertRaisesRegex(ValueError, "at 1$"):
+            scan.prove_kernel(changed)
 
 
 if __name__ == "__main__":

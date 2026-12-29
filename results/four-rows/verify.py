@@ -309,6 +309,9 @@ def direct(n):
 
 
 if __name__ == "__main__":
+    from scan import verify_machine
+
+    verify_machine()
     counts = check()
     print("Verified four-row strategy", dict(counts))
     print("Checked all openings directly on lengths 1 through 4.")

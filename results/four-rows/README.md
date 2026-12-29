@@ -1,4 +1,6 @@
-# Two squares suffice for four-row LinkStones
+# Every winning opening in four-row LinkStones
+
+[One more column](eightfold.png) · [All winning squares](openings.png) · [Illustrated proof](openings.pdf) · [How the automaton works](SCAN.md) · [Find a winning move](scan.py)
 
 [Try the puzzle](puzzle.png) · [See the answer](answer.png) · [Illustrated note](note.pdf) · [Proof](PROOF.md) · [Lean](lean/Audit.lean) · [Prior work](STATUS.md)
 
@@ -13,6 +15,22 @@ Take one square anywhere. Then alternate turns. On your turn take one
 or more empty squares, each sharing a side with a square occupied **before
 your turn began**. Either player's stones count. The last player to move
 wins. The edges of the board do not wrap around.
+
+## One more column
+
+On a 4 × 8 board, just four starting squares win. On a 4 × 9 board, 32
+win. **Adding one column multiplies the number by eight** whenever you
+go from $5k+3$ to $5k+4$ columns. For example, the jump from 2,028 to
+2,029 columns is from 812 to 6,496 winning openings.
+
+![All winning openings in a repeating five-column block, grouped by the last digit of the width](openings.png)
+
+The [full table](SCAN.md#a-rule-for-every-square) tells you which squares
+win. A [103-state automaton](lean/machine.txt) determines the outcome of
+every later position too. For example, run `python -B scan.py 010000`
+to find a winning reply to a top-row opening in the second column of a
+six-column board. Each digit gives the occupied rows in one column, with
+values 1, 2, 4 and 8 from top to bottom.
 
 ## Look at the last digit
 
@@ -33,8 +51,7 @@ column 4. For any width of at least three, pick B if the width ends in
 | Which of A and B win? | A | Both | A | B | B | A | Both | A | B | B |
 
 The pattern repeats every five columns. At width three B is off the
-board. At widths ending in 4 or 9 either choice wins. Other squares can
-win too. The theorem gives a complete classification for A and B.
+board. At widths ending in 4 or 9 either choice wins. This pair of squares is enough to determine a winning first move.
 
 For example, on a board with 2,027 columns only B wins among these two.
 If you open at A, your opponent can win by taking the top left corner.
@@ -53,8 +70,8 @@ to the top left works on all widths from three onward.
 Hiromi Oginuma and Masato Shinoda give the [rules](https://arxiv.org/pdf/2612.31793v1#page=2)
 and study boards up to three rows. They leave the general rectangular
 problem for four or more rows in [Section 6](https://arxiv.org/pdf/2612.31793v1#page=12).
-This settles the four-row outcome. The other dimensions remain a
-separate question.
+The [complete classification](SCAN.md) settles every opening and every
+subsequent legal position on four rows.
 
 Will Hamlin with OpenAI Codex, 29 December 2026. See the
 [literature check](STATUS.md) for scope and limitations. No claim of
@@ -72,7 +89,13 @@ python -B -m unittest test_check
 python -B replay.py --recheck --negative
 ```
 
-The [Python verifier](verify.py) checks a family of 108 patterns on sets
+The [automaton proof](lean/OpeningMap.lean) and [opening count](lean/OpeningCount.lean)
+use 1,140 cases to cover all widths. An [independent verifier](scan.py)
+checks the table, compares ordinary minimax through width four and
+requires rejection of a wrong outcome. Run `python -B discover.py` to
+regenerate the automaton in memory and compare every entry.
+
+The [Python verifier](verify.py) includes the scan and checks a family of 108 patterns on sets
 of squares. It also plays out lengths one to four directly. The
 [tests](test_check.py) compare the reductions with plain game recursion
 on every three-coloring of the eight squares in a 4 × 2 board.
@@ -80,7 +103,6 @@ on every three-coloring of the eight squares in a 4 × 2 board.
 The [Lean proof](lean/FourRows.lean) uses a separate family of 240
 oriented patterns. It builds in a temporary directory, audits the
 axioms of [the results](lean/Audit.lean), replays the compiled modules
-and checks that changing an answer to an illegal move makes the kernel
-reject the proof. Pass `--bin PATH` to locate the toolchain if needed.
+and requires kernel rejection of an illegal reply and a wrong final bit. Pass `--bin PATH` to locate the toolchain if needed.
 The [proof guide](PROOF.md) explains both strategies and the induction
 that makes these finite checks sufficient.

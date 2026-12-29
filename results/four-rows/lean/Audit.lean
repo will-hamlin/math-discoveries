@@ -1,6 +1,7 @@
 import Game
 import Minimum
 import Board
+import OpeningCount
 
 theorem checkedFourRows : Strip.Goal := Strip.four_rows
 
@@ -20,6 +21,24 @@ theorem checkedRules {n s : Nat} (h : sub s (strip n)) :
     Wins (vacancies n s) ↔ ∃ m, canTake n s m ∧ ¬Wins (vacancies n (s ||| m)) :=
   game_rule h
 
+open Strip Strip.Scan in
+theorem checkedEveryPosition {xs : List Nat} (h : Along 16 xs) :
+    ¬Wins (vacancies xs.length (pack xs)) ↔ FourScan.fin (FourScan.read 0 xs) = true :=
+  every_position h
+
+open Strip Strip.Scan in
+theorem checkedAllOpenings :
+    ∀ n x r : Nat, x < n → r < 4 →
+      (¬Wins (opening n x r) ↔ rule (n%5) ((x+1)%5) r = true) :=
+  all_openings
+
+open Strip.Scan in
+theorem checkedEightfold (k : Nat) :
+    openingCount (5*k+4) = 8 * openingCount (5*k+3) := eightfold k
+
+#print axioms checkedEightfold
+#print axioms checkedEveryPosition
+#print axioms checkedAllOpenings
 #print axioms checkedRules
 #print axioms checkedFourRows
 #print axioms checkedOpenings

@@ -10,7 +10,8 @@ The paper's results on at most three rows already include the first
 three lengths here after turning the board sideways. We found no solution
 to the general four-row question in the sources checked.
 
-Our result settles the winner for all widths and describes precisely
-when two specified openings win. The source asks a question and makes
-no prediction about that pair. The proof is computer-assisted.
+Our first proof classifies two specified opening squares for all widths.
+The [stronger result](SCAN.md) classifies every opening and every later
+position using a finite automaton. The source asks a question and makes
+no prediction about the winning squares. Both proofs are computer-assisted.
 Verification of the game statement is distinct from historical priority.
