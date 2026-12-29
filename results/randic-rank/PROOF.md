@@ -57,7 +57,13 @@ Each graph below breaks the proposed bound.
 | 501180 | $`(q+\rho)^{\sqrt2}`$ | Even chain, $`s=16,k=32`$ | 1,039 |
 | 2322190 | $`\operatorname{diam}(G)(q+\rho)`$ | Universal vertex over eight disjoint $`K_{12,12}`$ | 193 |
 
-For the first graph $`R\ge298`$ and $`\mu\le222`$, so both corrections at $`q=6`$ fail. In fact (1) rules out replacing them by **any** finite function of $`q`$ alone at that rank.
+For the 602-vertex graph, the outer blocks have 20,000 edges with endpoint degrees 100 and 101. The middle block has 10,000 edges with degrees 100 and 102. The 400 connector edges have degrees at most 102 and 200. Bounding each square root from above gives
+
+```math
+R > \frac{20000}{100.5}+\frac{10000}{101}+\frac{400}{143}>300.
+```
+
+For the [weighted eigenvalue estimate](HUBS.md#entries-481680-and-477903), use weight 9.9 on the connectors and 1 elsewhere. The resulting bounds are at most 221.8 on X, 200 on Y and $`200\cdot109/99`$ on the connectors. Thus $`\mu<222`$, so both corrections at $`q=6`$ fail. In fact (1) rules out replacing them by **any** finite function of $`q`$ alone at that rank.
 
 For the third test, write the bipartite adjacency matrix with sides $`\bigcup X_i`$ and all other vertices. The row sums of the square on the first side are at most $`k^2+4k`$, counting two-step walks. Its spectral radius is $`\rho^2`$, so $`\rho\le k+2`$. Thus $`q+\rho\le66`$ and $`R\ge497`$. Now $`\sqrt2<10/7`$ and $`66^{10}<497^7`$.
 

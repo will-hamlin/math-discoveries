@@ -76,7 +76,7 @@ The [result page](../results/staircases/README.md#how-the-formal-statement-corre
 
 ## Randić index bounds
 
-After [setting up mathlib](../formal/README.md#randić-index-bounds), run `python -B verify.py --cazenave`. It builds the counterexample to entry 806941 and the four rows of Table 1, then audits their axioms.
+After [setting up mathlib](../formal/README.md#randić-index-bounds), run `python -B verify.py --cazenave`. It builds the counterexamples to five archive entries and the four rows of Table 1, then audits their axioms.
 
 | Declaration | What to inspect |
 | --- | --- |
@@ -90,4 +90,6 @@ The [audit](../formal/CazenaveAudit.lean) checks that each final theorem proves 
 
 ## Randić index and rank
 
-The [Python check](../results/randic-rank/verify.py) runs with `python -B verify.py`. It stores each large graph as classes of vertices with identical neighbors, computes the rank exactly and certifies each eigenvalue bound by a positive definite matrix of rational numbers. The corrected bounds are proved in the [note](../results/randic-rank/PROOF.md). There is no Lean proof.
+The [Python check](../results/randic-rank/verify.py) runs with `python -B verify.py`. It stores each large graph as classes of vertices with identical neighbors, computes the rank exactly and certifies each eigenvalue bound by a positive definite matrix of rational numbers. The checker also verifies both [graphs used in Lean](../results/randic-rank/HUBS.md).
+
+With `--cazenave`, [the audit](../formal/CazenaveAudit.lean) checks [`RankBounds.answered`](../formal/Cazenave/RankBoundsAnswer.lean) against [`RankBounds.Goal`](../formal/Cazenave/RankBoundsQuestion.lean). This uses the adjacency rank, the largest adjacency and Laplacian eigenvalues, the unordered edge sum and the graph diameter. It checks the axioms of [the linear gap estimate](../formal/Cazenave/HubFirst.lean) too. The sharp replacement bounds and their equality cases have [written proofs](../results/randic-rank/PROOF.md).

@@ -8,6 +8,10 @@ example : TailQuestion.Goal := CliqueTails.answered
 example : RadiusQuestion.Goal := fun H ↦ RadiusGap.answered H
 example : DiameterQuestion.Goal := fun H ↦ DiameterGap.answered H
 
+example : RankBounds.Goal := RankBounds.answered
+
+#print axioms RankBounds.answered
+#print axioms RankBounds.gap_lower
 #print axioms BridgeRadius.answered
 #print axioms RandicGap.Removal.answered
 #print axioms CliqueTails.answered

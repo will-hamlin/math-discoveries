@@ -50,7 +50,7 @@
 
 **Corrected bounds.** The written proof shows $`R\le\lfloor q/2\rfloor\mu/2`$ and $`R\le(q+\rho)^2/8`$, with best possible constants.
 
-**Checked in Python.** The counterexamples are verified with exact arithmetic. There is no Lean proof.
+**✅ Lean verified for all four refutations.** [Two graphs](results/randic-rank/HUBS.md) suffice in [Lean](formal/Cazenave/RankBoundsAnswer.lean). The [Python checker](results/randic-rank/verify.py) also verifies the original smaller witnesses. The sharp corrected bounds have written proofs.
 
 ## Combinatorial games
 

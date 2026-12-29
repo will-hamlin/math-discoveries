@@ -119,6 +119,43 @@ def chain(s, k, odd=False):
     return g.finish()
 
 
+def hub(peripheral, k):
+    """One connector from each peripheral X side to the central X side."""
+    g = Classes()
+    xs = []
+    for _ in range(peripheral + 1):
+        x = g.add(k)
+        xs.append(x)
+        g.add(k, x)
+    for x in xs[1:]:
+        g.add(1, xs[0], x)
+    return g.finish()
+
+
+def check_hubs():
+    # Relabelling the central block puts the same 602 vertices in chain order.
+    a = hub(2, 100)
+    b = chain(3, 100)
+    perm = [2, 3, 0, 1, 4, 5, 6, 7]
+    assert [b.size[j] for j in perm] == a.size
+    assert {frozenset(perm[i] for i in edge) for edge in a.joined} == b.joined
+    assert (a.order, a.rank) == (602, 6)
+    weights = [1] * 6 + [10, 10]
+    for i, w in enumerate(weights):
+        total = sum(a.link[i][j] * n * (w + weights[j]) for j, n in enumerate(a.size))
+        assert total <= 222 * w
+    assert a.index > 222 + 72
+
+    # This single graph violates the other two bounds. Use the same coarse
+    # inequalities as the formal proof, so no decimal powers are needed.
+    c = hub(63, 128)
+    assert (c.order, c.rank, c.diameter()) == (16447, 128, 6)
+    assert max(c.degree) <= 256
+    assert c.index > Q(64 * 128**2, 191) > 5400
+    assert 2 * 7**2 < 10**2 and 384**10 < 5400**7 and 6 * 384 < 5400
+    print("Both Lean witnesses checked independently. Orders 602 and 16,447.")
+
+
 def cone(s, k):
     g = Classes()
     sides = []
@@ -132,22 +169,22 @@ def cone(s, k):
 def counterexamples():
     g = chain(3, 100)
     assert (g.order, g.rank) == (602, 6) and g.diameter() > 0
-    assert g.below(222, True) and g.index > 298
+    assert g.below(222, True) and g.index > 300
     assert g.index > 6**2 + 222 and g.index > 2**6 + 222
-    print(f"481680, 477903: order 602, rank 6, mu < 222, R > {float(g.index):.3f}")
+    print("481680, 477903: order 602, rank 6, mu < 222, R > 300")
 
     g = chain(16, 32)
     assert (g.order, g.rank) == (1039, 32) and g.diameter() > 0
     assert g.below(34, False) and g.index > 497
     # sqrt(2) < 10/7 and (32 + 34)^10 < 497^7
     assert 2 * 49 < 100 and 66**10 < 497**7
-    print(f"501180: order 1039, rank 32, rho < 34, R > {float(g.index):.3f}")
+    print("501180: order 1039, rank 32, rho < 34, R > 497")
 
     g = cone(8, 12)
     assert g.order == 193 and g.diameter() == 2
     t = Q(80, 2) - g.rank
     assert g.below(t, False) and g.index > 88
-    print(f"2322190: order 193, rank {g.rank}, diameter 2, D(q + rho) < 80, R > {float(g.index):.3f}")
+    print(f"2322190: order 193, rank {g.rank}, diameter 2, D(q + rho) < 80, R > 88")
 
 
 def families():
@@ -192,5 +229,6 @@ def small_graphs(top=5):
 
 if __name__ == "__main__":
     counterexamples()
+    check_hubs()
     families()
     small_graphs()

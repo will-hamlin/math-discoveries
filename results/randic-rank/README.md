@@ -1,13 +1,13 @@
 # The Randić index is not controlled by rank and the largest eigenvalue
 
-[Proof](PROOF.md) · [Python check](verify.py) · [Source and prior work](SOURCES.md)
+[Proof](PROOF.md) · [Two graphs for all four refutations](HUBS.md) · [Lean](../../formal/Cazenave/RankBoundsAnswer.lean) · [Python check](verify.py) · [Source and prior work](SOURCES.md)
 
 **Four proposed bounds are false.** The [Duhamel–Cazenave archive](https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip) lists these as open for every connected simple graph on at least two vertices. Here $`R=\sum_{uv\in E}(d_ud_v)^{-1/2}`$ is the Randić index, $`q`$ the rank of the adjacency matrix, $`\rho`$ its largest eigenvalue, $`\mu`$ the largest Laplacian eigenvalue and $`D`$ the diameter.
 
 | Entry | Proposed bound | Vertices in our counterexample | $`R`$ | Right side |
 | ---: | :--- | ---: | ---: | ---: |
-| 481680 | $`R\le q^2+\mu`$ | 602 | at least 298 | at most 258 |
-| 477903 | $`R\le2^q+\mu`$ | 602 | at least 298 | at most 286 |
+| 481680 | $`R\le q^2+\mu`$ | 602 | more than 300 | less than 258 |
+| 477903 | $`R\le2^q+\mu`$ | 602 | more than 300 | less than 286 |
 | 501180 | $`R\le(q+\rho)^{\sqrt2}`$ | 1,039 | at least 497 | less than 497 |
 | 2322190 | $`R\le D(q+\rho)`$ | 193 | more than 88 | less than 80 |
 
@@ -31,8 +31,11 @@ From the repository root, run
 
 ```sh
 python -B results/randic-rank/verify.py
+python -B verify.py --cazenave
 ```
 
-The [checker](verify.py) uses exact rational arithmetic and only the standard library. It confirms the rank of each graph, bounds each eigenvalue and compares the two sides. It also tests both corrected bounds on every connected labelled graph with at most five vertices. The general proofs are [written out](PROOF.md) and have **no Lean version**.
+The [checker](verify.py) uses exact rational arithmetic and only the standard library. It confirms the rank of each graph, bounds each eigenvalue and compares the two sides. It also tests both corrected bounds on every connected labelled graph with at most five vertices. The sharp corrected bounds and their equality cases have [written proofs](PROOF.md).
+
+The second command needs [Mathlib](../../formal/). Lean proves all four refutations. It uses the same 602-vertex graph for the first two and one [16,447-vertex graph](HUBS.md) for the other two. The 1,039- and 193-vertex examples in the table are checked separately in Python.
 
 [Back to the catalogue](../../CONTENTS.md)

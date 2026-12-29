@@ -50,6 +50,8 @@ EXPECTED = {
 }
 EXPECTED["Cazenave"] = {
     "BridgeRadius.answered",
+    "RankBounds.answered",
+    "RankBounds.gap_lower",
     "RandicGap.Removal.answered",
     "CliqueTails.answered",
     "RadiusGap.answered",
