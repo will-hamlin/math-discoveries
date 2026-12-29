@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Move one leaf
+
+[Two trees](results/tree-values/puzzle.png) differing in one leaf have a single winning start. [Lean](results/tree-values/lean/Audit.lean) checks all sizes in the family, realization of every value and a [sharp size bound](results/tree-values/SIZE.md).
+
 ## 29 December 2026 — Only one winning cut
 
 [Two stars](results/spokes/) give a puzzle with [12,294 moves](results/spokes/puzzle.png). [Lean](results/spokes/lean/Audit.lean) checks the solution for every size and the [general theorem](results/spokes/PROOF.md#3-one-pile-and-a-finite-game) on adding leaves at a vertex. [Two computations](results/spokes/periods.txt) cover paths through 2,048 edges.

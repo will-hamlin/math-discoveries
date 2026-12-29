@@ -153,3 +153,9 @@ The [Python tests](../results/blue-pins/verify.py) check the table entries, all 
 Run `python -B verify.py --spokes` to build and replay the [extra-leaf theorem](../results/spokes/lean/Audit.lean) and all the winning moves of the two-star puzzle. The [script](../results/spokes/replay.py) imports the ordinary path proof from Star Kayles, checks 38 axiom reports and requires rejection of a false entry at eight spokes and 34 tail edges.
 
 Run `python -B results/spokes/verify.py --full` for the [direct checks](../results/spokes/verify.py) including 131,072 subgraphs of the puzzle's larger component. [Separate instructions](../results/spokes/README.md#rebuild-the-large-table) reproduce all 2,049 rows by two independent C++ calculations. The default verifier compares the first eleven rows with the arbitrary-graph solver.
+
+## Move one leaf
+
+Run `python -B verify.py --tree-values` to build and replay [the proofs](../results/tree-values/lean/Audit.lean), check 50 axiom reports and require rejection of an altered opening count. The build uses Lean 4.33.1 with Std.
+
+Run `python -B results/tree-values/verify.py --full` for [two computations](../results/tree-values/README.md#reproduce) of all opening scores on 35,471 centered trees, plus literal play on the puzzle pair and all connected graphs through seven vertices. The default run checks through 23 vertices for trees and six vertices for general graphs.

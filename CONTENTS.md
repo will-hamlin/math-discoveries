@@ -144,6 +144,14 @@
 
 **Separate computation.** [Two programs](results/spokes/PROOF.md#6-certifying-the-larger-table) give least additive period 2,048 at each tail length from 144 to 2,048. This varies the opposite parameter from the published Star Kayles conjecture.
 
+### 17. [Move one leaf](results/tree-values/)
+
+[Proof](results/tree-values/PROOF.md) · [Size theorem](results/tree-values/SIZE.md) · [Puzzle](results/tree-values/puzzle.png) · [Illustrated note](results/tree-values/note.pdf) · [Solver](results/tree-values/layers.py) · [Prior work](results/tree-values/STATUS.md)
+
+**Can every game value occur on a tree?** Yes. Diameter four suffices and diameter three gives values at most two. With every vertex within two steps of a hub, a value $k\ge4$ requires at least $k(k-1)/2+2$ vertices. [Seven](results/tree-values/seven.png) is the only value giving equality.
+
+**✅ Lean verified.** [The proofs](results/tree-values/lean/Audit.lean) cover the two tree descriptions, the bound and its unique equality shape, and a pair differing in one leaf with just one winning opening, even at [one million dots](results/tree-values/million.png). The diameter reduction is on paper. [Two programs](results/tree-values/README.md#reproduce) independently checked every centered profile through 32 vertices.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
