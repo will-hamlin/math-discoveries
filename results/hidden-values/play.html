@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5ee">
+<title>One letter · A card puzzle</title>
+<style>
+:root{--paper:#f8f5ee;--ink:#172e48;--blue:#244d86;--sub:#53656b;--teal:#086055;--soft:#d7ece2;--red:#a63d25;--line:#c6d3ce;--white:#fffefa;--focus:#bb421c;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif;font-size:16px;line-height:1.48}
+main{max-width:900px;margin:0 auto;padding:22px 32px 30px}
+h1,h2,p{margin:0}button,select{font:inherit;color:inherit;border:none;cursor:pointer;touch-action:manipulation;background:transparent}
+button:disabled{cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.top,.flex,.actions,.deck,.coins,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.flex,.actions{justify-content:space-between}
+.top{margin-bottom:19px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand,.section,.eyebrow{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.125em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:11px}
+.brand:before{content:"";width:31px;height:11px;background:radial-gradient(circle at 5px 50%,var(--blue) 4.5px,transparent 5.1px),radial-gradient(circle at 26px 50%,#d65732 4.5px,transparent 5.1px),linear-gradient(var(--blue),var(--blue)) center/22px 2px no-repeat}
+.deck{background:#e5ebe6;border-radius:10px;gap:1px;padding:4px}
+.deck button{font-weight:700;border-radius:7px;padding:6px 14px;font-size:14px}
+.deck [aria-pressed=true]{background:var(--ink);color:white}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.028em;line-height:1.12}
+h1{font-size:clamp(34px,5vw,50px);margin:0 0 10px}
+h2{font-size:24px}
+.lead{font-size:16px;max-width:770px;line-height:1.56}
+.lead b{color:var(--teal)}
+.table{margin-top:19px;padding:19px 23px 20px;background:#e6eee9;border:1px solid #cadbd1;border-radius:20px}
+.section{color:#31584f}
+.tabletop{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:25px;align-items:center;margin:12px 0 22px}
+.cards,.bonuses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.card{position:relative;display:flex;justify-content:center;align-items:center;height:clamp(69px,10vw,89px);padding:0 4px 2px;background:var(--white);border-radius:10px;border:1.4px solid #9cb9be;box-shadow:0 3px 0 #bdcfc9;font:bold clamp(19px,3.25vw,30px) Georgia,serif;color:var(--blue);transition:transform .12s}
+.card.plain{font:italic clamp(14px,2.3vw,22px) Georgia,serif;color:var(--sub)}
+.card .used{text-decoration:line-through;opacity:.54}
+.card[aria-pressed=true],.bonus[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal);box-shadow:0 3px 0 #073d36;transform:translateY(-3px)}
+.card[aria-pressed=true]:after,.bonus[aria-pressed=true]:after{content:"✓";font:bold 12px system-ui,sans-serif;position:absolute;top:3px;right:6px}
+.card:disabled,.bonus.spent{background:transparent;color:#81918b;border:1px dashed #9bb0a7;box-shadow:none}
+.card:disabled{font-size:18px}
+@media(hover:hover){.card:hover:enabled,.bonus:hover:enabled,.gold:hover:enabled{border-color:var(--teal);transform:translateY(-3px)}.text:hover:enabled{text-decoration:underline}}
+.coins{justify-content:center;flex-direction:column;gap:10px}
+.gold{width:76px;height:76px;border-radius:50%;border:2px solid #c88527;background:#ffe6a9;box-shadow:0 4px 0 #ac6422,inset 0 0 0 5px #f4bc5b,inset 0 0 0 7px #da942c;color:#794010;font:700 32px Georgia,serif}
+.gold[aria-pressed=true]{outline:4px solid var(--teal);outline-offset:5px}
+.gold:disabled{background:none;box-shadow:none;border:1px dashed #9bb0a7;color:#82938e}
+.small,.muted{font-size:13px;color:var(--sub)}
+.bonuses{grid-template-columns:repeat(9,minmax(0,1fr));gap:9px;margin-top:10px}
+.bonus{position:relative;height:51px;border-radius:8px;padding:0 1px 2px;display:grid;align-content:center;color:var(--teal);font-weight:bold;background:white;border:1px solid #7daba1;box-shadow:0 2px 0 #adcac2}
+.bonus.hidden{background:repeating-linear-gradient(135deg,#d2dfd9 0,#d2dfd9 4px,#dae6df 4px,#dae6df 7px);color:#475f5a;border-color:#b8cdc3;box-shadow:none}
+.bonus small{font-size:10px;font-weight:600;line-height:1.1}
+.actions{padding:16px 0;border-bottom:1px solid var(--line);gap:10px}
+.controls{gap:8px}
+.primary,.ghost{font-weight:700;border-radius:9px;padding:11px 18px;font-size:15px}
+.primary{background:var(--teal);color:white}
+.ghost{border:1px solid #afc3ba;background:var(--white);color:var(--teal)}
+.primary:disabled{background:#d4dfda;color:#536a65}
+.text{font-size:14px;font-weight:650;padding:10px 6px;color:var(--blue)}
+.text:disabled{color:#798984}
+#selection{font-size:14px;font-weight:600;color:var(--teal);max-width:355px;overflow-wrap:anywhere}
+#status{margin-top:18px;display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}
+#status p{font-size:15px;flex:1 1 380px;color:var(--sub)}
+#hint{padding:14px 18px;margin-top:14px;background:#fff7e8;border-left:4px solid #ce8027;border-radius:3px 9px 9px 3px}
+details{margin-top:18px;padding:13px 0;border-top:1px solid var(--line)}
+summary{font-weight:700;color:var(--blue);cursor:pointer}
+details p{margin:9px 0;max-width:730px;font-size:15px}
+footer{padding:13px 0 2px;font-size:12px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:650px){
+main{padding:14px 15px}.top{gap:10px;padding-bottom:10px;margin-bottom:15px}.deck button{padding:6px 8px;font-size:13px}.brand{letter-spacing:.075em;font-size:10px;gap:6px}.lead{font-size:14px}
+.table{padding:13px 10px 14px;border-radius:14px;margin-top:13px}
+.tabletop{grid-template-columns:minmax(0,1fr);gap:13px;margin:10px 0 13px}
+.coins{flex-direction:row;gap:14px}.gold{width:45px;height:45px;font-size:20px;box-shadow:0 2px 0 #ac6422,inset 0 0 0 3px #f4bc5b,inset 0 0 0 4px #da942c}
+.cards{gap:10px 6px}.card{height:62px;border-radius:8px;font-size:clamp(15px,4.65vw,22px)}
+.bonuses{gap:4px}.bonus{height:45px;font-size:14px}.bonus small{font-size:8.5px}
+.section,.eyebrow{font-size:10px;letter-spacing:.09em}.small{font-size:12px}.actions{padding:12px 0}.primary,.ghost{font-size:14px;padding:10px 13px}
+#status{margin-top:14px}.controls{gap:4px 7px}.text{padding:8px 4px;font-size:13px}.flex{gap:4px}#selection{width:100%;font-size:13px;max-width:none}
+.card[aria-pressed=true]:after,.bonus[aria-pressed=true]:after{top:1px;right:3px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="brand">LinkStones / One letter</div>
+  <div class="deck" role="group" aria-label="Choose a deck and restart">
+    <button id="original" title="Start the original deck" aria-pressed="true">FG</button><button id="changed" title="Restart with an H added to FG" aria-pressed="false">FGH</button>
+  </div>
+</header>
+<h1>Which move wins?</h1>
+<p class="lead">Take the coin alone, or take any nonempty set of face-up cards. Each letter turns up its own blank bonus at the <b>end of the turn</b>, just once per game. Either player can take face-up bonuses on later turns. <b>Last move wins.</b></p>
+<section class="table" aria-label="Game table">
+  <div class="flex"><span class="section">Face-up cards</span><span class="small" id="count"></span></div>
+  <div class="tabletop">
+    <div class="cards" id="cards"></div>
+    <div class="coins"><button class="gold" id="coin" aria-label="Select the coin" aria-pressed="false">1</button><span class="small" id="coinLabel">Coin only</span></div>
+  </div>
+  <div class="flex"><span class="section">Bonus cards</span><span class="small" id="bonusLabel"></span></div>
+  <div class="bonuses" id="bonuses"></div>
+</section>
+<div class="actions">
+  <div class="controls"><button id="take" class="primary" disabled>Take cards</button><button class="ghost" id="hintButton">Hint</button><button class="text" id="undo" disabled>Undo</button><button class="text" id="reset">Restart</button></div>
+  <span id="selection">Choose cards or the coin.</span>
+</div>
+<div id="live" aria-live="polite" aria-atomic="true">
+  <section id="status"><h2 id="headline">Your turn</h2><p id="message"></p></section>
+  <div id="hint" hidden></div>
+</div>
+<div id="first"><button class="text" id="swap">Let the computer start</button></div>
+<details id="guide">
+  <summary>How to find the winning move</summary>
+  <p>A free card reveals nothing new. Every face-up bonus is free. Crossed-out letters have already given up their bonuses. Ignore them.</p>
+  <p>On paper, find a card with a single remaining letter. Erase that letter everywhere. Repeat and count the distinct letters you erase.</p>
+  <p>With one free card and the coin, odd wins and even loses. For odd with the coin, take every free card and all cards that reveal just the same single bonus. That leaves one free card and an even count.</p>
+  <p>With several free cards and an even count, take all but one of the free cards. With no free cards, take the coin. If the coin is gone, take every free card. Without the coin or any free cards, you lose against perfect play.</p>
+  <p id="trace"></p>
+</details>
+<footer><span>Will Hamlin with OpenAI Codex</span><span>Based on LinkStones by Oginuma and Shinoda</span></footer>
+</main>
+<script id="rules">
+// Pure rules. Bits 0 through 9 are original cards. Bonus A starts at bit 10.
+// A move is a nonempty face-up subset or 0 for the coin. Null means no turn.
+function makeGame(extra) {
+  const names = ["Blank","A","AB","BC","CD","DE","EF",extra ? "FGH" : "FG","GH","HI"];
+  const labels = names.map((s,i) => i ? Array.from(s).reduce((a,c) => a | 1 << (c.charCodeAt(0)-65),0) : 0);
+  const start = {ready:1023, hidden:511, coin:true};
+  function expose(mask,hidden) {
+    let found=0;
+    for (let m=mask&1023; m; m&=m-1) found |= labels[31-Math.clz32(m&-m)];
+    return found & hidden;
+  }
+  function legal(s,m) {
+    return Number.isInteger(m) && (m===0 ? s.coin : m>0 && m<524288 && (m&s.ready)===m);
+  }
+  function play(s,m) {
+    if (!legal(s,m)) throw new Error("Unavailable move");
+    if (!m) return {...s,coin:false};
+    const revealed=expose(m,s.hidden);
+    return {ready:(s.ready^m) | (revealed<<10), hidden:s.hidden^revealed, coin:s.coin};
+  }
+  function inspect(s) {
+    let free=s.ready & ~1023;
+    for (let i=0;i<10;i++) if (s.ready>>i&1 && !(labels[i]&s.hidden)) free |= 1<<i;
+    const order=[];
+    let remaining=s.hidden;
+    for (;;) {
+      let first=0;
+      for (let i=0;i<10;i++) if (s.ready>>i&1) {
+        const a=labels[i]&remaining;
+        if (a && !(a&(a-1))) { first=a; break; }
+      }
+      if (!first) break;
+      remaining ^= first;
+      order.push(first);
+    }
+    let sweep=free;
+    if (order.length) {
+      for (let i=0;i<10;i++) if (s.ready>>i&1 && (labels[i]&s.hidden)===order[0]) sweep |= 1<<i;
+    }
+    return {free,order,sweep};
+  }
+  function winning(s) {
+    const {free,order,sweep}=inspect(s);
+    if (!s.coin) return free||null;
+    if (!free) return 0;
+    if (order.length%2) return sweep;
+    return (free&(free-1))||null;
+  }
+  function reply(s) {
+    const m=winning(s);
+    if (m!==null) return m;
+    const {order,sweep}=inspect(s);
+    if (order.length) return sweep;
+    const keys=s.ready&1022;
+    if (keys) return keys&-keys;
+    return s.ready ? s.ready&-s.ready : s.coin ? 0 : null;
+  }
+  return {start,names,labels,expose,legal,play,inspect,winning,reply};
+}
+</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const alphabet="ABCDEFGHI";
+const bits=x=>{let b=0;while(x){x&=x-1;b++}return b};
+const letters=x=>Array.from(alphabet).filter((_,i)=>x>>i&1).join(", ");
+let game,state,extra,chosen=null,turns=[],message="",ended="";
+const cardButtons=[];
+for (let i=0;i<19;i++){
+  const b=document.createElement("button");
+  b.id="card"+i;
+  byId(i<10 ? "cards" : "bonuses").appendChild(b);
+  b.onclick=()=>select(1<<i);
+  cardButtons.push(b);
+}
+function describe(m) {
+  if (m===0) return "the coin";
+  return cardButtons.map((_,i)=>!(m>>i&1) ? "" : i<10 ? game.names[i] : alphabet[i-10]+" bonus").filter(Boolean).join(" + ");
+}
+function paint(){
+  byId("original").setAttribute("aria-pressed",String(!extra));
+  byId("changed").setAttribute("aria-pressed",String(extra));
+  const ready=state.ready;
+  for(let i=0;i<19;i++) {
+    const b=cardButtons[i], active=Boolean(ready>>i&1), selected=Boolean((chosen||0)>>i&1);
+    b.disabled=!active;
+    b.setAttribute("aria-pressed",String(selected));
+    if(i<10){
+      const name=game.names[i];
+      b.className=i ? "card" : "card plain";
+      if(!active) b.textContent="–";
+      else if(!i) b.textContent=name;
+      else b.innerHTML=Array.from(name).map(c=>state.hidden>>alphabet.indexOf(c)&1 ? c : '<span class="used">'+c+'</span>').join("");
+      const newLetters=letters(game.labels[i]&state.hidden);
+      b.setAttribute("aria-label",name+(active ? newLetters ? ", reveals "+newLetters : ", free" : ", taken"));
+    } else {
+      const hidden=Boolean(state.hidden>>(i-10)&1), c=alphabet[i-10];
+      b.className="bonus"+(hidden?" hidden":active?"":" spent");
+      const label=hidden?"hidden":active?"free":"taken";
+      b.innerHTML="<span>"+c+"</span><small>"+label+"</small>";
+      b.setAttribute("aria-label","Bonus "+c+", "+label);
+    }
+  }
+  byId("coin").disabled=!state.coin;
+  byId("coin").textContent=state.coin?"1":"–";
+  byId("coin").setAttribute("aria-pressed",String(chosen===0));
+  byId("coinLabel").textContent=state.coin?"Coin only":"Coin taken";
+  const n=bits(ready);
+  const legal=(2**n-1)+Number(state.coin);
+  byId("count").textContent=legal.toLocaleString("en-US")+" legal move"+(legal===1?"":"s");
+  byId("bonusLabel").textContent=bits(ready>>10)+" face up · "+bits(state.hidden)+" hidden";
+  byId("take").disabled=!ended && chosen===null;
+  byId("take").textContent=ended?"Play again":chosen===0?"Take coin":chosen?"Take "+bits(chosen)+(bits(chosen)===1?" card":" cards"):"Take cards";
+  byId("hintButton").disabled=Boolean(ended);
+  byId("undo").disabled=!turns.length;
+  byId("first").hidden=turns.length>0;
+  byId("headline").textContent=ended||"Your turn";
+  byId("message").textContent=message;
+  byId("selection").textContent=ended?"Table cleared.":chosen===null?"Choose cards or the coin.":
+    chosen===0?"Coin only.":game.expose(chosen,state.hidden)?"Reveals "+letters(game.expose(chosen,state.hidden))+".":"No new bonuses.";
+  const {order,free}=game.inspect(state);
+  byId("trace").textContent="Current table · "+bits(free)+" free. Erasures in order · "+(order.map(x=>letters(x)).join(" → ")||"none")+".";
+}
+function select(m){
+  if(ended || !game.legal(state,m))return;
+  chosen=m===0 ? chosen===0 ? null : 0 : ((chosen||0)^m)||null;
+  byId("hint").hidden=true;
+  paint();
+}
+function snapshot(){
+  turns.push({state,message});
+  byId("hint").hidden=true;
+}
+function computer(){
+  const m=game.reply(state);
+  if(m===null){ended="You win!";return;}
+  state=game.play(state,m);
+  message+=(message?" ":"")+"Computer took "+describe(m)+".";
+  if(!state.ready&&!state.coin)ended="Computer wins.";
+}
+function reset(variant){
+  extra=variant;
+  game=makeGame(extra);
+  state=game.start;
+  chosen=null;
+  turns=[];
+  ended="";
+  message=extra?"FG is now FGH. Can you win with this deck?":"Just one opening wins. Try it, then switch FG to FGH.";
+  byId("hint").hidden=true;
+  byId("guide").open=false;
+  paint();
+}
+byId("take").onclick=()=>{
+  if(ended){reset(extra);return}
+  if(chosen===null)return;
+  snapshot();
+  state=game.play(state,chosen);
+  message="You took "+describe(chosen)+".";
+  chosen=null;
+  computer();
+  paint();
+};
+byId("undo").onclick=()=>{
+  if(!turns.length)return;
+  ({state,message}=turns.pop());
+  chosen=null;ended="";
+  byId("hint").hidden=true;
+  paint();
+};
+byId("swap").onclick=()=>{
+  if(turns.length)return;
+  snapshot();message="";chosen=null;
+  computer();
+  paint();
+};
+byId("hintButton").onclick=()=>{
+  const hint=byId("hint"), turn=game.winning(state);
+  const {free,order}=game.inspect(state);
+  const tip=turn===null ? "There is no winning move against perfect play." : "Take "+describe(turn)+".";
+  hint.textContent=tip+" You have "+bits(free)+" free "+(bits(free)===1?"card":"cards")+
+    (state.coin?" and "+order.length+" "+(order.length===1?"erasure.":"erasures."):" and no coin.");
+  hint.hidden=!hint.hidden;
+};
+byId("coin").onclick=()=>select(0);
+byId("reset").onclick=()=>reset(extra);
+byId("original").onclick=()=>{if(extra)reset(false)};
+byId("changed").onclick=()=>{if(!extra)reset(true)};
+reset(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Scope and related work
+
+29 December 2026 UTC. The [original status search](../tree-values/STATUS.md) includes independent hidden positions with arbitrary neighborhoods, and records the narrower common-neighborhood theorem. The [game paper](https://arxiv.org/pdf/2612.31793v1#page=12) identifies Sprague–Grundy values as a research direction. This note treats the zero and one tests for the independent case, a corresponding group criterion, and the entire value when erasure is complete. The examples are our formulations. The full-value problem for arbitrary incidences remains open in this work.
+
+The arithmetic expression in the complete case is established in the Nim literature. See [Boros, Gurvich, Kitrossky and Makino, Integers 23 (2023), p. 4, equations 1 and 2](https://math.colgate.edu/~integers/xg7/xg7.pdf#page=4) for the Jenkyns–Mayberry formula and its original parameters in hypergraph Nim. Our proof takes the hidden count, free count and total remaining count as inputs. It derives the required range of moves directly from the card incidences. Neither the arithmetic formula nor the erasure algorithm itself is claimed as new.
+
+Additional searches for LinkStones with “Jenkyns”, “Mayberry”, “triangular”, “Sprague”, “independent hidden set” and “Grundy”, and for the formula with “slow Nim”, “selective compound” and “hypergraph” did not locate an exact treatment of this deck problem. The all-size table in [EDITS.md](EDITS.md) concerns the constructed family. No priority or peer-review claim.

@@ -168,6 +168,14 @@
 
 **✅ Lean verified.** [The proof](results/thin-trees/lean/Audit.lean) covers any number of arms, a sharp rule for adding a chain to a game, and all blank values at maximum degree three. A [separate census](results/thin-trees/README.md#verify-the-census) finds just [one tree](results/thin-trees/sixteen.png) worth eight among 32,508 shapes through size 16.
 
+### 20. [One letter changes the winner](results/hidden-values/)
+
+[Play offline](results/hidden-values/play.html) · [Proof](results/hidden-values/PROOF.md) · [Puzzle](results/hidden-values/puzzle.png) · [All edits](results/hidden-values/edits.png) · [Illustrated note](results/hidden-values/note.pdf) · [Calculator](results/hidden-values/cards.py) · [Prior work](results/hidden-values/STATUS.md)
+
+**Ten cards, one coin, 1,024 moves.** Only taking the blank and A together wins. Change one letter and no move wins. The same rule handles one coin for any deck. If you can cross out every letter, three counts give the entire value.
+
+**✅ Lean verified.** [The proof](results/hidden-values/lean/Audit.lean) covers every winning move in the one-coin game, the full formula when all letters erase, and the number of edits that flip the winner at every size. The [full table of edited values](results/hidden-values/EDITS.md) has a separate written argument and two finite checks.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

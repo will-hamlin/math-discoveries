@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — One letter changes the winner
+
+[The card game](results/hidden-values/) gives a linear-time test for the value one on independent hidden vacancies and a full value formula under complete erasure. The [1,024 moves](results/hidden-values/lean/CountMoves.lean) and [blank-card jump](results/hidden-values/lean/Jump.lean) are machine checked.
+
 ## 29 December 2026 — Every move gets a turn
 
 [Doubling the arms](results/thin-trees/) gives a unique winning move for every coin count smaller than the number of empty dots. [Lean](results/thin-trees/lean/Audit.lean) also gives the sharp degree-three bound. [Two computations](results/thin-trees/census.txt) agree through size 16.

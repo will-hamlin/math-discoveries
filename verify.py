@@ -218,6 +218,9 @@ def main():
         "--thin-trees", action="store_true", help="check the doubling arms, chain theorem and degree-three spectrum"
     )
     parser.add_argument(
+        "--hidden-values", action="store_true", help="check the card puzzle, erasure criteria and exact value formulas"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -261,6 +264,8 @@ def main():
         check_replay("linear-values", "--recheck", "--negative")
     if args.thin_trees:
         check_replay("thin-trees", "--recheck", "--negative")
+    if args.hidden_values:
+        check_replay("hidden-values", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

@@ -171,3 +171,9 @@ Run `python -B results/linear-values/verify.py --full` to check every line, all 
 Run `python -B verify.py --thin-trees` to rebuild and replay [the degree and arm proofs](../results/thin-trees/lean/Audit.lean), check 53 axiom reports and require rejection of a false five-coin reply. The replay uses three modules from the tree-values result.
 
 Run `python -B results/thin-trees/verify.py --full` to verify all ten finite tables, the first six doubling menus, 33,867 small game graphs and the complete [tree counts](../results/thin-trees/census.txt). The [C++ instructions](../results/thin-trees/README.md#verify-the-census) give a second census by literal play.
+
+## One letter changes the winner
+
+Run `python -B verify.py --hidden-values` for the [card proof](../results/hidden-values/lean/Audit.lean), 125 axiom reports, clean replay and rejection of a wrong count of edits. Five modules come from the tree-values result.
+
+Run `python -B results/hidden-values/verify.py --full` to check all edits through nine labeled cards and all 70,144 small incidence matrices. The [C++ instructions](../results/hidden-values/README.md#reproduce-the-counts) replay 5,419,345,681 card transitions separately.
