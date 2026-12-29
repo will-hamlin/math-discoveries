@@ -13,6 +13,9 @@ example : RankBounds.Corrected := RankBounds.corrected
 example : RankBounds.SharpAtEachRank := RankBounds.sharp_at_each_rank
 example : RankBounds.GapThreshold := RankBounds.gap_threshold
 example : RankBounds.SharpQuadratic := RankBounds.sharp_quadratic
+example : RankBounds.LapEquality := RankBounds.lap_equality
+example : RankBounds.AdjEquality := RankBounds.adj_equality
+example : RankBounds.QuadraticEquality := RankBounds.quadratic_equality
 
 #print axioms RankBounds.answered
 #print axioms RankBounds.corrected
@@ -20,6 +23,9 @@ example : RankBounds.SharpQuadratic := RankBounds.sharp_quadratic
 #print axioms RankBounds.gap_threshold
 #print axioms RankBounds.quadratic_deficit
 #print axioms RankBounds.sharp_quadratic
+#print axioms RankBounds.lap_equality
+#print axioms RankBounds.adj_equality
+#print axioms RankBounds.quadratic_equality
 #print axioms RankBounds.gap_lower
 #print axioms BridgeRadius.answered
 #print axioms RandicGap.Removal.answered

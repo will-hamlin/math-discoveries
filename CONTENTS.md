@@ -50,7 +50,7 @@
 
 **Corrected bounds.** The written proof shows $`R\le\lfloor q/2\rfloor\mu/2`$ and $`R\le\lfloor q/2\rfloor\rho\le(q+\rho)^2/8`$.
 
-**✅ Lean verified for all four refutations, the corrected inequalities and sharpness.** [Two graphs](results/randic-rank/HUBS.md) suffice in [Lean](formal/Cazenave/RankBoundsAnswer.lean). The [Python checker](results/randic-rank/verify.py) also verifies the original smaller witnesses. Lean [proves the corrected bounds](formal/Cazenave/RankReplacement.lean). It also proves the [optimality statements](formal/Cazenave/RankOptimal.lean) and the rank-six threshold. The note discusses equality cases.
+**✅ Lean verified for all four refutations, the corrected inequalities, sharpness and equality.** [Two graphs](results/randic-rank/HUBS.md) suffice in [Lean](formal/Cazenave/RankBoundsAnswer.lean). The [Python checker](results/randic-rank/verify.py) also verifies the original smaller witnesses. Lean [proves the corrected bounds](formal/Cazenave/RankReplacement.lean). It also proves the [optimality statements](formal/Cazenave/RankOptimal.lean) and the rank-six threshold. The [equality proof](formal/Cazenave/RankAttained.lean) classifies all three cases.
 
 ## Combinatorial games
 

@@ -205,6 +205,7 @@ def families():
 
 def small_graphs(top=5):
     count = 0
+    matched = [0, 0, 0]
     for n in range(2, top + 1):
         pairs = list(combinations(range(n), 2))
         for mask in range(1 << len(pairs)):
@@ -217,16 +218,27 @@ def small_graphs(top=5):
             if len(reached) < n:
                 continue
             g.finish()
-            # Separate lower bounds on the required spectral radii.
+            # Check both sides of each proposed equality numerically, with
+            # exact rational tests at distance 10^-6 from the threshold.
+            # The Lean proofs establish the equivalences without tolerance.
             slack = Q(1, 10**6)
-            t = 2 * g.index / (g.rank // 2) - slack
-            assert not g.below(t, True)
-            t = g.index / (g.rank // 2) - slack
-            assert not g.below(t, False)
-            t = low(8 * g.index) - g.rank - slack
-            assert t <= 0 or not g.below(t, False)
+            complete = all(g.link[i][j] or g.link[i] == g.link[j] for i, j in pairs)
+            parts = len(set(map(tuple, g.link)))
+            balanced = len(set(g.degree)) == 1
+            bipartite = complete and parts == 2
+            p = g.rank // 2
+            tests = [
+                (2 * g.index / p, True, complete and balanced and parts in (2, 3)),
+                (g.index / p, False, bipartite),
+                (low(8 * g.index) - g.rank, False, bipartite and len(g.joined) == 4),
+            ]
+            for i, (t, laplacian, equality) in enumerate(tests):
+                assert not g.below(t - slack, laplacian)
+                assert g.below(t + slack, laplacian) == equality
+                matched[i] += equality
             count += 1
-    print(f"Corrected bounds checked on {count} labelled connected graphs, up to 1/10^6.")
+    print(f"Bounds checked on {count} labelled connected graphs, up to 1/10^6.")
+    print(f"Equality cases matched for Laplacian, adjacency and quadratic bounds {matched}.")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — When equality holds
+
+[Lean classifies](formal/Cazenave/RankAttained.lean) the connected graphs attaining each of the three [replacement bounds](results/randic-rank/PROOF.md#which-graphs-attain-equality). Only a four-cycle and a star with four leaves attain the quadratic bound.
+
 ## 29 December 2026 — The rank-six threshold
 
 [Lean verifies](formal/Cazenave/ChainGrowth.lean) that the gap between the Randić index and the largest Laplacian eigenvalue is unbounded at each fixed rank from six onward. Both replacement coefficients are optimal at every rank. The [quadratic constant](formal/Cazenave/ChainQuadratic.lean) is optimal even if only graphs of large odd rank are allowed.

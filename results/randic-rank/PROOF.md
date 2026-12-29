@@ -10,7 +10,7 @@ Let $`A,D,L=D-A`$ be the adjacency, degree and Laplacian matrices of a connected
 \sup_{\operatorname{rank} A=q}\frac{R}{\rho}=\lfloor q/2\rfloor. \tag{1}
 ```
 
-The first supremum is attained only for $`q=2,3`$, by balanced complete bipartite and balanced complete tripartite graphs, respectively. Consequently $`R-\mu\le0`$ for $`q\le5`$, while $`R-\mu`$ is unbounded at **each** fixed $`q\ge6`$.
+The first supremum is attained only for $`q=2,3`$, by balanced complete bipartite and balanced complete tripartite graphs, respectively. The second is attained exactly by complete bipartite graphs. Consequently $`R-\mu\le0`$ for $`q\le5`$, while $`R-\mu`$ is unbounded at **each** fixed $`q\ge6`$.
 
 ## Take a trace in the right basis
 
@@ -30,9 +30,41 @@ The diagonal of $`N`$ vanishes, so the degree term drops out. In an orthonormal 
 
 The last sum equals the sum of the positive eigenvalues, so it is bounded by the smaller of the two sign counts. This proof needs no common eigenbasis for $`L`$ and $`N`$.
 
-Equality forces every positive mode of $`N`$ into $`\ker L=\operatorname{span}(\mathbf1)`$. The eigenvector with coordinates $`\sqrt{d_v}`$ has eigenvalue 1, so the graph is regular and has only one positive adjacency eigenvalue. The sum of the positive eigenvalues of $`N`$ is now 1, forcing $`q=2`$ or $`3`$. For two nonadjacent vertices the difference of their coordinate vectors lies in $`\mathbf1^\perp`$ and has zero adjacency quadratic form. On that subspace the form is negative semidefinite, so the two vertices have identical neighborhoods. Thus nonadjacency, allowing equality, partitions the graph into independent sets with all edges across different sets. Regularity makes their sizes equal. With $`q'`$ such parts the nonzero action is a scalar multiple of $`J_{q'}-I`$, of rank $`q'`$. Conversely the balanced graphs with two or three parts have $`R=n/2`$ and $`\mu=n`$, giving equality.
+## Which graphs attain equality?
 
-## Reach the bound at every rank
+Write $`p=\lfloor q/2\rfloor`$. The [formal statements](../../formal/Cazenave/RankEquality.lean) distinguish parts by open neighborhoods. Vertices in the same part have the same neighbors. Edges join every pair of vertices from different parts and no pair in the same part.
+
+| Equality | All connected examples |
+|---|---|
+| $`R=p\mu/2`$ | Complete bipartite or tripartite graphs with all parts the same size |
+| $`R=p\rho`$ | All complete bipartite graphs |
+| $`R=(q+\rho)^2/8`$ | A four-cycle or a star with four leaves |
+
+**The common step.** In the trace argument, let $`B`$ be $`-L`$ with interval $`[-\mu,0]`$ or $`A`$ with interval $`[-\rho,\rho]`$. Write the endpoints as $`l,u`$. Each term with $`\nu_i>0`$ uses the upper endpoint and each term with $`\nu_i<0`$ uses the lower one. If the final bound is attained, every one of these estimates is exact. A unit vector attaining an endpoint of the quadratic form is an eigenvector there, by expanding it in an eigenbasis of $`B`$. Thus $`(uI-B)(B-lI)N=0`$. The [matrix identities](../../formal/Cazenave/RankProduct.lean) are
+
+```math
+L(\mu I-L)N=0,\qquad A^2N=\rho^2 N,
+```
+
+each under its own equality hypothesis.
+
+**Laplacian.** Every column of $`(\mu I-L)N`$ is constant because the graph is connected. Compare entries $`i,j`$ and $`j,j`$ in column $`j`$. Since $`N_{jj}=0`$ and all nonzero entries in that column occur at neighbors of $`j`$, this gives
+
+```math
+(\mu-d_i)N_{ij}=\sum_{k\,:\,k\not\sim i}N_{kj}.
+```
+
+The sum includes $`i`$. If $`i`$ misses $`j`$, then every vertex missed by $`i`$ also misses $`j`$, since the terms are nonnegative. Thus nonadjacency partitions the vertices into independent sets with every edge present across parts. For adjacent $`i,j`$, every term on the right now equals $`N_{ij}>0`$. There are $`n-d_i`$ terms, so $`\mu=n`$.
+
+In any connected graph on $`n\ge2`$ vertices, $`2R\le n`$ with equality exactly when all degrees agree. Indeed $`n-2R=\sum_{ij\in E}(1/\sqrt{d_i}-1/\sqrt{d_j})^2`$. We also have $`\mu\le n`$ by bounding the sum of squared differences along edges by the sum over all vertex pairs. So $`2R=p\mu=pn`$ forces equal degrees and $`p=1`$. The [rank](../../formal/Cazenave/RankParts.lean) is the number of parts, as deleting duplicate rows and columns leaves $`J-I`$ of that size. Thus there are two or three parts, necessarily of equal size. Conversely these graphs have $`p=1`$ and $`n=2R\le\mu\le n`$.
+
+**Adjacency.** The $`i,j`$ entry of $`A^2N`$ is positive exactly when there is a walk of three steps from $`i`$ to $`j`$. Hence every such walk has adjacent endpoints. Vertices sharing a neighbor must have identical neighborhoods, since any neighbor of the first is three steps from the second. Along any walk the neighborhoods therefore alternate between at most two possibilities. Connectedness gives exactly two, with every edge present across the two parts.
+
+Conversely, in $`K_{a,b}`$, each edge has endpoint degree product $`ab`$. Hence $`R=\sqrt{ab}`$. The positive vector with coordinates $`\sqrt{d_i}`$ has adjacency eigenvalue $`\sqrt{ab}`$, which is the largest by the weighted row bound. As $`q=2`$, equality holds.
+
+**Quadratic.** Equality in $`R\le p\rho\le q\rho/2\le(q+\rho)^2/8`$ also requires $`q=\rho`$. On $`K_{a,b}`$ this says $`ab=4`$, giving precisely $`K_{1,4}`$ and $`K_{2,2}`$. Both work. [Lean checks both directions of all three classifications](../../formal/Cazenave/RankAttained.lean).
+
+## Approach the bound at every rank
 
 Fix $`s\ge1`$. Take $`s`$ disjoint copies of $`K_{k,k}`$ with sides $`X_i,Y_i`$. Between consecutive blocks put one new vertex $`z_i`$ adjacent to all of $`X_i\cup X_{i+1}`$ and nothing else. This is the even construction. For the odd construction also add $`w`$ adjacent to $`X_1\cup Y_1`$ and to $`z_1`$ if it exists. That last edge matters for the rank.
 

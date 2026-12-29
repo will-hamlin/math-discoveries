@@ -25,6 +25,8 @@ R\le\lfloor q/2\rfloor\rho\le\frac{q\rho}{2}\le\frac{(q+\rho)^2}{8}.
 
 The coefficients of both $`\mu`$ and $`\rho`$ are best possible at every fixed rank. Rounding down saves $`\rho/2`$ at odd ranks. Any smaller quadratic constant than $`1/8`$ fails at every sufficiently large rank. With any exponent below 2 no constant works for all graphs. The first bound shows that $`R\le\mu`$ holds up to rank 5, so rank 6 is the first place where the first two entries’ correction terms are needed. There, no correction depending on $`q`$ alone can work.
 
+**When equality holds.** For the first bound the only examples are complete bipartite or tripartite graphs with equal part sizes. For $`R=\lfloor q/2\rfloor\rho`$, every complete bipartite graph works and these are all the examples. Only a four-cycle and a star with four leaves attain the quadratic bound.
+
 ## Check it
 
 From the repository root, run
@@ -34,8 +36,8 @@ python -B results/randic-rank/verify.py
 python -B verify.py --cazenave
 ```
 
-The [checker](verify.py) uses exact rational arithmetic and only the standard library. It confirms the rank of each graph, bounds each eigenvalue and compares the two sides. It also tests the corrected bounds on every connected labelled graph with two to five vertices. See the [proof](PROOF.md) for sharpness and equality.
+The [checker](verify.py) uses exact rational arithmetic and only the standard library. It confirms the rank of each graph, bounds each eigenvalue and compares the two sides. It also tests the corrected bounds and equality cases on every connected labelled graph with two to five vertices. See the [proof](PROOF.md) for sharpness and equality.
 
-The second command needs [Mathlib](../../formal/). Lean proves the [universal bounds](../../formal/Cazenave/RankCeilings.lean), [sharpness at every rank and the rank-six threshold](../../formal/Cazenave/RankOptimal.lean), and all four refutations. It uses the same 602-vertex graph for the first two and one [16,447-vertex graph](HUBS.md) for the other two. The 1,039- and 193-vertex examples in the table are checked separately in Python.
+The second command needs [Mathlib](../../formal/). Lean proves the [universal bounds](../../formal/Cazenave/RankCeilings.lean), [sharpness at every rank and the rank-six threshold](../../formal/Cazenave/RankOptimal.lean), the [equality cases](../../formal/Cazenave/RankAttained.lean), and all four refutations. It uses the same 602-vertex graph for the first two and one [16,447-vertex graph](HUBS.md) for the other two. The 1,039- and 193-vertex examples in the table are checked separately in Python.
 
 [Back to the catalogue](../../CONTENTS.md)
