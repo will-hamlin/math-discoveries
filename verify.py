@@ -175,6 +175,9 @@ def main():
         "--linkstones", action="store_true", help="build the LinkStones Lean proofs"
     )
     parser.add_argument(
+        "--cube-six", action="store_true", help="build and recheck the Q6 LinkStones proof"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -194,6 +197,8 @@ def main():
         check_zykov()
     if args.linkstones:
         check_replay("linkstones")
+    if args.cube_six:
+        check_replay("cube-six", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

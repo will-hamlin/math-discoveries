@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Six switches and one winning shape
+
+Added a [solution to six-dimensional LinkStones](results/cube-six/), with an [illustrated puzzle](results/cube-six/puzzle.png) and a [Lean proof](results/cube-six/lean/Classification.lean) of the winner and all winning third moves.
+
 ## 29 December 2026 — Two graphs disprove four rank bounds in Lean
 
 Added a [single construction](results/randic-rank/HUBS.md) with two choices of parameters, each refuting two archive entries. The [formal proof](formal/Cazenave/RankBoundsAnswer.lean) covers all four refutations and a linear lower bound on the gap for the three-block family. [Lean also proves the replacement inequalities](formal/Cazenave/RankReplacement.lean), including the stronger factor obtained by rounding down half the rank when it is odd.

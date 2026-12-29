@@ -64,6 +64,14 @@
 
 **Computer-assisted.** Search programs found the reply tables. Lean and a separate Python checker verify them without relying on the search.
 
+### 8. [The winning shape in six-dimensional LinkStones](results/cube-six/)
+
+[Proof](results/cube-six/PROOF.md) · [Illustrated note](results/cube-six/note.pdf) · [Puzzle](results/cube-six/puzzle.png) · [Lean](results/cube-six/lean/Classification.lean) · [Python](results/cube-six/verify.py) · [Source and literature check](results/cube-six/STATUS.md)
+
+**Answer to a higher-dimensional case.** Oginuma and Shinoda solve dimensions one through five. On the six-dimensional cube every opening wins. A third move wins exactly when it leaves a center, all six neighbors and one vertex two steps away.
+
+**✅ Lean verified.** `CubeSix.first_player` proves the winner. `CubeSix.all_third_moves` classifies every legal third move. `CubeSix.exactly_fifteen` proves that only the 15 single choices win when the opponent took all six neighbors.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

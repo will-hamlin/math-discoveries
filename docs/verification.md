@@ -62,6 +62,14 @@ Run `python -B verify.py --linkstones` to build the Lean proofs. Allow several m
 
 The [Python check](../results/linkstones/verify.py) verifies the same tables separately and compares the reduction with direct play on 4,096 small positions. For a second kernel pass, run `python -B results/linkstones/replay.py --recheck`.
 
+## Six-dimensional LinkStones
+
+Use `python -B verify.py --cube-six`. The extra step needs Lean 4.33.1 with `leanchecker` and no mathlib. The [replay](../results/cube-six/replay.py) builds in a temporary directory, checks the pinned definitions and axiom reports, rechecks every module, then repeats the table proof with a deliberately missing reply and requires rejection.
+
+The [rules](../results/cube-six/lean/Game.lean) test all placements against the occupied vertices from before the turn. The [geometric statement](../results/cube-six/lean/Choices.lean) identifies a ball around an arbitrary center and one additional vertex at distance two. [Classification.lean](../results/cube-six/lean/Classification.lean) proves the equivalence for every legal play through turn three. [Puzzle.lean](../results/cube-six/lean/Puzzle.lean) gives the exact list of 15 winning moves when zero and its six neighbors are occupied.
+
+The [Python verifier](../results/cube-six/verify.py) checks the [first 14 masks](../results/cube-six/positions.txt) for the winner and [16 more](../results/cube-six/additional.txt) for the converse. It enumerates all possible third moves for each size of the second turn. The [tests](../results/cube-six/test_check.py) compare the bit operations with ordinary sets.
+
 ## Staircases
 
 After [setting up mathlib](../formal/README.md), run `python -B verify.py --staircases`. It builds the general theorem and the two-shape proof.
