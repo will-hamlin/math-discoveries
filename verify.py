@@ -212,6 +212,9 @@ def main():
         "--tree-values", action="store_true", help="check LinkStones tree values, sharp bound and one-leaf puzzle"
     )
     parser.add_argument(
+        "--linear-values", action="store_true", help="check the six-dot puzzle, linear construction and tree bounds"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -251,6 +254,8 @@ def main():
         check_replay("spokes", "--recheck", "--negative")
     if args.tree_values:
         check_replay("tree-values", "--recheck", "--negative")
+    if args.linear_values:
+        check_replay("linear-values", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

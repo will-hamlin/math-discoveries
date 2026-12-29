@@ -159,3 +159,9 @@ Run `python -B results/spokes/verify.py --full` for the [direct checks](../resul
 Run `python -B verify.py --tree-values` to build and replay [the proofs](../results/tree-values/lean/Audit.lean), check 50 axiom reports and require rejection of an altered opening count. The build uses Lean 4.33.1 with Std.
 
 Run `python -B results/tree-values/verify.py --full` for [two computations](../results/tree-values/README.md#reproduce) of all opening scores on 35,471 centered trees, plus literal play on the puzzle pair and all connected graphs through seven vertices. The default run checks through 23 vertices for trees and six vertices for general graphs.
+
+## Draw one line
+
+Run `python -B verify.py --linear-values` to replay [the proofs](../results/linear-values/lean/Audit.lean), check 90 axiom reports and require rejection of a corrupted multiplication table. The script uses the game definitions from the adjacent tree-values directory.
+
+Run `python -B results/linear-values/verify.py --full` to check every line, all 27,476 connected labeled graphs through six vertices, every connected shape through seven and the [implicit graph builder](../results/linear-values/build.py). The [hand calculation](../results/linear-values/PROOF.md) explains the winning line.

@@ -152,6 +152,14 @@
 
 **✅ Lean verified.** [The proofs](results/tree-values/lean/Audit.lean) cover the two tree descriptions, the bound and its unique equality shape, and a pair differing in one leaf with just one winning opening, even at [one million dots](results/tree-values/million.png). The diameter reduction is on paper. [Two programs](results/tree-values/README.md#reproduce) independently checked every centered profile through 32 vertices.
 
+### 18. [Draw one line](results/linear-values/)
+
+[Solution](results/linear-values/PROOF.md) · [Tree bound](results/linear-values/TREES.md) · [Puzzle](results/linear-values/puzzle.png) · [Illustrated note](results/linear-values/note.pdf) · [Graph builder](results/linear-values/build.py) · [Prior work](results/tree-values/STATUS.md)
+
+**Can a cycle save dots?** One of ten lines balances three coins. Six dots suffice, while trees need seven. Those minimum sizes are [computational results](results/linear-values/verify.py).
+
+**✅ Lean verified.** [The proofs](results/linear-values/lean/Audit.lean) check the puzzle, a graph of value $k\ge1$ on at most $310k$ vertices and lower bounds on every tree. At $k\ge2^{64}$ at least $k+12$ dots are saved. An [adjustable inequality](results/linear-values/lean/Growth.lean) implies a lower bound of order $k\log k\log\log k$ on trees.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Draw one line
+
+[One of ten lines](results/linear-values/puzzle.png) balances three coins. The [construction](results/linear-values/PROOF.md) gives every positive value at linear cost, while [trees](results/linear-values/TREES.md) require superlinear size. The [Lean proof](results/linear-values/lean/Audit.lean) includes all three claims.
+
 ## 29 December 2026 — Move one leaf
 
 [Two trees](results/tree-values/puzzle.png) differing in one leaf have a single winning start. [Lean](results/tree-values/lean/Audit.lean) checks all sizes in the family, realization of every value and a [sharp size bound](results/tree-values/SIZE.md).
