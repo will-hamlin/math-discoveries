@@ -72,8 +72,10 @@ For the last test, join one new vertex to all vertices of $`s`$ disjoint $`K_{k,
 A useful replacement is
 
 ```math
-R\le q\rho/2\le (q+\rho)^2/8.
+R\le\lfloor q/2\rfloor\rho\le q\rho/2\le (q+\rho)^2/8.
 ```
+
+To get the rounding in the first inequality, return to the eigenbasis of $`N`$. Each unit vector there has adjacency quadratic form between $`-\rho`$ and $`\rho`$. Indeed, taking absolute values of its coordinates bounds the absolute quadratic form from above, and the new vector still has norm one. The positive and negative normalized eigenvalues each contribute at most $`\rho\lfloor q/2\rfloor`$ to the trace $`2R`$. The [Lean proof](../../formal/Cazenave/RankReplacement.lean) uses this argument for both matrices, with intervals $`[0,\mu]`$ for the Laplacian and $`[-\rho,\rho]`$ for adjacency.
 
 In an eigenbasis of $`A`$, the same trace $`2R=\operatorname{tr}(AN)`$ is bounded above by the graph energy $`\sum_i|\lambda_i|\le q\rho`$. See [Arizmendi and Arizmendi](https://doi.org/10.1016/j.laa.2020.09.025) for the energy inequality and its equality cases. The constant $`1/8`$ is sharp already on $`K_{2,2}`$. It is also sharp in the limit of connected graphs of growing rank. Set $`k=2s`$ in the even chain to get
 

@@ -4,7 +4,7 @@
 
 ## 29 December 2026 — Two graphs disprove four rank bounds in Lean
 
-Added a [single construction](results/randic-rank/HUBS.md) with two choices of parameters, each refuting two archive entries. The [formal proof](formal/Cazenave/RankBoundsAnswer.lean) covers all four refutations and a linear lower bound on the gap for the three-block family. The sharp replacement inequalities remain written proofs.
+Added a [single construction](results/randic-rank/HUBS.md) with two choices of parameters, each refuting two archive entries. The [formal proof](formal/Cazenave/RankBoundsAnswer.lean) covers all four refutations and a linear lower bound on the gap for the three-block family. [Lean also proves the replacement inequalities](formal/Cazenave/RankReplacement.lean), including the stronger factor obtained by rounding down half the rank when it is odd.
 
 ## 28 December 2026 — The Randić index and adjacency rank
 

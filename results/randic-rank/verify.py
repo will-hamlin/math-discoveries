@@ -217,14 +217,16 @@ def small_graphs(top=5):
             if len(reached) < n:
                 continue
             g.finish()
-            # Neither bound can fail by as much as 1/10^6.
+            # Separate lower bounds on the required spectral radii.
             slack = Q(1, 10**6)
             t = 2 * g.index / (g.rank // 2) - slack
             assert not g.below(t, True)
+            t = g.index / (g.rank // 2) - slack
+            assert not g.below(t, False)
             t = low(8 * g.index) - g.rank - slack
             assert t <= 0 or not g.below(t, False)
             count += 1
-    print(f"Both corrected bounds hold on {count} labelled connected graphs, up to 1/10^6.")
+    print(f"Corrected bounds checked on {count} labelled connected graphs, up to 1/10^6.")
 
 
 if __name__ == "__main__":

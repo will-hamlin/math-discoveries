@@ -9,8 +9,10 @@ example : RadiusQuestion.Goal := fun H ↦ RadiusGap.answered H
 example : DiameterQuestion.Goal := fun H ↦ DiameterGap.answered H
 
 example : RankBounds.Goal := RankBounds.answered
+example : RankBounds.Corrected := RankBounds.corrected
 
 #print axioms RankBounds.answered
+#print axioms RankBounds.corrected
 #print axioms RankBounds.gap_lower
 #print axioms BridgeRadius.answered
 #print axioms RandicGap.Removal.answered
