@@ -70,6 +70,12 @@ The [rules](../results/cube-six/lean/Game.lean) test all placements against the 
 
 The [Python verifier](../results/cube-six/verify.py) checks the [first 14 masks](../results/cube-six/positions.txt) for the winner and [16 more](../results/cube-six/additional.txt) for the converse. It enumerates all possible third moves for each size of the second turn. The [tests](../results/cube-six/test_check.py) compare the bit operations with ordinary sets.
 
+## Four-row LinkStones
+
+Use `python -B verify.py --four-rows` for the [Lean replay](../results/four-rows/replay.py) with `leanchecker` from Lean 4.33.1. The script creates a fresh directory, checks the rules against their recorded digest, verifies all modules and axiom reports, rechecks the proof terms and tests rejection of an illegal reply.
+
+[Board.lean](../results/four-rows/lean/Board.lean) relates the [two-mask game](../results/four-rows/lean/Game.lean) to moves on previously occupied cells. [FourRows.lean](../results/four-rows/lean/FourRows.lean) and [Minimum.lean](../results/four-rows/lean/Minimum.lean) prove the winner and the optimal two-square rule. Read [the statements](../results/four-rows/lean/Audit.lean) with zero-based column first, then row. The [Python verifier](../results/four-rows/verify.py) checks a separate 108-pattern certificate. The [proof guide](../results/four-rows/PROOF.md) explains why both tables cover infinitely many boards.
+
 ## Staircases
 
 After [setting up mathlib](../formal/README.md), run `python -B verify.py --staircases`. It builds the general theorem and the two-shape proof.

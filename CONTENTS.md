@@ -72,6 +72,14 @@
 
 **✅ Lean verified.** `CubeSix.first_player` proves the winner. `CubeSix.all_third_moves` classifies every legal third move. `CubeSix.exactly_fifteen` proves that only the 15 single choices win when the opponent took all six neighbors.
 
+### 9. [Two squares suffice for four-row LinkStones](results/four-rows/)
+
+[Proof](results/four-rows/PROOF.md) · [Illustrated note](results/four-rows/note.pdf) · [Puzzle](results/four-rows/puzzle.png) · [Lean](results/four-rows/lean/Audit.lean) · [Python](results/four-rows/verify.py) · [Prior work](results/four-rows/STATUS.md)
+
+**A case of Oginuma and Shinoda’s rectangular problem.** On a four-row grid with at least three columns, choose between row 1, column 2 and row 2, column 4. Starting at width three, the winning choices among these two repeat every five columns. With one or two columns the second player wins.
+
+**✅ Lean verified.** [The audit](results/four-rows/lean/Audit.lean) covers the rules on occupied squares, the winner for every positive width, both opening classifications and the impossibility of one fixed choice.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

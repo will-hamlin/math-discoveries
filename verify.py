@@ -178,6 +178,9 @@ def main():
         "--cube-six", action="store_true", help="build and recheck the Q6 LinkStones proof"
     )
     parser.add_argument(
+        "--four-rows", action="store_true", help="build and recheck four-row LinkStones"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -199,6 +202,8 @@ def main():
         check_replay("linkstones")
     if args.cube_six:
         check_replay("cube-six", "--recheck", "--negative")
+    if args.four_rows:
+        check_replay("four-rows", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Two opening squares cover every winning length
+
+Solved [four-row LinkStones](results/four-rows/) for every width. The [illustrated puzzle](results/four-rows/puzzle.png) asks what changes between 2,027 and 2,028 columns. [Lean](results/four-rows/lean/Audit.lean) checks the exact rule for two openings and proves no single fixed opening always works.
+
 ## 29 December 2026 — Six switches and one winning shape
 
 Added a [solution to six-dimensional LinkStones](results/cube-six/), with an [illustrated puzzle](results/cube-six/puzzle.png) and a [Lean proof](results/cube-six/lean/Classification.lean) of the winner and all winning third moves.
