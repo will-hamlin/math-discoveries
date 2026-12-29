@@ -160,6 +160,14 @@
 
 **✅ Lean verified.** [The proofs](results/linear-values/lean/Audit.lean) check the puzzle, a graph of value $k\ge1$ on at most $310k$ vertices and lower bounds on every tree. At $k\ge2^{64}$ at least $k+12$ dots are saved. An [adjustable inequality](results/linear-values/lean/Growth.lean) implies a lower bound of order $k\log k\log\log k$ on trees.
 
+### 19. [Seven moves, seven answers](results/thin-trees/)
+
+[Proof](results/thin-trees/PROOF.md) · [Puzzle](results/thin-trees/puzzle.png) · [Illustrated note](results/thin-trees/note.pdf) · [Calculator](results/thin-trees/arms.py) · [Prior work](results/thin-trees/STATUS.md)
+
+**Can each of a million moves win for a different pile?** Yes. After the center of a tree is marked, use arms of doubling lengths. Twenty arms give 1,048,575 different winning choices as the pile varies.
+
+**✅ Lean verified.** [The proof](results/thin-trees/lean/Audit.lean) covers any number of arms, a sharp rule for adding a chain to a game, and all blank values at maximum degree three. A [separate census](results/thin-trees/README.md#verify-the-census) finds just [one tree](results/thin-trees/sixteen.png) worth eight among 32,508 shapes through size 16.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

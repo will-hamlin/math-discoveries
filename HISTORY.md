@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Every move gets a turn
+
+[Doubling the arms](results/thin-trees/) gives a unique winning move for every coin count smaller than the number of empty dots. [Lean](results/thin-trees/lean/Audit.lean) also gives the sharp degree-three bound. [Two computations](results/thin-trees/census.txt) agree through size 16.
+
 ## 29 December 2026 — Draw one line
 
 [One of ten lines](results/linear-values/puzzle.png) balances three coins. The [construction](results/linear-values/PROOF.md) gives every positive value at linear cost, while [trees](results/linear-values/TREES.md) require superlinear size. The [Lean proof](results/linear-values/lean/Audit.lean) includes all three claims.

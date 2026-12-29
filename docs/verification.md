@@ -165,3 +165,9 @@ Run `python -B results/tree-values/verify.py --full` for [two computations](../r
 Run `python -B verify.py --linear-values` to replay [the proofs](../results/linear-values/lean/Audit.lean), check 90 axiom reports and require rejection of a corrupted multiplication table. The script uses the game definitions from the adjacent tree-values directory.
 
 Run `python -B results/linear-values/verify.py --full` to check every line, all 27,476 connected labeled graphs through six vertices, every connected shape through seven and the [implicit graph builder](../results/linear-values/build.py). The [hand calculation](../results/linear-values/PROOF.md) explains the winning line.
+
+## Seven moves, seven answers
+
+Run `python -B verify.py --thin-trees` to rebuild and replay [the degree and arm proofs](../results/thin-trees/lean/Audit.lean), check 53 axiom reports and require rejection of a false five-coin reply. The replay uses three modules from the tree-values result.
+
+Run `python -B results/thin-trees/verify.py --full` to verify all ten finite tables, the first six doubling menus, 33,867 small game graphs and the complete [tree counts](../results/thin-trees/census.txt). The [C++ instructions](../results/thin-trees/README.md#verify-the-census) give a second census by literal play.
