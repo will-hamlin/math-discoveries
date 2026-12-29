@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — The missing 58
+
+[Star Kayles](results/star-kayles/) has a [complete list](results/star-kayles/losing.png) of losing positions. [Lean](results/star-kayles/lean/Audit.lean) also checks periodicity for each fixed value. [Two computations](results/star-kayles/periods.txt) give exact periods of the full value through 4,096 spokes. The general conjecture remains unresolved here.
+
 ## 29 December 2026 — All, none, all
 
 A [3,237-state table](results/circular/PROOF.md) solves three circular rows of LinkStones. [Lean checks](results/circular/lean/Audit.lean) the opening rule from width 20 and the winning replies from 25. [The puzzle](results/circular/puzzle.png) asks what changes between 24 and 27.

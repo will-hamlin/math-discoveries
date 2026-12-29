@@ -200,6 +200,9 @@ def main():
         "--circular", action="store_true", help="build and recheck three circular LinkStones rows"
     )
     parser.add_argument(
+        "--star-kayles", action="store_true", help="check Star Kayles winners and fixed values"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -231,6 +234,8 @@ def main():
         check_replay("rings", "--recheck", "--negative")
     if args.circular:
         check_replay("circular", "--recheck", "--negative")
+    if args.star_kayles:
+        check_replay("star-kayles", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

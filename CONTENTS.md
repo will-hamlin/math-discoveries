@@ -116,6 +116,16 @@
 
 **✅ Lean verified.** [The proof](results/circular/lean/Audit.lean) covers every position after a legal opening and gives the exact onset and least period. The [winning reply](results/circular/replies.png) stabilizes at 25 columns. After an edge opening the only winning move at 24 takes both horizontal neighbors. At 27 it takes all three neighbors.
 
+### 14. [The missing 58](results/star-kayles/)
+
+[Proof](results/star-kayles/PROOF.md) · [Illustrated note](results/star-kayles/note.pdf) · [Puzzle](results/star-kayles/puzzle.png) · [Solver](results/star-kayles/kayles.py) · [Prior work](results/star-kayles/STATUS.md)
+
+**Partial result on Conjecture 2 of Beideman, Bowen and Müyesser.** A turn removes any nonempty set of edges meeting at a vertex. With six short spokes the losing tail lengths are 34, 43, 46, then 70 and every twelfth length thereafter. Every other spoke count has only finitely many losses.
+
+**✅ Lean verified.** [The proof](results/star-kayles/lean/Audit.lean) covers every star winner, the 15 winning cuts at 58, exact periods through seven spokes and periodicity of each fixed value separately. The [finite memory argument](results/star-kayles/PROOF.md#5-a-fixed-graph-with-one-growing-path) applies to any fixed graph with a growing path. The graph reduction is on paper.
+
+**Separate computation.** [Two programs](results/star-kayles/PROOF.md#6-the-larger-finite-certificates) certify the full values are eventually periodic through 4,096 spokes. At 76 spokes the [least period changes](results/star-kayles/period.png) from 12 to 48. A common period for all values at each arbitrary fixed spoke count remains open here.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
