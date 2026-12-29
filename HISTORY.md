@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — All, none, all
+
+A [3,237-state table](results/circular/PROOF.md) solves three circular rows of LinkStones. [Lean checks](results/circular/lean/Audit.lean) the opening rule from width 20 and the winning replies from 25. [The puzzle](results/circular/puzzle.png) asks what changes between 24 and 27.
+
 ## 29 December 2026 — A billion games before the pattern repeats
 
 A [reversible recurrence](results/rings/PROOF.md) solves LinkStones on a ring of rooms. [Lean](results/rings/lean/Audit.lean) proves pure periodicity at every capacity. Two programs find the [billion-step period](results/rings/billion.png) at 23 seats per room. [A seven-room puzzle](results/rings/puzzle.png) uses just four seats per room.

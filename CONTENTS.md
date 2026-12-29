@@ -108,6 +108,14 @@
 
 **Separate computation.** [Two C++ methods](results/rings/PROOF.md#large-periods) agree through 24 seats. At 23 seats the shortest period is 1,048,019,148 with 94,497,950 winning lengths for Player 1. This number lies outside the Lean checks.
 
+### 13. [Three circular rows](results/circular/)
+
+[Proof](results/circular/PROOF.md) · [Illustrated note](results/circular/note.pdf) · [Puzzle](results/circular/puzzle.png) · [Solver](results/circular/cylinder.py) · [Prior work](results/columns/STATUS.md#cylinders-and-tori)
+
+**An extension of the circular LinkStones results.** With nine columns every opening wins. With ten all lose. With eleven every opening wins again. From 20 onward only the remainder modulo three matters. A multiple of three favors the second player. For remainder one, open on either edge row. For remainder two, choose the middle.
+
+**✅ Lean verified.** [The proof](results/circular/lean/Audit.lean) covers every position after a legal opening and gives the exact onset and least period. The [winning reply](results/circular/replies.png) stabilizes at 25 columns. After an edge opening the only winning move at 24 takes both horizontal neighbors. At 27 it takes all three neighbors.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
