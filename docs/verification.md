@@ -147,3 +147,9 @@ Run `python -B verify.py --star-kayles` for the [Lean proof](../results/star-kay
 Run `python -B verify.py --blue-pins` for [both games](../results/blue-pins/). The [replay](../results/blue-pins/replay.py) checks ordinary Kayles first, then ten prefix offsets, every cut at every length, and the combined board theorem. It audits [23 statements](../results/blue-pins/lean/Audit.lean) and requires rejection of an altered two-pin value.
 
 The [Python tests](../results/blue-pins/verify.py) check the table entries, all 10,000 legal openings, three recurrences and labeled pins with literal recoloring. Run `python -B results/blue-pins/verify.py --full` for all lengths through 2,400 and direct play through 17 pins.
+
+## Two stars and five extra edges
+
+Run `python -B verify.py --spokes` to build and replay the [extra-leaf theorem](../results/spokes/lean/Audit.lean) and all the winning moves of the two-star puzzle. The [script](../results/spokes/replay.py) imports the ordinary path proof from Star Kayles, checks 38 axiom reports and requires rejection of a false entry at eight spokes and 34 tail edges.
+
+Run `python -B results/spokes/verify.py --full` for the [direct checks](../results/spokes/verify.py) including 131,072 subgraphs of the puzzle's larger component. [Separate instructions](../results/spokes/README.md#rebuild-the-large-table) reproduce all 2,049 rows by two independent C++ calculations. The default verifier compares the first eleven rows with the arbitrary-graph solver.

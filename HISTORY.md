@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Only one winning cut
+
+[Two stars](results/spokes/) give a puzzle with [12,294 moves](results/spokes/puzzle.png). [Lean](results/spokes/lean/Audit.lean) checks the solution for every size and the [general theorem](results/spokes/PROOF.md#3-one-pile-and-a-finite-game) on adding leaves at a vertex. [Two computations](results/spokes/periods.txt) cover paths through 2,048 edges.
+
 ## 29 December 2026 — Ten thousand openings
 
 [Blue Pins](results/blue-pins/) has a [unique winning opening](results/blue-pins/answer.png) on every positive multiple of 120. [Lean](results/blue-pins/lean/Audit.lean) checks that the winner eventually repeats while game values keep growing, along with a [second example](results/blue-pins/lean/Traded.lean) retaining all cuts.

@@ -134,6 +134,16 @@
 
 **✅ Lean verified.** [The proof](results/blue-pins/lean/Audit.lean) checks both recurrences and their normal-play interpretation, including the [winning openings](results/blue-pins/lean/Together.lean) for any list of whole rows. The winning moves correspond exactly to Nim moves on the block counts.
 
+### 16. [Two stars and five extra edges](results/spokes/)
+
+[Proof](results/spokes/PROOF.md) · [Illustrated note](results/spokes/note.pdf) · [Puzzle](results/spokes/puzzle.png) · [Solver](results/spokes/graph.py) · [Prior work](results/spokes/STATUS.md)
+
+**What happens when the spoke count increases?** Attach leaves to any fixed vertex of any finite graph. In Graphical Nim the value minus the number attached eventually repeats. The same holds for any fixed finite game with an extra pile that can be reduced alongside a prescribed subset of moves.
+
+**✅ Lean verified.** [The proof](results/spokes/lean/Audit.lean) includes a finite stopping rule, the sharp lower bound for paths and the [complete winning moves](results/spokes/twins.py) on two equal stars, one with a five-edge tail. Twelve is the only positive size with [just one winning cut](results/spokes/answer.png).
+
+**Separate computation.** [Two programs](results/spokes/PROOF.md#6-certifying-the-larger-table) give least additive period 2,048 at each tail length from 144 to 2,048. This varies the opposite parameter from the published Star Kayles conjecture.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
