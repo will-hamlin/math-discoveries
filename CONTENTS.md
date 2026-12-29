@@ -90,6 +90,14 @@
 
 **✅ Lean verified.** [The matching is unique](results/clique-tree/lean/SimplePaths.lean) whenever it exists. The proof gives [every winning opening on a corridor](results/clique-tree/lean/Starts.lean), the [solution to both floor plans](results/clique-tree/lean/Door.lean) and [all winning moves on the entire family](results/clique-tree/lean/TreeSolution.lean).
 
+### 11. [Three changes. Three flips.](results/columns/)
+
+[Puzzle](results/columns/puzzle.png) · [Answer](results/columns/answer.png) · [Illustrated note](results/columns/note.pdf) · [Proof](results/columns/PROOF.md) · [Lean](results/columns/lean/Flips.lean) · [Solver](results/columns/columns.py) · [Prior work](results/columns/STATUS.md)
+
+**Which connections help the first player?** Start with a four-row board. In every column add the edge 1–4, then 1–3, then 2–4. The winner changes at every step exactly when the width is 8, 13, 18, 23, 28 or 33 modulo 35. At width 8 the winning openings number 4, 0, 12 and 0.
+
+**✅ Lean verified.** [The proof](results/columns/lean/Audit.lean) covers all positions after a legal start for each of twelve column shapes at every width. A [five-cycle and a two-site column](results/columns/lean/SameStarts.lean) have exactly the same winning columns. The five-site [fan](results/columns/lean/FanRule.lean) has a 17-column pattern. The census of the ten connected shapes on at most four sites is checked separately in Python.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — Three changes, three flips
+
+Twelve [finite automata](results/columns/PROOF.md) solve all lengths of twelve LinkStones column shapes. [The puzzle](results/columns/puzzle.png) starts from a 4 × 8 rectangle and adds three links per column, one at a time. [Lean checks](results/columns/lean/Flips.lean) exactly when the winner changes three times.
+
 ## 29 December 2026 — Moving one door
 
 A [pairing criterion](results/clique-tree/PROOF.md) extends the LinkStones theorem on trees to their Cartesian products with complete graphs. The [formal proof](results/clique-tree/lean/Audit.lean) covers every reachable position. The [puzzle](results/clique-tree/door.png) shows a one-door change that reverses the winner.
