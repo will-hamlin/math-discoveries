@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — A billion games before the pattern repeats
+
+A [reversible recurrence](results/rings/PROOF.md) solves LinkStones on a ring of rooms. [Lean](results/rings/lean/Audit.lean) proves pure periodicity at every capacity. Two programs find the [billion-step period](results/rings/billion.png) at 23 seats per room. [A seven-room puzzle](results/rings/puzzle.png) uses just four seats per room.
+
 ## 29 December 2026 — Three changes, three flips
 
 Twelve [finite automata](results/columns/PROOF.md) solve all lengths of twelve LinkStones column shapes. [The puzzle](results/columns/puzzle.png) starts from a 4 × 8 rectangle and adds three links per column, one at a time. [Lean checks](results/columns/lean/Flips.lean) exactly when the winner changes three times.

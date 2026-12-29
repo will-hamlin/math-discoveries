@@ -98,6 +98,16 @@
 
 **✅ Lean verified.** [The proof](results/columns/lean/Audit.lean) covers all positions after a legal start for each of twelve column shapes at every width. A [five-cycle and a two-site column](results/columns/lean/SameStarts.lean) have exactly the same winning columns. The five-site [fan](results/columns/lean/FanRule.lean) has a 17-column pattern. The census of the ten connected shapes on at most four sites is checked separately in Python.
 
+### 12. [A game with a billion-step period](results/rings/)
+
+[Proof](results/rings/PROOF.md) · [Illustrated note](results/rings/note.pdf) · [Puzzle](results/rings/puzzle.png) · [Solver](results/rings/rings.py) · [Source and scope](results/rings/STATUS.md)
+
+**An extension of the cyclic LinkStones results.** Around a ring, give each room the same number $m$ of seats. All seats in a room are adjacent. Through a door, only matching colors are adjacent. As the number of rooms grows, the winner repeats starting at length one.
+
+**✅ Lean verified.** The [solution](results/rings/lean/Audit.lean) covers every position after a legal opening, at every capacity. [Any positive eventual period](results/rings/lean/Return.lean) has length at least $m+2$ and ends with a first-player win and two second-player wins when read from length one. Lean also verifies the [seven-room puzzle](results/rings/lean/Replies.lean) and the [shortest periods](results/rings/README.md#what-is-proved-where) through ten seats.
+
+**Separate computation.** [Two C++ methods](results/rings/PROOF.md#large-periods) agree through 24 seats. At 23 seats the shortest period is 1,048,019,148 with 94,497,950 winning lengths for Player 1. This number lies outside the Lean checks.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
