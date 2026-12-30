@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which dot wins? · A million coins</title>
+<style>
+:root{color-scheme:light;--ink:#172b46;--blue:#244d86;--red:#ac3a20;--green:#09685b;--line:#c4d1ce;--paper:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif}
+main{max-width:910px;margin:auto;padding:22px clamp(15px,4vw,38px)}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+small,legend{font-weight:750;letter-spacing:.1em;font-size:12px;color:var(--blue)}
+h1,h2{font:700 38px/1.1 Georgia,serif;margin:12px 0}
+h2{font-size:22px;margin:0 0 10px}
+p{margin:9px 0}
+button,select{font:inherit;border:1px solid var(--line);padding:9px 14px;background:white;color:var(--blue);border-radius:8px;font-weight:650;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #c25e08;outline-offset:3px}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.52;cursor:default}
+button.prime{background:var(--blue);color:#fff;border-color:var(--blue)}
+section{display:grid;gap:22px;grid-template-columns:1.45fr 1fr;margin-top:18px}
+.board{border-radius:14px;border:1px solid var(--line);background:#fff;position:relative;aspect-ratio:480/322;width:100%;align-self:start}
+svg{width:100%;height:100%;display:block}
+.node{border-radius:50%;border:2.5px solid var(--blue);width:9.4%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:absolute;transform:translate(-50%,-50%);padding:0;background:white;color:var(--blue);font-size:clamp(13px,3.4vw,18px);font-weight:750}
+.node:disabled{opacity:1;border-color:#b5c4c8;background:#faf8f3;color:#536670}
+.node.mark{background:#285368;color:#fff;border-color:#285368}
+.node.pick{background:#fce6d8;color:var(--red);border-color:var(--red);box-shadow:0 0 0 2px #fff}
+.node.best{box-shadow:0 0 0 4px #e9a139}
+aside{align-self:start}
+.cash{min-height:48px;display:flex;gap:5px;align-items:center;margin:10px 0 16px}
+.coin{color:#784303;background:#ffdf91;box-shadow:inset 0 0 0 2px #ffeac1,0 2px #955811;border:2px solid #da9119;display:grid;place-items:center;width:clamp(30px,4.15vw,38px);aspect-ratio:1;border-radius:50%;font:bold 19px Georgia}
+.actions{display:flex;gap:8px;align-items:center}
+.actions button{flex:1}
+#note{margin-top:14px;padding:12px 15px;border-radius:8px;background:#e5edf5;min-height:72px}
+#note.end{background:#def0e9}
+.legend{color:#4a626c;font-size:14px;margin:8px 0}
+#hintMsg{color:var(--green);font-weight:600}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:8px;padding-top:13px;font-size:13px;color:#506574}
+a{color:var(--blue)}
+#scores{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+#scores span{border:1px solid var(--line);text-align:center;border-radius:7px;padding:5px 1px}
+#scores .yes{background:#d9eee8;color:#135649;font-weight:750}
+@media(max-width:720px){section{grid-template-columns:1fr;gap:6px}h1{font-size:31px}.cash{margin:4px 0 9px}.node{font-size:clamp(14px,4vw,19px)}#note{min-height:0}header{gap:8px}main{padding-top:12px}button,select{padding:8px 11px}#scores{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body><main>
+<header><small>LINKSTONES &nbsp; / &nbsp; A MILLION COINS</small>
+<nav><label for="start">Start with</label><select id="start"><option value="7">7 coins</option><option value="6">6 coins</option><option value="8">8 coins</option></select><button id="reset">Restart</button></nav></header>
+<h1>Which dot wins?</h1>
+<p>On your turn, either take coins or mark dots. Mark just one dot to start the tree. Later, pick any nonempty set of blank neighbors of old marks. Last move wins.</p>
+<section><div>
+<div class="board" id="board" aria-label="Tree of sixteen dots"><svg viewBox="0 0 480 322" aria-hidden="true" id="lines"></svg></div>
+<div class="legend">Blue outline · playable &nbsp; Orange · selected &nbsp; Solid · marked</div>
+</div>
+<aside>
+<div class="row"><h2 id="turn">Your move</h2><button id="hint">Hint</button></div>
+<div class="actions"><button class="prime" id="mark" disabled>Mark dots</button><button id="clear" disabled>Clear</button></div>
+<div id="note" role="status" aria-live="polite"></div>
+<p id="hintMsg" aria-live="polite"></p>
+<small id="remaining">COINS LEFT</small>
+<div class="cash" id="cash" aria-hidden="true"></div>
+<div class="actions"><select aria-label="Coins to take" id="take"></select><button id="remove">Take coins</button></div>
+</aside></section>
+<details id="reveal"><summary>Show the answer and all 16 scores</summary>
+<p>With seven coins, only M wins. With six, only F wins. With eight, the second player wins against every opening.</p>
+<div id="scores"></div>
+<p>Each number is the pile that balances what remains after marking that dot. The smallest missing number is eight, the value of the blank tree. A move breaks a tie. Your opponent can always bring the larger side back down to match.</p>
+</details>
+<details><summary>How the opponent plays</summary><p>Every move is calculated locally. The computer restores equal values whenever it can. If you leave a tie, it makes a legal move and gives you a chance to restore the tie again. Press Hint at any point for a winning move when one exists.</p></details>
+<details><summary>What happens at a million coins?</summary><p>With at most 19 neighbors per dot, the tree can only match up to 524,288 coins. With 20 you can match a million. A different tree, also with at most 20 neighbors per dot, has one unique winning opening for every pile from 786,432 to 1,048,575. This tiny puzzle uses a much smaller tree with degree three.</p></details>
+<footer><span>Will Hamlin with OpenAI Codex</span><a href="https://arxiv.org/pdf/2612.31793v1#page=12">Original LinkStones game</a></footer>
+</main><script>
+'use strict';
+const edges = [[0,1],[0,5],[0,10],[1,2],[2,3],[2,4],[5,6],[5,7],[7,8],[8,9],[10,11],[11,12],[12,13],[12,14],[14,15]];
+const letters='ABCDEFGHIJKLMNOP', full=65535;
+const coord=[[200,156],[148,106],[96,60],[32,60],[164,37],[126,203],[49,177],[165,260],[99,279],[33,279],[265,156],[330,156],[395,156],[430,83],[420,220],[451,286]];
+const adj=Array(16).fill(0);
+for(const [a,b] of edges){adj[a]|=1<<b;adj[b]|=1<<a;}
+function ready(mask){
+  if(!mask)return full;
+  let out=0;
+  for(let i=0;i<16;i++)if(mask>>i&1)out|=adj[i];
+  return out&~mask;
+}
+function* moves(mask){
+  if(!mask){for(let i=0;i<16;i++)yield 1<<i;return;}
+  const r=ready(mask);
+  for(let m=r;m;m=(m-1)&r)yield m;
+}
+const scores=new Map();
+function value(mask){
+  if(scores.has(mask))return scores.get(mask);
+  const options=new Set();
+  for(const m of moves(mask))options.add(value(mask|m));
+  let v=0;while(options.has(v))v++;
+  scores.set(mask,v);return v;
+}
+function bestMove(mask,pile){
+  const v=value(mask);
+  if(v===pile)return null;
+  if(v<pile)return [0,pile-v];
+  for(const m of moves(mask))if(value(mask|m)===pile)return [m,0];
+  throw Error('Missing smaller option');
+}
+function reply(mask,pile){
+  return bestMove(mask,pile)||(pile?[0,1]:mask!==full?[ready(mask)&-ready(mask),0]:null);
+}
+function describe([m,c]){
+  return c?'take '+c+(c===1?' coin':' coins'):'mark '+[...letters].filter((_,i)=>m>>i&1).join(', ');
+}
+function legal(mask,m){
+  return m!==0 && (m&~ready(mask))===0 && (mask!==0 || !(m&(m-1)));
+}
+// Interface
+const el=id=>document.getElementById(id);
+let marked=0,pile=7,pick=0,tip=0,done=false,message='';
+const nodes=[];
+for(const [a,b] of edges){
+  const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+  for(const [k,v] of Object.entries({x1:coord[a][0],y1:coord[a][1],x2:coord[b][0],y2:coord[b][1],stroke:'#93a9ad','stroke-width':4}))l.setAttribute(k,v);
+  el('lines').append(l);
+}
+for(const [i,[x,y]] of coord.entries()){
+  const btn=document.createElement('button');
+  btn.textContent=letters[i];btn.style.left=x/480*100+'%';btn.style.top=y/322*100+'%';
+  btn.onclick=()=>{let bit=1<<i;if(done||!(ready(marked)&bit))return;
+    pick=marked?pick^bit:pick===bit?0:bit;clearHint();render();};
+  el('board').append(btn);nodes.push(btn);
+}
+function clearHint(){tip=0;el('hintMsg').textContent='';}
+function render(){
+  const open=ready(marked);
+  nodes.forEach((btn,i)=>{
+    const b=1<<i;
+    btn.disabled=done||!(open&b);
+    btn.className='node'+(marked&b?' mark':pick&b?' pick':'')+(tip&b?' best':'');
+    btn.setAttribute('aria-pressed',!!(pick&b));
+    const around=[...letters].filter((_,j)=>adj[i]>>j&1).join(', ');
+    btn.setAttribute('aria-label',letters[i]+(marked&b?' marked':'')+'. Neighbors '+around);
+  });
+  el('turn').textContent=done?'Game over':'Your move';
+  el('note').textContent=message;
+  el('note').className=done?'end':'';
+  el('remaining').textContent=pile+' COIN'+(pile===1?'':'S')+' LEFT';
+  el('cash').innerHTML='<span class="coin">1</span>'.repeat(pile);
+  el('mark').disabled=done||!legal(marked,pick);
+  el('mark').textContent=pick?'Mark '+describe([pick,0]).slice(5):'Mark dots';
+  el('clear').disabled=!pick||done;el('hint').disabled=done;
+  el('remove').disabled=el('take').disabled=done||pile===0;
+  if(el('take').options.length!==pile){
+    el('take').replaceChildren();
+    for(let i=1;i<=pile;i++)el('take').add(new Option(String(i),String(i)));
+  }
+  el('scores').innerHTML=[...letters].map((ch,i)=>{
+    const v=value(1<<i);
+    return '<span class="'+(v===Number(el('start').value)?'yes':'')+'">'+ch+' · '+v+'</span>';
+  }).join('');
+}
+function play(m,c){
+  if(done||!(m?legal(marked,m)&&c===0:c>=1&&c<=pile))return;
+  clearHint();pick=0;marked|=m;pile-=c;
+  const response=reply(marked,pile);
+  if(!response){done=true;message='You won! You made the last move.';}
+  else {
+    marked|=response[0];pile-=response[1];done=marked===full&&!pile;
+    message='You '+describe([m,c])+'. I '+describe(response)+'. '+(done?'I made the last move. Try again.':'Your turn.');
+  }
+  render();
+}
+function start(){
+  marked=pick=0;pile=Number(el('start').value);done=false;clearHint();
+  message='Choose your first dot and press Mark, or take coins. I will play the other side.';
+  el('reveal').open=false;render();
+}
+el('mark').onclick=()=>play(pick,0);
+el('remove').onclick=()=>play(0,Number(el('take').value));
+el('clear').onclick=()=>{pick=0;clearHint();render();};
+el('hint').onclick=()=>{
+  const answer=bestMove(marked,pile);
+  tip=answer?answer[0]:0;
+  el('hintMsg').textContent=answer?'Try this move — '+describe(answer)+'.':'The two sides match. There is no forced win from here.';
+  render();
+};
+el('reset').onclick=el('start').onchange=start;
+start();
+</script></body></html>

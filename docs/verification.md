@@ -177,3 +177,7 @@ Run `python -B results/thin-trees/verify.py --full` to verify all ten finite tab
 Run `python -B verify.py --hidden-values` for the [card proof](../results/hidden-values/lean/Audit.lean), 125 axiom reports, clean replay and rejection of a wrong count of edits. Five modules come from the tree-values result.
 
 Run `python -B results/hidden-values/verify.py --full` to check all edits through nine labeled cards and all 70,144 small incidence matrices. The [C++ instructions](../results/hidden-values/README.md#reproduce-the-counts) replay 5,419,345,681 card transitions separately.
+
+## A million coins
+
+Run `python -B verify.py --wide-trees` for the [protected opening proofs](../results/wide-trees/lean/Audit.lean). The [replay](../results/wide-trees/replay.py) imports Counting, Game and Arena from the two earlier tree results, rebuilds the forest theory, checks axioms and requires rejection of a swapped branch selector. The [written proof](../results/wide-trees/PROOF.md) supplies the graph interpretation, connecting path and final multiplicity argument. For the 1,024 small ordered option graphs run `python -B results/wide-trees/verify.py --full`.

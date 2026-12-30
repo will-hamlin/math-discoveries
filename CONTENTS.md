@@ -176,6 +176,12 @@
 
 **✅ Lean verified.** [The proof](results/hidden-values/lean/Audit.lean) covers every winning move in the one-coin game, the full formula when all letters erase, and the number of edits that flip the winner at every size. The [full table of edited values](results/hidden-values/EDITS.md) has a separate written argument and two finite checks.
 
+### 21. [A million coins](results/wide-trees/)
+
+[Puzzle](results/wide-trees/puzzle.png) · [Answer](results/wide-trees/answer.png) · [Proof](results/wide-trees/PROOF.md) · [Illustrated note](results/wide-trees/note.pdf) · [Lean lemmas](results/wide-trees/lean/Audit.lean) · [Python](results/wide-trees/verify.py)
+
+**Exact degree bound.** Every degree limit d ≥ 3 permits precisely the blank LinkStones tree values from zero through 2ᵈ. A path through four branching points preserves any chosen opening value under arbitrary continuation. One can prescribe the exact number of occurrences of each label in the top quarter for d ≥ 4. The forest construction and gate calculations are formalized. The assembly on a common path and the final graph argument are given in writing.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

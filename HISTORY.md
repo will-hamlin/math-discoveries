@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 29 December 2026 — A million coins
+
+[Protected openings](results/wide-trees/) give the exact LinkStones value range at every degree limit. The [two-fork calculation](results/wide-trees/lean/Forks.lean) is the step that allows independently chosen scores on the same tree.
+
 ## 29 December 2026 — One letter changes the winner
 
 [The card game](results/hidden-values/) gives a linear-time test for the value one on independent hidden vacancies and a full value formula under complete erasure. The [1,024 moves](results/hidden-values/lean/CountMoves.lean) and [blank-card jump](results/hidden-values/lean/Jump.lean) are machine checked.

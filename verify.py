@@ -221,6 +221,9 @@ def main():
         "--hidden-values", action="store_true", help="check the card puzzle, erasure criteria and exact value formulas"
     )
     parser.add_argument(
+        "--wide-trees", action="store_true", help="check the protected opening and degree lemmas"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -266,6 +269,8 @@ def main():
         check_replay("thin-trees", "--recheck", "--negative")
     if args.hidden_values:
         check_replay("hidden-values", "--recheck", "--negative")
+    if args.wide_trees:
+        check_replay("wide-trees", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
