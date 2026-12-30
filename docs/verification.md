@@ -189,3 +189,7 @@ Run `python -B verify.py --three-piles` for the [Lean replay](../results/three-p
 ## One coin, nine ways
 
 Run `python -B verify.py --pile-codes` for the [Lean replay](../results/pile-codes/replay.py) of the counting theorem, the one-short lemma and both puzzle answers. The 16,800-cell certificate takes several minutes. Use `python -B results/pile-codes/verify.py --full` for the direct recurrence or `node results/pile-codes/check-play.cjs` for the offline game.
+
+## It worked until 173
+
+Run `python -B verify.py --four-pile-exception` to check the [two counterexamples](../results/four-pile-exception/lean/Witness.lean) and both infinite families. Keep the earlier `pile-codes` folder. Run `python -B results/four-pile-exception/verify.py --full` and the separate C++20 [forward enumeration](../results/four-pile-exception/forward.cpp) for minimality.

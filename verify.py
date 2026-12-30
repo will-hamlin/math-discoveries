@@ -230,6 +230,9 @@ def main():
         "--pile-codes", action="store_true", help="check the Pascal counts, the one-short theorem and the twelve-pile puzzle"
     )
     parser.add_argument(
+        "--four-pile-exception", action="store_true", help="verify the two four-pile counterexamples and the larger families"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -281,6 +284,8 @@ def main():
         check_replay("three-piles", "--recheck", "--negative")
     if args.pile_codes:
         check_replay("pile-codes", "--recheck", "--negative")
+    if args.four_pile_exception:
+        check_replay("four-pile-exception", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

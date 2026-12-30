@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>It worked until 173 · Four piles</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f1;--ink:#22243c;--muted:#506660;--green:#424180;--orange:#a8391f;--mint:#e8e8f4;--line:#c6d4cb;--gold:#f3bc4b;--sand:#fbebc9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:884px;margin:auto;padding:20px clamp(14px,4vw,34px)}
+h1,h2{font:700 clamp(32px,5vw,45px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:16px 0 10px}
+h2{margin:0;font-size:22px}p{margin:8px 0}
+button,select,input{background:#fff;color:var(--ink);font:inherit;border:1px solid #a9bfb6;border-radius:8px;min-height:43px;padding:8px 12px;max-width:100%}
+button,summary{font-weight:680;cursor:pointer;touch-action:manipulation}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green);color:var(--green)}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.52;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+input{width:75px;font-variant-numeric:tabular-nums}
+.row,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.row{justify-content:space-between}
+.eyebrow,small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.095em;color:var(--green);text-transform:uppercase}
+.eyebrow{display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:13px 0 var(--gold),26px 0 var(--green);margin-right:26px}
+header{border-bottom:1px solid var(--line);padding:8px 0 16px}.start{padding:14px 0}
+.felt{border:1px solid var(--line);border-radius:14px;background:#fffefb;overflow:hidden}
+.felt .row{padding:14px 18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 18px}
+.pile{display:block;position:relative;padding:6px 1px 9px;min-height:86px}
+.pile .tag{display:block;color:var(--muted);font-weight:730;font-size:12px}
+.pile b{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-top:6px;border-radius:50%;font-size:19px;line-height:1;color:white;background:var(--green);box-shadow:0 3px var(--ink);font-variant-numeric:tabular-nums}
+.pile.big b{border-radius:11px;background:#233f66;box-shadow:0 3px #142e48,0 6px #708ca8}
+.pile.empty b{color:var(--muted);background:#e0e7e3;box-shadow:none}
+.pile[aria-pressed=true]:after{content:'✓';position:absolute;top:4px;right:6px;color:var(--green);font-size:17px}
+.bank{background:var(--sand);gap:13px}.bank h2{font:700 17px system-ui;letter-spacing:0}
+.cash{display:flex;align-items:center;gap:8px}.cash:before{content:'';display:block;width:19px;height:19px;border:3px double #a46a10;border-radius:50%;background:var(--gold);box-shadow:0 2px #a46a10}
+#status{min-height:62px;padding:14px 0;font-weight:600;line-height:1.45}
+#tip{color:var(--orange);font-weight:650}
+#tip:empty{display:none}
+details{padding:12px 0;border-top:1px solid var(--line)}
+summary{color:var(--green)}
+.muted,footer{color:var(--muted);font-size:14px}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:15px 0 6px}
+.bars button{font-size:13px;display:flex;flex-direction:column;gap:4px;align-items:stretch;background:#f0eff9;justify-content:center;text-align:center;padding:3px 2px;min-width:0}
+.bars i{background:var(--green);border-radius:4px 4px 0 0;min-height:3px}.bars button.on{background:#ffebcf;border-color:var(--orange)}
+.bars span{font-size:12px;font-weight:600;color:var(--muted)}
+#calcOutput{overflow-wrap:anywhere;font-weight:670}
+footer{border-top:1px solid var(--line);margin-top:6px;padding:16px 0 5px}
+@media(max-width:580px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px;gap:6px}.felt .row{padding:10px 12px}.pile{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;min-height:59px}.pile b{width:32px;height:32px;font-size:17px;margin:0}.pile[aria-pressed=true]:after{font-size:12px;top:0;right:4px}.bars{gap:2px}.bars span{font-size:10px}.bars button{font-size:11px}button,input{padding:7px 10px}main{padding-top:12px}h1{margin-top:12px}.start{padding:12px 0}}
+</style></head><body>
+<main>
+<header>
+<div class="eyebrow">Slow Nim · Four piles</div>
+<h1>It worked until 173</h1>
+<p>Take one counter from each pile you pick, or take any positive number of coins. You must take something. Last move wins.</p>
+<p>Which piles win with seven coins? Try all fifteen bank sizes from 0 to 14. Each has a different winning choice.</p>
+</header>
+<div class="row start">
+<div class="actions"><button id="seven">173 counters</button><button id="eight">239 counters</button></div>
+<div class="actions"><label>Bank <input id="stake" type="number" min="0" max="999" step="1" value="7"></label><button id="go">Start</button>
+<button id="undo">Undo</button><button id="reset">Reset</button></div></div>
+<div class="felt">
+<div class="row"><h2>Counter piles</h2><small id="selected"></small></div>
+<div id="grid" class="grid" role="group" aria-label="Choose piles"></div>
+<div class="row"><button id="clear">Clear picks</button><div class="actions"><button id="check">Check picks</button><button class="primary" id="take">Play picks</button></div></div>
+<div class="row bank"><h2 class="cash" id="coins"></h2><div class="actions"><label>Take <input aria-label="Number of coins to take" id="amount" type="number" value="1" min="1" step="1"></label><button id="pay">Play coins</button></div></div></div>
+<div role="status" aria-live="polite"><div id="status"></div><p id="tip"></p></div>
+<div class="actions" style="margin-bottom:14px"><button id="hint">Show a winning move</button><button id="count">Count wins</button></div>
+<details id="why"><summary>Why does a move win?</summary>
+<p id="explain"></p><p>The pile score is the smallest whole number missing among the scores left by legal pile moves. Matching the bank forces your opponent to break the tie. Whenever the two sides differ you can restore equality by playing on the larger side.</p>
+<p class="muted">The game computes the scores of 8,744,256 boards using the move rules. The computer makes a winning move whenever one exists.</p></details>
+<details id="more"><summary>Reveal all fifteen solutions</summary>
+<p>Each tile shows the starting bank and the winning piles for this board. Tap a tile to try that opening. At 15 coins the second player wins. With more, cut the bank to 15.</p><div class="bars" id="bars"></div>
+</details>
+<details><summary>What broke at 173?</summary>
+<p>Our guess was that getting all fifteen different answers required the largest pile to exceed the other three combined. It worked on every board through 172 counters. Then 15, 38, 56, 64 broke it. The other three sum to 109.</p>
+<p>We also guessed just one pile had to be odd. The second board breaks this at a total of 239, with three odd piles.</p></details>
+<footer>Will Hamlin with OpenAI Codex · Plays offline</footer>
+</main>
+<script>
+'use strict';
+const first=[15,38,56,64], second=[23,56,67,93], tags='ABCD';
+// Direct play, including all labeled selections, in a box containing both puzzles.
+function solve(){
+  const dp=new Uint8Array(8744256), moves=[];
+  for(let u=0;u<16;u++){
+    let offsets=[];
+    for(let m=u;m;m=(m-1)&u)
+      offsets.push((m&1)+24*((m>>1)&1)+1368*((m>>2)&1)+93024*(m>>3));
+    moves.push(offsets);
+  }
+  let i=0;
+  for(let d=0;d<94;d++)for(let c=0;c<68;c++)for(let b=0;b<57;b++){
+    let mask=(b?2:0)+(c?4:0)+(d?8:0);
+    for(let a=0;a<24;a++,i++){
+      let steps=moves[mask+(a?1:0)], seen=0;
+      for(let j=0;j<steps.length;j++)seen|=1<<dp[i-steps[j]];
+      dp[i]=31-Math.clz32(seen^(seen+1));
+    }
+  }
+  return dp;
+}
+const table=solve();
+function score(x){return table[x[0]+24*(x[1]+57*(x[2]+68*x[3]))];}
+function maskOf(x){
+  let m=0;
+  for(let i=0;i<4;i++)if(x[i])m|=1<<i;
+  return m;
+}
+function left(x,m){return x.map((n,i)=>n-((m>>i)&1));}
+function act(x,b,m,p){
+  if(!Number.isInteger(m)||!Number.isInteger(p)||m<0||p<0||p>b||m>15)return false;
+  return m!==0 ? !p && (maskOf(x)&m)===m : p>0;
+}
+function winning(x,b,all=false){
+  const result=[],v=score(x);
+  if(v===b)return result;
+  if(v<b){result.push([0,b-v]);if(!all)return result;}
+  const available=maskOf(x);
+  for(let m=available;m;m=(m-1)&available){
+    if(score(left(x,m))===b){
+      result.push([m,0]);
+      if(!all)break;
+    }
+  }
+  return result;
+}
+function reply(x,b){
+  if(!b&&!maskOf(x))return null;
+  return winning(x,b)[0] || (b ? [0,b] : [maskOf(x),0]);
+}
+function action(m,p){
+  if(p)return 'take '+p+' bank coin'+(p===1?'':'s');
+  const picked=Array.from(tags).filter((_,i)=>(m>>i)&1);
+  return 'take one from '+picked.join(', ');
+}
+const el=id=>document.getElementById(id);
+const buttons=Array.from(tags,(name,i)=>{
+  const t=document.createElement('button');
+  el('grid').appendChild(t);
+  t.onclick=()=>{if(done||!x[i])return;mask^=1<<i;tip('');draw();};
+  return t;
+});
+let x,b,initial,mask,done,notice,historyStack;
+let base=first;
+const chart=[];
+for(let j=0;j<15;j++){
+  const bar=document.createElement('button');
+  bar.onclick=()=>{start(j);el('more').open=false;buttons[0].focus();};
+  el('bars').appendChild(bar);chart.push(bar);
+}
+function number(id,lim){
+  const s=el(id).value.trim();
+  return /^\d+$/.test(s)&&Number(s)<=lim?Number(s):null;
+}
+function tip(s){el('tip').textContent=s;}
+function draw(){
+  buttons.forEach((p,i)=>{
+    const chosen=!!(mask&(1<<i));
+    p.className='pile'+(i>=0?' big':'')+(x[i]?'':' empty');
+    p.innerHTML='<span class="tag">'+tags[i]+'</span><b>'+x[i]+'</b>';
+    p.setAttribute('aria-pressed',String(chosen));
+    p.setAttribute('aria-label','Pile '+tags[i]+', '+x[i]+' remaining');
+    p.disabled=done||!x[i];
+  });
+  el('seven').setAttribute('aria-pressed',String(base===first));
+  el('eight').setAttribute('aria-pressed',String(base===second));
+  el('coins').textContent='Bank · '+b+(b===1?' coin':' coins');
+  el('selected').textContent=mask?Array.from(tags).filter((_,i)=>mask&(1<<i)).join(' '):'Choose one or more';
+  el('take').disabled=el('check').disabled=el('clear').disabled=!mask||done;
+  el('pay').disabled=el('amount').disabled=done||!b;
+  el('amount').max=String(b);
+  el('hint').disabled=el('count').disabled=done;
+  el('undo').disabled=!historyStack.length;
+  el('status').textContent=notice;
+  chart.forEach((p,i)=>{p.className=initial===i?'on':'';const m=winning(base,i)[0][0]; p.innerHTML='<span>'+i+(i===1?' coin':' coins')+'</span>'+Array.from(tags).filter((_,j)=>m>>j&1).join(' ');});
+  const v=score(x);
+  el('explain').textContent='Current pile value '+v+'. Bank '+b+'. '+(done?'Game over.':v===b?'The two values match. No move wins against perfect play.':'A winning move leaves the two sides equal.');
+}
+function start(n){
+  if(n===null){tip('Enter a whole number from 0 to 999 for the bank.');return;}
+  initial=n;x=base.slice();b=n;mask=0;done=false;historyStack=[];
+  el('stake').value=String(n);el('amount').value='1';el('why').open=false;tip('');
+  notice='Your move. Check a selection without playing it, or play against the computer.';
+  draw();
+}
+function play(m,p){
+  if(done)return;
+  if(!act(x,b,m,p)){tip('Take between 1 and '+b+' bank coins.');return;}
+  historyStack.push([x,b,m,notice]);x=left(x,m);b-=p;mask=0;tip('');
+  const r=reply(x,b);
+  if(!r){done=true;notice='You took the last piece. You win!';}
+  else {
+    x=left(x,r[0]);b-=r[1];done=!b&&!maskOf(x);
+    notice='You '+action(m,p)+'. I '+action(...r)+'. '+(done?'I win this round.':'Your move.');
+  }
+  el('amount').value='1';draw();
+}
+el('seven').onclick=()=>{base=first;start(initial);el('more').open=false;};
+el('eight').onclick=()=>{base=second;start(initial);el('more').open=false;};
+el('go').onclick=()=>start(number('stake',999));
+el('reset').onclick=()=>start(initial);
+el('undo').onclick=()=>{
+  if(!historyStack.length)return;
+  [x,b,mask,notice]=historyStack.pop();done=false;tip('');el('amount').value='1';draw();
+};
+el('clear').onclick=()=>{mask=0;tip('');draw();};
+el('check').onclick=()=>{
+  if(!act(x,b,mask,0)||done)return;
+  const y=left(x,mask),v=score(y);
+  tip(v===b?'That wins! Both sides would be worth '+b+'.':'That leaves '+v+' against '+b+'. I can '+action(...winning(y,b)[0])+'.');
+};
+el('take').onclick=()=>play(mask,0);
+el('pay').onclick=()=>play(0,number('amount',b));
+el('hint').onclick=()=>{
+  const a=winning(x,b)[0];
+  tip(a?'Try this — '+action(...a)+'.':'There is no winning move against perfect play.');
+};
+el('count').onclick=()=>{
+  const n=winning(x,b,true).length;
+  tip(n===1?'Exactly one move wins.':n+' moves win from here.');
+};
+start(7);
+</script></body></html>

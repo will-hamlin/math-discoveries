@@ -194,6 +194,12 @@
 
 **Winning moves and Pascal's triangle.** Start with singletons. Add any number of piles, each one above the running total. Below the final total, every binomial coefficient repeats in a block whose width doubles per extra pile, with one empty selection removed at the end. A second theorem identifies the score one step below the earlier doubling threshold whenever exactly one pile is odd.
 
+### 24. [It worked until 173](results/four-pile-exception/)
+
+[Puzzle](results/four-pile-exception/puzzle.png) · [Play offline](results/four-pile-exception/play.html) · [All replies](results/four-pile-exception/answer.png) · [Proof](results/four-pile-exception/PROOF.md) · [Illustrated note](results/four-pile-exception/note.pdf) · [Lean](results/four-pile-exception/lean/Audit.lean) · [Scope](results/four-pile-exception/STATUS.md)
+
+**A counterexample at 173 counters.** The fifteen pile selections on 15, 38, 56, 64 reach all scores 0 through 14 even though 64 is smaller than the other three combined. At 23, 56, 67, 93 three piles are odd. Lean checks both counterexamples and families of higher-dimensional examples. Two independent enumerations check the first totals, 173 and 239.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

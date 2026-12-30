@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 30 December 2026 — It worked until 173
+
+[It worked until 173](results/four-pile-exception/) disproves two guesses about maximum scores. The [kernel check](results/four-pile-exception/lean/Audit.lean) covers the examples and larger families. Two separate searches establish the first totals.
+
 ## 30 December 2026 — One coin, nine ways
 
 [One coin, nine ways](results/pile-codes/) proves the exact Pascal distribution for winning choices on any number of singletons with larger piles. It also gives a parity rule and the exact score just short of the doubling threshold for any list with one odd pile. The [Lean audit](results/pile-codes/lean/Audit.lean) includes both puzzle solutions.
