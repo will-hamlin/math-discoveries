@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One more counter · Six coins</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f3;--ink:#162e4b;--blue:#244d86;--green:#09685b;--red:#a5391f;--muted:#546779;--line:#c7d1d3;--sky:#e5edf8;--sand:#f7ebce}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:890px;margin:auto;padding:22px clamp(14px,5vw,40px)}
+h1,h2{font:700 clamp(30px,5vw,44px)/1.1 Georgia,serif;margin:24px 0 8px;letter-spacing:-.03em}
+h2{margin:0;font-size:23px}
+p{margin:8px 0}
+button,select,input{font:inherit;padding:9px 14px;color:var(--ink);background:white;border:1px solid #b5c3cc;border-radius:9px;min-height:42px;max-width:100%}
+button,select{font-weight:670;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d65531;outline-offset:3px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+small,.cap{font-weight:780;letter-spacing:.1em;font-size:11.5px;color:var(--blue)}
+.logo{display:inline-flex;align-items:center;gap:8px}
+.logo:before{content:'';display:inline-block;width:24px;height:6px;border-radius:3px;background:var(--blue);box-shadow:0 -8px var(--blue),0 8px #dc5834}
+#versions{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 15px}
+#versions button{flex:1;white-space:nowrap}
+#versions button[aria-pressed=true]{color:white;border-color:var(--ink);background:var(--ink)}
+#versions button span{margin-left:8px;font-weight:450;font-size:.91em}
+.game{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.playbox,.bank{display:flex;flex-direction:column;gap:8px;text-align:center;border-radius:15px;padding:15px 14px;background:var(--sky);min-width:0}
+.bank{background:var(--sand)}
+.bank small{color:#7a4712}
+.stacks{display:flex;align-items:stretch;justify-content:space-around;gap:7px;flex:1}
+.stack{background:transparent;border:2px solid transparent;border-radius:10px;flex:1;display:flex;align-items:stretch;justify-content:flex-end;min-width:0;flex-direction:column;gap:3px;padding:8px 5px;overflow:hidden}
+.stack[aria-pressed=true]{border-color:var(--red);background:#fff6ef}
+.stack[aria-pressed=true] .token:first-of-type{background:#d95633;box-shadow:0 2px #9c351d}
+.token{display:block;width:84%;max-width:72px;height:14px;border-radius:4px;background:#2c5387;box-shadow:0 2px #183753;margin:1px auto 2px;border-top:2px solid #5478a7;flex-shrink:0}
+.number{display:block;min-height:26px;width:100%;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}
+.extra{font-size:12px;font-weight:650;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bank button{background:#794912;color:white;border-color:#794912}
+#cash{display:flex;justify-content:center;align-content:center;align-items:center;flex-wrap:wrap;gap:7px;width:min(100%,165px);margin:auto;min-height:52px;flex:1}
+.coin{display:grid;place-items:center;aspect-ratio:1;width:28%;max-width:42px;background:#ffdf94;box-shadow:inset 0 0 0 2px #fff0c5,0 2px #a8661e;border:2px solid #dd911c;border-radius:50%;font:bold 19px Georgia,serif;color:#8e5216}
+.amount{display:flex;align-items:center;justify-content:center;font-weight:700;gap:9px}
+.amount input{padding:6px 10px;min-width:40px;width:84px}
+#bankTotal{overflow-wrap:anywhere;max-width:100%;font-weight:700;color:#60370f}
+#notice{display:flex;align-items:center;gap:13px;margin:16px 0;min-height:66px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 14px}
+#notice.end{background:#ddf1e8;border-color:#9fcbbf}
+#message{flex:1;overflow-wrap:anywhere}
+#tip{font-weight:650;font-size:.97em;color:var(--green);overflow-wrap:anywhere}
+details{padding:13px 0;border-top:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.fields label{font-weight:680;color:var(--blue)}
+input{width:100%;padding:8px 10px;font-variant-numeric:tabular-nums}
+#inputNote,#analysisText{overflow-wrap:anywhere}
+#scoregrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#scoregrid span{display:grid;justify-items:center;padding:7px 3px;background:white;border-radius:8px;border:1px solid var(--line)}
+#scoregrid .equal{background:#dcf2e8;border-color:var(--green)}
+#scoregrid b{font-size:19px}
+footer{border-top:1px solid var(--line);padding:14px 0;color:var(--muted);font-size:13px}
+a{color:var(--blue)}
+@media(max-width:590px){body{font-size:15px}.playbox,.bank{padding:11px 7px}.stacks{gap:2px}.stack{padding:4px 2px}.token{height:12px}.game{gap:7px;grid-template-columns:1.65fr 1fr}.number{font-size:14px}.amount{flex-direction:column;gap:3px}#cash{gap:5px}.coin{font-size:15px}.fields{grid-template-columns:1fr 1fr}#versions button span{display:none}button{padding:9px 7px;font-size:14px}.cap{font-size:10.5px}#notice{padding:10px}h1{margin-top:18px}#scoregrid{font-size:13px}}
+</style></head>
+<body><main>
+<header class="row"><small class="logo">SLOW NIM &nbsp; / &nbsp; THREE PILES</small><button id="reset">Restart</button></header>
+<h1>One more counter</h1>
+<p>Pick one or more piles and take <strong>one from each</strong>, or take <strong>any positive number</strong> of bank coins. Last move wins.</p>
+<div id="versions">
+<button id="v6">C = 6 <span>Original</span></button>
+<button id="v7">C = 7 <span>Add one</span></button>
+<button id="v8">C = 8 <span>Add two</span></button>
+</div>
+<div class="game">
+<div class="playbox"><small>SELECT PILES</small>
+<div class="stacks"><button id="a" class="stack"></button><button id="b" class="stack"></button><button id="c" class="stack"></button></div>
+<button id="take" class="primary">Take counters</button></div>
+<div class="bank"><small>THE BANK</small><div id="cash" aria-hidden="true"></div><div id="bankTotal"></div>
+<label class="amount">Take <input id="quantity" inputmode="numeric" value="1" maxlength="120"></label>
+<button id="pay">Take coins</button></div>
+</div>
+<div id="notice"><div id="message" role="status"></div><button id="hint">Hint</button></div>
+<p id="tip" aria-live="polite"></p>
+<details id="analysis"><summary>See the current score and every winning move</summary>
+<p id="analysisText"></p><div id="scoregrid"></div>
+<p>The numbers are the scores left by taking one from each named pile. The first missing number from 0 up is the current score. Match it to the bank to leave a losing position. Moves that match the bank appear in green.</p>
+</details>
+<details id="custom"><summary>Try your own numbers</summary>
+<p>Enter whole numbers up to 120 digits. Large piles are drawn with a shortened stack. The calculation uses exact integers.</p>
+<div class="fields"><label>A<input inputmode="numeric" maxlength="120" id="na" value="5"></label><label>B<input inputmode="numeric" maxlength="120" id="nb" value="8"></label><label>C<input inputmode="numeric" maxlength="120" id="nc" value="12"></label><label>Bank<input inputmode="numeric" maxlength="120" id="nk" value="6"></label></div>
+<button class="primary" id="start">Play these numbers</button><p id="inputNote" role="status"></p>
+</details>
+<details><summary>What changes when you add one?</summary>
+<p>With 3, 4, 6 take five bank coins. With 3, 4, 7 the second player wins. With 3, 4, 8 take one from C. These answers hold for any smaller odd A and larger even B, with C one below their sum, at their sum and one above it.</p>
+<p>The computer takes a winning move whenever possible. Otherwise it tries an available move. No information is sent anywhere.</p>
+</details>
+<footer class="row"><span>Will Hamlin with OpenAI Codex</span><a href="https://math.colgate.edu/~integers/ug3/ug3.pdf#page=7">Slow k-Nim · rules and prior work</a></footer>
+</main><script>
+'use strict';
+function value(x){
+  const [a,b,c]=[...x].sort((x,y)=>x===y?0:x<y?-1:1);
+  const i=c-b, j=b-a, u=a+b-c, v=u-2n*j, bit=Number(j&1n);
+  if(u<=0n){
+    const base=a%2n?(b%2n?4:6):(b%2n?2:0);
+    return base+(Number((-u)&1n)^Number(a===b&&a>=3n&&a%2n===1n));
+  }
+  switch(Number(u%4n)){
+    case 0:return i%2n?(v>0n?4:5)-bit:bit?(v>0n?3:2):0;
+    case 1:return bit?1:v>1n?2:v<1n?3:i%2n?2:u===1n&&i===0n?3:4;
+    case 2:return i%2n?(v>0n?3:4)+bit:!bit?0:v<0n?2:
+        (v===0n||v===4n)&&!(u===2n&&i===0n)?5:4;
+    case 3:return bit?(v>0n?2:3):1;
+  }
+}
+function left(x,m){return x.map((n,i)=>n-BigInt((m>>i)&1));}
+function legal(x,m){return m>0&&m<8&&x.every((n,i)=>n>0n||!(m>>i&1));}
+function letters(m){return [...'ABC'].filter((_,i)=>m>>i&1).join('');}
+function wins(x,k){
+  const out=[],g=BigInt(value(x));
+  if(g<k)out.push([0,k-g]);
+  for(let m=1;m<=7;m++)if(legal(x,m)&&BigInt(value(left(x,m)))===k)out.push([m,0n]);
+  return out;
+}
+function reply(x,k){
+  const w=wins(x,k);
+  if(w.length)return w[0];
+  if(k>0n)return [0,1n];
+  const idx=x.findIndex(n=>n>0n);
+  return idx<0?null:[1<<idx,0n];
+}
+function action([m,n]){return m?'take one from '+letters(m):'take '+n+' bank coin'+(n===1n?'':'s');}
+const el=id=>document.getElementById(id);
+let initial=[3n,4n,6n,6n],preset=6,x,k,mask,done,note;
+function numeric(s){return /^[0-9]{1,120}$/.test(s.trim())?BigInt(s.trim()):null;}
+function render(){
+  ['a','b','c'].forEach((id,i)=>{
+    const button=el(id),n=x[i],nm='ABC'[i];
+    button.disabled=done||n===0n;
+    button.setAttribute('aria-pressed',!!(mask>>i&1));
+    button.setAttribute('aria-label',nm+' has '+n+' counters');
+    button.title=nm+' · '+n;
+    button.innerHTML='<span class="token"></span>'.repeat(n>8n?8:Number(n))+
+      (n>8n?'<span class="extra">⋯</span>':'')+'<span class="number">'+nm+' · '+n+'</span>';
+  });
+  el('take').disabled=done||!legal(x,mask);
+  el('take').textContent=mask?'Take from '+letters(mask):'Take counters';
+  el('cash').innerHTML='<span class="coin">1</span>'.repeat(k>6n?6:Number(k));
+  el('bankTotal').textContent=k+' coin'+(k===1n?'':'s')+' left';
+  el('pay').disabled=el('quantity').disabled=done||!k;
+  el('hint').disabled=done;
+  el('message').textContent=note;
+  el('notice').className=done?'end':'';
+  const w=wins(x,k);
+  el('analysisText').textContent='Piles '+x.join(', ')+'. Score '+value(x)+'. Bank '+k+'. '+
+    (done?'Game over.':w.length?'To win, '+w.map(action).join(' or ')+'.':'No winning move.');
+  let grid='';
+  for(let m=1;m<8;m++){
+    const g=legal(x,m)?value(left(x,m)):null;
+    grid+='<span class="'+(g!==null&&BigInt(g)===k?'equal':'')+'">'+letters(m)+'<b>'+(g===null?'–':g)+'</b></span>';
+  }
+  el('scoregrid').innerHTML=grid;
+}
+function start(){
+  x=initial.slice(0,3);k=initial[3];mask=0;
+  done=!k&&x.every(n=>!n);
+  note=done?'Nothing to take. This position is already over.':'Your turn. Select piles or choose how many bank coins to take.';
+  for(let i=6;i<=8;i++)el('v'+i).setAttribute('aria-pressed',i===preset);
+  el('quantity').value='1';el('analysis').open=false;el('tip').textContent='';render();
+}
+function play(m,n){
+  if(done||!(m?legal(x,m)&&n===0n:n!==null&&n>=1n&&n<=k)){
+    if(!done)el('tip').textContent='Enter a whole number from 1 to '+k+'.';
+    return;
+  }
+  x=left(x,m);k-=n;mask=0;el('tip').textContent='';el('quantity').value='1';
+  const r=reply(x,k);
+  if(!r){done=true;note='You took the last piece. You win!';}
+  else {
+    x=left(x,r[0]);k-=r[1];done=!k&&x.every(n=>!n);
+    note='You '+action([m,n])+'. I '+action(r)+'. '+(done?'I win this round.':'Your turn.');
+  }
+  render();
+}
+for(let i=6;i<=8;i++)el('v'+i).onclick=()=>{preset=i;initial=[3n,4n,BigInt(i),6n];start();};
+['a','b','c'].forEach((id,i)=>{el(id).onclick=()=>{
+  if(done||!x[i])return;
+  mask^=1<<i;el('tip').textContent='';render();
+};});
+el('take').onclick=()=>play(mask,0n);
+el('pay').onclick=()=>play(0,numeric(el('quantity').value));
+el('reset').onclick=start;
+el('hint').onclick=()=>{
+  const w=wins(x,k);el('tip').textContent=w.length?'Try this move — '+action(w[0])+'.':'The sides match. There is no forced win.';
+};
+el('start').onclick=()=>{
+  const v=['na','nb','nc','nk'].map(id=>numeric(el(id).value));
+  if(v.includes(null)){el('inputNote').textContent='Enter four whole numbers with 1 to 120 digits each.';return;}
+  preset=0;initial=v;el('inputNote').textContent='';el('custom').open=false;start();
+};
+start();
+</script></body></html>

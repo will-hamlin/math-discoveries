@@ -181,3 +181,7 @@ Run `python -B results/hidden-values/verify.py --full` to check all edits throug
 ## A million coins
 
 Run `python -B verify.py --wide-trees` for the [protected opening proofs](../results/wide-trees/lean/Audit.lean). The [replay](../results/wide-trees/replay.py) imports Counting, Game and Arena from the two earlier tree results, rebuilds the forest theory, checks axioms and requires rejection of a swapped branch selector. The [written proof](../results/wide-trees/PROOF.md) supplies the graph interpretation, connecting path and final multiplicity argument. For the 1,024 small ordered option graphs run `python -B results/wide-trees/verify.py --full`.
+
+## One more counter
+
+Run `python -B verify.py --three-piles` for the [Lean replay](../results/three-piles/replay.py) of all three-pile values. It checks the 3,654 base cases, the five reductions, the labeled game and the bank strategy, then rejects a wrong reply. Run `python -B results/three-piles/verify.py --full` for independent tables and `node results/three-piles/check-play.cjs` for the offline game.

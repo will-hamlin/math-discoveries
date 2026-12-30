@@ -182,6 +182,12 @@
 
 **Exact degree bound.** Every degree limit d ≥ 3 permits precisely the blank LinkStones tree values from zero through 2ᵈ. A path through four branching points preserves any chosen opening value under arbitrary continuation. One can prescribe the exact number of occurrences of each label in the top quarter for d ≥ 4. The forest construction and gate calculations are formalized. The assembly on a common path and the final graph argument are given in writing.
 
+### 22. [One more counter](results/three-piles/)
+
+[Puzzle](results/three-piles/puzzle.png) · [Play offline](results/three-piles/play.html) · [Proof](results/three-piles/PROOF.md) · [Illustrated note](results/three-piles/note.pdf) · [Lean](results/three-piles/lean/Audit.lean) · [Source](results/three-piles/STATUS.md)
+
+**All three-pile values.** In slow Moore Nim with three piles and up to three selections, five reductions give a formula for every triple of nonnegative integers. The value is seven precisely when the smallest pile is odd, both others are even and the largest exceeds the other two together. A separate bank of six coins turns this into a puzzle with two unique wins separated by a loss.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

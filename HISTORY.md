@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 30 December 2026 — One more counter
+
+[One more counter](results/three-piles/) gives a constant number of arithmetic steps to evaluate every triple in slow Moore Nim with cap three. The [Lean proof](results/three-piles/lean/Audit.lean) includes all winning starts in the six-coin challenge.
+
 ## 29 December 2026 — A million coins
 
 [Protected openings](results/wide-trees/) give the exact LinkStones value range at every degree limit. The [two-fork calculation](results/wide-trees/lean/Forks.lean) is the step that allows independently chosen scores on the same tree.
