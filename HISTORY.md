@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 30 December 2026 — One coin, nine ways
+
+[One coin, nine ways](results/pile-codes/) proves the exact Pascal distribution for winning choices on any number of singletons with larger piles. It also gives a parity rule and the exact score just short of the doubling threshold for any list with one odd pile. The [Lean audit](results/pile-codes/lean/Audit.lean) includes both puzzle solutions.
+
 ## 30 December 2026 — One more counter
 
 [One more counter](results/three-piles/) gives a constant number of arithmetic steps to evaluate every triple in slow Moore Nim with cap three. The [Lean proof](results/three-piles/lean/Audit.lean) includes all winning starts in the six-coin challenge.

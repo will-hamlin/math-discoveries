@@ -227,6 +227,9 @@ def main():
         "--three-piles", action="store_true", help="check every Slow Nim three-pile value and the six-coin challenge"
     )
     parser.add_argument(
+        "--pile-codes", action="store_true", help="check the Pascal counts, the one-short theorem and the twelve-pile puzzle"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -276,6 +279,8 @@ def main():
         check_replay("wide-trees", "--recheck", "--negative")
     if args.three_piles:
         check_replay("three-piles", "--recheck", "--negative")
+    if args.pile_codes:
+        check_replay("pile-codes", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

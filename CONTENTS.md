@@ -188,6 +188,12 @@
 
 **All three-pile values.** In slow Moore Nim with three piles and up to three selections, five reductions give a formula for every triple of nonnegative integers. The value is seven precisely when the smallest pile is odd, both others are even and the largest exceeds the other two together. A separate bank of six coins turns this into a puzzle with two unique wins separated by a loss.
 
+### 23. [One coin, nine ways](results/pile-codes/)
+
+[Puzzle](results/pile-codes/puzzle.png) · [Play offline](results/pile-codes/play.html) · [Pattern](results/pile-codes/pattern.png) · [Proof](results/pile-codes/PROOF.md) · [Illustrated note](results/pile-codes/note.pdf) · [Lean](results/pile-codes/lean/Audit.lean) · [Source](results/pile-codes/STATUS.md)
+
+**Winning moves and Pascal's triangle.** Start with singletons. Add any number of piles, each one above the running total. Below the final total, every binomial coefficient repeats in a block whose width doubles per extra pile, with one empty selection removed at the end. A second theorem identifies the score one step below the earlier doubling threshold whenever exactly one pile is odd.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

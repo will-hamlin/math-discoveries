@@ -185,3 +185,7 @@ Run `python -B verify.py --wide-trees` for the [protected opening proofs](../res
 ## One more counter
 
 Run `python -B verify.py --three-piles` for the [Lean replay](../results/three-piles/replay.py) of all three-pile values. It checks the 3,654 base cases, the five reductions, the labeled game and the bank strategy, then rejects a wrong reply. Run `python -B results/three-piles/verify.py --full` for independent tables and `node results/three-piles/check-play.cjs` for the offline game.
+
+## One coin, nine ways
+
+Run `python -B verify.py --pile-codes` for the [Lean replay](../results/pile-codes/replay.py) of the counting theorem, the one-short lemma and both puzzle answers. The 16,800-cell certificate takes several minutes. Use `python -B results/pile-codes/verify.py --full` for the direct recurrence or `node results/pile-codes/check-play.cjs` for the offline game.
