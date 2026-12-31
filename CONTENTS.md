@@ -212,6 +212,12 @@
 
 **SetNim, Open Problem 1.** The algebraic characterization follows from Horrocks (2010). A sharp finite test uses only positions up to the size of the largest minimal forbidden set. A [classifier](results/setnim-covers/classify.py) exhibits a legal move between two sums when the test fails.
 
+### 27. [When is adding one everywhere unique?](results/setnim-boundary/)
+
+[Proof](results/setnim-boundary/PROOF.md) · [Lean](results/setnim-boundary/lean/Audit.lean) · [Source and scope](results/setnim-boundary/STATUS.md)
+
+**SetNim, Open Problem 2.** Check whether a lift can move between boundary losses, then look for a two-coloring compatible with the games obtained by deleting each pile. These conditions are exact. They give a finite test when every deletion has additive losses.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

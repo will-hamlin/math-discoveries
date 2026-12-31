@@ -201,3 +201,7 @@ Run `python -B verify.py --four-pile-exception` to check the [two counterexample
 ## Why the third stone matters
 
 [Board.lean](../results/setnim-covers/lean/Board.lean) defines a move by its support. [Covers.lean](../results/setnim-covers/lean/Covers.lean) proves `bounded_moves`, `bounded_play` and `all_invariants`. [Sharp.lean](../results/setnim-covers/lean/Sharp.lean) proves the lower bound for arbitrary r ≥ 3. Run `python -B verify.py --setnim-covers` for the full replay. [Independent tests](../results/setnim-covers/verify.py) include direct play through four piles and certificate checks through five piles.
+
+## When is adding one everywhere unique?
+
+[Layers.lean](../results/setnim-boundary/lean/Layers.lean) proves `all_ones` and `uniqueness`, using the game definitions of entry 26. [Deletions.lean](../results/setnim-boundary/lean/Deletions.lean) proves `additive_lift` and `additive_deletions`. Use `python -B verify.py --setnim-boundary` for a clean build, replay and negative control. The [finite comparison](../results/setnim-boundary/verify.py) tests 126 games and a five-cycle.

@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — When is adding one everywhere unique?
+
+[When is adding one everywhere unique?](results/setnim-boundary/) answers Open Problem 2 using the winning and losing positions in one-pile deletions. A finite special case and the example on a five-cycle illustrate the conditions.
+
 ## 31 December 2026 — Why the third stone matters
 
 [Why the third stone matters](results/setnim-covers/) gives a sharp bound for a finite test answering Kadam, Dufour and Heubach’s Open Problem 1. The earlier algebraic equivalences are due to Horrocks. A seven-pile example passes every test with at most two stones per pile.

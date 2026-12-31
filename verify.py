@@ -239,6 +239,9 @@ def main():
         "--setnim-covers", action="store_true", help="verify the sharp SetNim cutoff and the family of examples"
     )
     parser.add_argument(
+        "--setnim-boundary", action="store_true", help="verify the translation and uniqueness criteria for SetNim"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -296,6 +299,8 @@ def main():
         check_replay("auxiliary-nim", "--recheck", "--negative")
     if args.setnim_covers:
         check_replay("setnim-covers", "--recheck", "--negative")
+    if args.setnim_boundary:
+        check_replay("setnim-boundary", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
