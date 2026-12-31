@@ -224,6 +224,12 @@
 
 **✅ Lean verified.** [Answer](results/six-piles/lean/Answer.lean) proves both cases. [AllInputs](results/six-piles/lean/AllInputs.lean) gives the classification. [Minimal](results/six-piles/lean/Minimal.lean) proves the authors’ example at 38 counters is the first possible failure.
 
+### 29. [The two ways to take seven](results/nim-transfer/)
+
+[Proof](results/nim-transfer/PROOF.md) · [Lean](results/nim-transfer/lean/Audit.lean) · [Source and scope](results/nim-transfer/STATUS.md)
+
+**SetNim, Open Problem 3 and Auxiliary Nim, Question 1.** The [solver](results/nim-transfer/solve.py) handles a path of three piles and a separate pile. One bounded end gives a single table of diagonal rays even when the remaining piles are unbounded. A finite matrix power describes the three-pile value.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

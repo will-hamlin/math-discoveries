@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — The two ways to take seven
+
+[The two ways to take seven](results/nim-transfer/) solves the four-pile subgame from Open Problem 3 and gives a nonrecursive matrix formula for the three-pile values. The move list uses bounded searches and one integer interval.
+
 ## 31 December 2026 — Take one from three
 
 [Take one from three](results/six-piles/) proves the two parts of the 2021 six-pile conjecture. The [cards](results/six-piles/note.pdf) and [offline game](results/six-piles/play.html) show how the first counterexample leads to two winning openings that persist indefinitely.

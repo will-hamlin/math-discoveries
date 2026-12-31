@@ -209,3 +209,7 @@ Run `python -B verify.py --four-pile-exception` to check the [two counterexample
 ## Take one from three
 
 Run `python -B verify.py --six-piles` to replay the [six-pile proof](../results/six-piles/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the statement fingerprints, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect opening. The [independent verifier](../results/six-piles/verify.py) rebuilds the lookup from legal moves, checks all 35,949 local identities and verifies the smallest exception. Run `node results/six-piles/check-play.cjs` for the offline game.
+
+## The two ways to take seven
+
+[Four.lean](../results/nim-transfer/lean/Four.lean) proves `criterion` and `wins_iff`. [Blocks.lean](../results/nim-transfer/lean/Blocks.lean) checks the state product bound, transfer, common additive period and ray formula. Run `python -B verify.py --nim-transfer` for kernel replay and a negative control. The [independent verifier](../results/nim-transfer/verify.py) also compares all replies with literal minimax and checks the period certificate.

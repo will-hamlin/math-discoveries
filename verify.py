@@ -245,6 +245,9 @@ def main():
         "--six-piles", action="store_true", help="verify the exact slow Nim conjecture and all sorted additions"
     )
     parser.add_argument(
+        "--nim-transfer", action="store_true", help="verify the compressed table and four-pile characterization"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -306,6 +309,8 @@ def main():
         check_replay("setnim-boundary", "--recheck", "--negative")
     if args.six_piles:
         check_replay("six-piles", "--recheck", "--negative")
+    if args.nim_transfer:
+        check_replay("nim-transfer", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
