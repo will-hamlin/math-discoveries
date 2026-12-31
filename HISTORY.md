@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — One stone turns zero into n + 3
+
+[One stone turns zero into n + 3](results/one-stone/) characterizes sequences that stay periodic under every fixed auxiliary heap. It proves that arbitrarily many tests can all pass before the first failure.
+
 ## 31 December 2026 — A clock for any number of Nim heaps
 
 [A clock for any number of Nim heaps](results/many-heaps/) gives an explicit eventual law for Question 2 of Beideman, Bowen and Müyesser. The cutoff for reaching the upper bound is independent of the size of the growing ordinary pile.

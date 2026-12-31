@@ -217,3 +217,7 @@ Run `python -B verify.py --six-piles` to replay the [six-pile proof](../results/
 ## A clock for any number of Nim heaps
 
 [Tails.lean](../results/many-heaps/lean/Tails.lean) proves the uniform law for any finite-depth fixed component. [Heaps.lean](../results/many-heaps/lean/Heaps.lean) instantiates it on arbitrary lists. Run `python -B verify.py --many-heaps` for kernel replay and a negative control. [The direct checker](../results/many-heaps/verify.py) certifies the five-heap example by comparing the marks at two aligned boundaries.
+
+## One stone turns zero into n + 3
+
+[Kernels.lean](../results/one-stone/lean/Kernels.lean) checks the two conditions in the periodicity criterion. [Binary.lean](../results/one-stone/lean/Binary.lean), [Sparse.lean](../results/one-stone/lean/Sparse.lean) and [Three.lean](../results/one-stone/lean/Three.lean) prove the threshold results and counterexamples. Run `python -B verify.py --one-stone` for a second kernel replay and a negative control. The program reduction has a written proof.

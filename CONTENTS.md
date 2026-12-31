@@ -236,6 +236,12 @@
 
 **Auxiliary Nim, Question 2.** One onset and period work across every auxiliary size and every fixed list of bounded total. The [solver](results/many-heaps/many.py) computes the least eventual period of each individual row. The proof also works with an arbitrary fixed game of finite depth.
 
+### 31. [One stone turns zero into n + 3](results/one-stone/)
+
+[Proof](results/one-stone/PROOF.md) · [Lean](results/one-stone/lean/Audit.lean) · [Source and scope](results/one-stone/STATUS.md)
+
+**Selective compounds, Question 5.** A criterion using kernels on the original game graphs, an exact formula for games with just two ordinary values, and a counterexample to every finite list of heap tests. [The reduction](results/one-stone/COMPUTABILITY.md) classifies the decision problem even with only one legal move.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
