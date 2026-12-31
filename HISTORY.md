@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Why the third stone matters
+
+[Why the third stone matters](results/setnim-covers/) gives a sharp bound for a finite test answering Kadam, Dufour and Heubach’s Open Problem 1. The earlier algebraic equivalences are due to Horrocks. A seven-pile example passes every test with at most two stones per pile.
+
 ## 31 December 2026 — One pile tests the whole range
 
 [One pile tests the whole range](results/auxiliary-nim/) proves Conjecture 3 of Boros, Gurvich, Ho and Makino and gives a sharp threshold for an entire interval of middle piles. Lean checks the result directly from the game rules.

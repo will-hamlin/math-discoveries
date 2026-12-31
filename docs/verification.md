@@ -197,3 +197,7 @@ Run `python -B verify.py --four-pile-exception` to check the [two counterexample
 ## One pile tests the whole range
 
 [Game.lean](../results/auxiliary-nim/lean/Game.lean) defines legal moves, constructs the mex function and proves the Nim base case and bounds. In [Window.lean](../results/auxiliary-nim/lean/Window.lean), `conjecture3` proves the boundary result. `sharp` gives the least auxiliary size and `one_test` the single witness for an entire range. Run `python -B verify.py --auxiliary-nim` to include a clean Lean build, kernel replay, axiom audit and a false-threshold control. The [direct verifier](../results/auxiliary-nim/verify.py) enumerates legal moves at 52,224 positions.
+
+## Why the third stone matters
+
+[Board.lean](../results/setnim-covers/lean/Board.lean) defines a move by its support. [Covers.lean](../results/setnim-covers/lean/Covers.lean) proves `bounded_moves`, `bounded_play` and `all_invariants`. [Sharp.lean](../results/setnim-covers/lean/Sharp.lean) proves the lower bound for arbitrary r ≥ 3. Run `python -B verify.py --setnim-covers` for the full replay. [Independent tests](../results/setnim-covers/verify.py) include direct play through four piles and certificate checks through five piles.

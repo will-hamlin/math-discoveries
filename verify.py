@@ -236,6 +236,9 @@ def main():
         "--auxiliary-nim", action="store_true", help="verify the Auxiliary Nim boundary and its sharp threshold"
     )
     parser.add_argument(
+        "--setnim-covers", action="store_true", help="verify the sharp SetNim cutoff and the family of examples"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -291,6 +294,8 @@ def main():
         check_replay("four-pile-exception", "--recheck", "--negative")
     if args.auxiliary_nim:
         check_replay("auxiliary-nim", "--recheck", "--negative")
+    if args.setnim_covers:
+        check_replay("setnim-covers", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

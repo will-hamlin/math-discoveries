@@ -206,6 +206,12 @@
 
 **Auxiliary Nim, Conjecture 3.** Reduce the last pile modulo the first power of two above the middle pile bound. If the remainder is zero, every auxiliary size works. Otherwise the distance to the next strictly larger power of two is the precise threshold. The largest power of two at most the remainder is a witness for every smaller size.
 
+### 26. [Why the third stone matters](results/setnim-covers/)
+
+[Proof](results/setnim-covers/PROOF.md) · [Lean](results/setnim-covers/lean/Audit.lean) · [Source and scope](results/setnim-covers/STATUS.md)
+
+**SetNim, Open Problem 1.** The algebraic characterization follows from Horrocks (2010). A sharp finite test uses only positions up to the size of the largest minimal forbidden set. A [classifier](results/setnim-covers/classify.py) exhibits a legal move between two sums when the test fails.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

@@ -1,0 +1,11 @@
+# Which part is new to this note?
+
+Kadam, Dufour and Heubach, [The Invariance Reduction Process, Open Problem 1](https://arxiv.org/pdf/2604.02587v1#page=28), ask for conditions making the losing positions of SetNim exactly the sums of invariant vectors. Definition 3.1 gives the invariance condition, and Proposition 3.4 gives a sufficient condition. We take the downward closure of the allowed move sets, as each move may affect any nonempty subset of one of them. This identifies the game with Simplicial Nim. The zero vector has no effect and is omitted from the list of generators.
+
+David Horrocks, [Winning Positions in Simplicial Nim, Theorem 12](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v17i1r84/pdf#page=6), EJC 17 (2010), R84, proves that closure of the losing positions under addition is equivalent to their being the sums of circuit indicators, to no move between two such sums, and to two algebraic conditions. In particular his property Q gives cancellation by dominated sums. It follows immediately that in the additive case every circuit is invariant. The reverse implication follows from closure under addition. Thus **the algebraic answer to the 2026 question already follows from the 2010 theorem**.
+
+The [proof here](PROOF.md) gives an explicit bounded test from the allowed sets and an equivalent test by minimal covers. It proves a sharp height bound for the smallest obstruction, with examples for every $r\ge2$. It includes a self-contained proof of the needed algebraic equivalences.
+
+We checked the two papers, indexed literature and public code by paper title, “SetNim”, “invariant vectors”, “minimal covers”, “circuits”, “closed under addition” and the theorem names, on 31 December 2026. The [Zushi workshop inventory](https://github.com/suii00/2026-zushi-math-workshop-public/blob/7b3da7d2a76d1538accd4388aff4ce194ae18e4c/research-round-11/os-results/side-questions-games-words/questions.md) separately records both the 2026 question and the earlier theorem. We did not locate the sharp finite cutoff or cover test there. This search does not establish priority.
+
+Developed with OpenAI Codex. The general height bound and sharpness for $r\ge3$ have a Lean kernel check. The proof of the cover algorithm, the coefficient convention and the three-pile case are on paper. No external review is claimed.
