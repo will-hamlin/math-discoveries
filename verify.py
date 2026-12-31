@@ -248,6 +248,9 @@ def main():
         "--nim-transfer", action="store_true", help="verify the compressed table and four-pile characterization"
     )
     parser.add_argument(
+        "--many-heaps", action="store_true", help="verify the uniform period and cutoff for any list of heaps"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -311,6 +314,8 @@ def main():
         check_replay("six-piles", "--recheck", "--negative")
     if args.nim_transfer:
         check_replay("nim-transfer", "--recheck", "--negative")
+    if args.many_heaps:
+        check_replay("many-heaps", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — A clock for any number of Nim heaps
+
+[A clock for any number of Nim heaps](results/many-heaps/) gives an explicit eventual law for Question 2 of Beideman, Bowen and Müyesser. The cutoff for reaching the upper bound is independent of the size of the growing ordinary pile.
+
 ## 31 December 2026 — The two ways to take seven
 
 [The two ways to take seven](results/nim-transfer/) solves the four-pile subgame from Open Problem 3 and gives a nonrecursive matrix formula for the three-pile values. The move list uses bounded searches and one integer interval.

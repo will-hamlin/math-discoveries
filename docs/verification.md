@@ -213,3 +213,7 @@ Run `python -B verify.py --six-piles` to replay the [six-pile proof](../results/
 ## The two ways to take seven
 
 [Four.lean](../results/nim-transfer/lean/Four.lean) proves `criterion` and `wins_iff`. [Blocks.lean](../results/nim-transfer/lean/Blocks.lean) checks the state product bound, transfer, common additive period and ray formula. Run `python -B verify.py --nim-transfer` for kernel replay and a negative control. The [independent verifier](../results/nim-transfer/verify.py) also compares all replies with literal minimax and checks the period certificate.
+
+## A clock for any number of Nim heaps
+
+[Tails.lean](../results/many-heaps/lean/Tails.lean) proves the uniform law for any finite-depth fixed component. [Heaps.lean](../results/many-heaps/lean/Heaps.lean) instantiates it on arbitrary lists. Run `python -B verify.py --many-heaps` for kernel replay and a negative control. [The direct checker](../results/many-heaps/verify.py) certifies the five-heap example by comparing the marks at two aligned boundaries.

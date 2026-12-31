@@ -230,6 +230,12 @@
 
 **SetNim, Open Problem 3 and Auxiliary Nim, Question 1.** The [solver](results/nim-transfer/solve.py) handles a path of three piles and a separate pile. One bounded end gives a single table of diagonal rays even when the remaining piles are unbounded. A finite matrix power describes the three-pile value.
 
+### 30. [A clock for any number of Nim heaps](results/many-heaps/)
+
+[Proof](results/many-heaps/PROOF.md) · [Lean](results/many-heaps/lean/Audit.lean) · [Source and scope](results/many-heaps/STATUS.md)
+
+**Auxiliary Nim, Question 2.** One onset and period work across every auxiliary size and every fixed list of bounded total. The [solver](results/many-heaps/many.py) computes the least eventual period of each individual row. The proof also works with an arbitrary fixed game of finite depth.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
