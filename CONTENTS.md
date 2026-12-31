@@ -218,6 +218,12 @@
 
 **SetNim, Open Problem 2.** Check whether a lift can move between boundary losses, then look for a two-coloring compatible with the games obtained by deleting each pile. These conditions are exact. They give a finite test when every deletion has additive losses.
 
+### 28. [Take one from three](results/six-piles/)
+
+**Chikin, Gurvich, Knop, Paterson and Vyalyi, Section 2.** Take one counter from each of three nonempty piles among six. If the total leaves zero or one upon division by three, adding two to each of the three largest piles preserves the winner. The [proof](results/six-piles/PROOF.md) also lists every sorted addition that works on each input remainder.
+
+**✅ Lean verified.** [Answer](results/six-piles/lean/Answer.lean) proves both cases. [AllInputs](results/six-piles/lean/AllInputs.lean) gives the classification. [Minimal](results/six-piles/lean/Minimal.lean) proves the authors’ example at 38 counters is the first possible failure.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

@@ -205,3 +205,7 @@ Run `python -B verify.py --four-pile-exception` to check the [two counterexample
 ## When is adding one everywhere unique?
 
 [Layers.lean](../results/setnim-boundary/lean/Layers.lean) proves `all_ones` and `uniqueness`, using the game definitions of entry 26. [Deletions.lean](../results/setnim-boundary/lean/Deletions.lean) proves `additive_lift` and `additive_deletions`. Use `python -B verify.py --setnim-boundary` for a clean build, replay and negative control. The [finite comparison](../results/setnim-boundary/verify.py) tests 126 games and a five-cycle.
+
+## Take one from three
+
+Run `python -B verify.py --six-piles` to replay the [six-pile proof](../results/six-piles/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the statement fingerprints, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect opening. The [independent verifier](../results/six-piles/verify.py) rebuilds the lookup from legal moves, checks all 35,949 local identities and verifies the smallest exception. Run `node results/six-piles/check-play.cjs` for the offline game.

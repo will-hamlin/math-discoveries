@@ -242,6 +242,9 @@ def main():
         "--setnim-boundary", action="store_true", help="verify the translation and uniqueness criteria for SetNim"
     )
     parser.add_argument(
+        "--six-piles", action="store_true", help="verify the exact slow Nim conjecture and all sorted additions"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -301,6 +304,8 @@ def main():
         check_replay("setnim-covers", "--recheck", "--negative")
     if args.setnim_boundary:
         check_replay("setnim-boundary", "--recheck", "--negative")
+    if args.six_piles:
+        check_replay("six-piles", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

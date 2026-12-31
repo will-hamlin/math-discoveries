@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Take one from three
+
+[Take one from three](results/six-piles/) proves the two parts of the 2021 six-pile conjecture. The [cards](results/six-piles/note.pdf) and [offline game](results/six-piles/play.html) show how the first counterexample leads to two winning openings that persist indefinitely.
+
 ## 31 December 2026 — When is adding one everywhere unique?
 
 [When is adding one everywhere unique?](results/setnim-boundary/) answers Open Problem 2 using the winning and losing positions in one-pile deletions. A finite special case and the example on a five-cycle illustrate the conditions.

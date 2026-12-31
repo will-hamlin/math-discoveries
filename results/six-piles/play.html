@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Take one from three</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f1;color:#152e45;font:17px/1.5 system-ui,sans-serif}
+main{max-width:730px;margin:0 auto;padding:30px clamp(15px,4vw,36px)}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font-size:12px;font-weight:700;border-bottom:1px solid #b2c4bd;padding:10px 0;letter-spacing:.06em}
+header{color:#006b60}
+h1{font:700 clamp(31px,6vw,47px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.7em 0 .3em}
+p{margin:.5em 0 1.1em}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:45px}
+button{font-weight:650;border:1px solid #92aaa9;border-radius:7px;padding:7px 14px;background:transparent}
+button:enabled:hover{background:#e3efeb}
+button[disabled]{cursor:default;opacity:.55}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ac381a;outline-offset:3px}
+#play{background:#006b60;color:white;border-color:#006b60}
+#play:enabled:hover{background:#025449}
+select{background:#fffefa;border:1px solid #92aaa9;border-radius:6px;padding:5px 10px;font-weight:600}
+.row,.control{font-size:15px}
+#board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1vw,9px);margin:20px 0 15px}
+.pile{height:clamp(210px,47vw,295px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;padding:5px 2px;border:2px solid transparent;background:#edf0e9}
+.pile[aria-pressed=true],.pile[aria-pressed=true]:enabled:hover{background:#fae1cd;border-color:#b13c20}
+.stack{display:flex;flex-direction:column-reverse;gap:2px;width:74%}
+.stack i{border-radius:50% / 45%;background:#007364;height:clamp(4px,1.1vw,8px);box-shadow:inset 0 2px 0 #45ae94}
+.pile[aria-pressed=true] .stack i:last-child{background:#ad3d24;box-shadow:inset 0 2px 0 #f7ad39;margin-bottom:5px}
+.pile span:last-child{width:100%;border-top:1px solid #b9cbc5;font:700 16px/1.7 monospace;padding-top:3px}
+.pile[aria-pressed=true] span:last-child:after{content:" ✓";color:#973112}
+#message{padding:14px 18px;background:#d7eee6;border-left:4px solid #006b60;font-size:16px;min-height:80px}
+#message:focus{outline:none}
+footer{margin-top:26px;border-top:1px solid #b2c4bd;border-bottom:0;font-weight:500;letter-spacing:0}
+details{font-size:15px}summary{cursor:pointer;font-weight:650}
+a{color:#006b60}
+@media(max-width:430px){main{padding-top:6px}header{font-size:10px}.row{gap:6px}button{font-size:14px;padding:6px 8px}p{font-size:15px}#board{margin-top:12px}}
+</style></head><body>
+<main>
+<header><span>EXACT SLOW NIM</span><span id="total"></span></header>
+<h1>Take one from three</h1>
+<p>Choose three different nonempty piles. Take one counter from each. I’ll play the best reply I can. The last person to move wins.</p>
+<div class="row"><label for="n">Starting board</label>
+<select id="n"><option value="0">Before the change</option><option selected value="1">The puzzle</option><option value="2">Add two again</option><option value="3">Add two once more</option></select></div>
+<div id="board" role="group" aria-label="Choose three piles"></div>
+<div class="row"><button id="play" disabled>Take 3</button><button id="hint">Hint</button><button id="undo" disabled>Undo turn</button><button id="reset">Restart</button></div>
+<p id="message" role="status" tabindex="-1" aria-live="polite"></p>
+<details><summary>Why do the biggest piles matter?</summary>
+<p>The first board loses for the player to move. Add two to each of D, E and F. The game now has two winning first moves. Keep adding two to these same three piles before play and exactly the same moves win every time.</p>
+<p>All these totals leave two when divided by three. For either of the other remainders, increasing the three largest piles by two can never change who wins. The link below gives the proof.</p></details>
+<footer><span>Will Hamlin with OpenAI Codex</span><a href="https://github.com/will-hamlin/math-discoveries/tree/main/results/six-piles">Read the proof</a></footer>
+</main>
+<script id="engine">
+"use strict";
+const abc = "ABCDEF";
+const solved = new Map();
+function start(n) {
+  return [1,8,8,8+2*n,8+2*n,11+2*n];
+}
+function moves(x) {
+  const m=[];
+  for (let i=0;i<4;i++) if(x[i])
+    for (let j=i+1;j<5;j++) if(x[j])
+      for (let k=j+1;k<6;k++) if(x[k]) m.push([i,j,k]);
+  return m;
+}
+function after(x,m) {
+  return x.map((v,i)=>v-(m.includes(i)?1:0));
+}
+function loses(x) {
+  const y=x.slice().sort((a,b)=>a-b), key=y.join(",");
+  if (!solved.has(key)) solved.set(key,!moves(y).some(m=>loses(after(y,m))));
+  return solved.get(key);
+}
+function winners(x) {
+  return moves(x).filter(m=>loses(after(x,m)));
+}
+function nameOf(m) {
+  return m.map(i=>abc[i]).join("");
+}
+function turn(x,choice) {
+  const first=after(x,choice), replies=moves(first);
+  if (!replies.length) return {x:first,message:"You took the last legal move. You win!",end:true};
+  const forced=replies.find(m=>loses(after(first,m)));
+  const picked=forced||replies[0], second=after(first,picked);
+  const end=!moves(second).length;
+  return {x:second,end,message:"You played "+nameOf(choice)+". I played "+nameOf(picked)+". "+
+    (end ? "I win. Fewer than three piles remain." : forced ? "I can force a win now." : "You still have a winning move.")};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const piles=[];
+let x,ended,historyList,selected;
+function display(message) {
+  x.forEach((v,i)=>{
+    const b=piles[i];
+    b.innerHTML='<strong>'+v+'</strong><span class="stack" aria-hidden="true">'+'<i></i>'.repeat(v)+'</span><span>'+abc[i]+'</span>';
+    b.setAttribute("aria-pressed",String(selected.includes(i)));
+    b.setAttribute("aria-label","Pile "+abc[i]+", "+v+" left");
+    b.disabled=ended||!v||(selected.length===3&&!selected.includes(i));
+  });
+  el("total").textContent=x.reduce((s,v)=>s+v,0)+" COUNTERS LEFT";
+  el("hint").disabled=ended;
+  el("play").disabled=ended||selected.length!==3;
+  el("play").textContent=selected.length===3?"Take "+nameOf(selected):"Take 3 ("+selected.length+"/3)";
+  el("undo").disabled=!historyList.length;
+  if(message) el("message").textContent=message;
+}
+function begin() {
+  x=start(Number(el("n").value));
+  selected=[]; ended=false; historyList=[];
+  display(el("n").value==="1"?"Only two of the 20 first moves win. Can you find both?":"Which opening would you choose? Try a move or ask for a hint.");
+}
+for(let i=0;i<6;i++){
+  const b=document.createElement("button");
+  b.className="pile";
+  b.onclick=()=>{
+    if(selected.includes(i)) selected.splice(selected.indexOf(i),1);
+    else if(selected.length<3) selected.push(i);
+    selected.sort((a,b)=>a-b);
+    display();
+  };
+  el("board").append(b);
+  piles.push(b);
+}
+el("n").onchange=el("reset").onclick=begin;
+el("hint").onclick=()=>{
+  const good=winners(x);
+  selected=good[0]||[];
+  display(good.length?"Winning choices here are "+good.map(nameOf).join(", ")+". I’ve selected the first.":"Every legal move gives me a winning reply. Try undoing a turn or switching boards.");
+};
+el("undo").onclick=()=>{
+  x=historyList.pop();ended=false;selected=[];display("Back to your previous turn.");
+};
+el("play").onclick=()=>{
+  if(ended||selected.length!==3) return;
+  historyList.push(x);
+  const result=turn(x,selected);
+  x=result.x; ended=result.end; selected=[];
+  display(result.message);el("message").focus();
+};
+begin();
+</script></body></html>
