@@ -200,6 +200,12 @@
 
 **A counterexample at 173 counters.** The fifteen pile selections on 15, 38, 56, 64 reach all scores 0 through 14 even though 64 is smaller than the other three combined. At 23, 56, 67, 93 three piles are odd. Lean checks both counterexamples and families of higher-dimensional examples. Two independent enumerations check the first totals, 173 and 239.
 
+### 25. [One pile tests the whole range](results/auxiliary-nim/)
+
+[Proof](results/auxiliary-nim/PROOF.md) · [Lean](results/auxiliary-nim/lean/Audit.lean) · [Source and scope](results/auxiliary-nim/STATUS.md)
+
+**Auxiliary Nim, Conjecture 3.** Reduce the last pile modulo the first power of two above the middle pile bound. If the remainder is zero, every auxiliary size works. Otherwise the distance to the next strictly larger power of two is the precise threshold. The largest power of two at most the remainder is a witness for every smaller size.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

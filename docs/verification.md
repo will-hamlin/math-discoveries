@@ -193,3 +193,7 @@ Run `python -B verify.py --pile-codes` for the [Lean replay](../results/pile-cod
 ## It worked until 173
 
 Run `python -B verify.py --four-pile-exception` to check the [two counterexamples](../results/four-pile-exception/lean/Witness.lean) and both infinite families. Keep the earlier `pile-codes` folder. Run `python -B results/four-pile-exception/verify.py --full` and the separate C++20 [forward enumeration](../results/four-pile-exception/forward.cpp) for minimality.
+
+## One pile tests the whole range
+
+[Game.lean](../results/auxiliary-nim/lean/Game.lean) defines legal moves, constructs the mex function and proves the Nim base case and bounds. In [Window.lean](../results/auxiliary-nim/lean/Window.lean), `conjecture3` proves the boundary result. `sharp` gives the least auxiliary size and `one_test` the single witness for an entire range. Run `python -B verify.py --auxiliary-nim` to include a clean Lean build, kernel replay, axiom audit and a false-threshold control. The [direct verifier](../results/auxiliary-nim/verify.py) enumerates legal moves at 52,224 positions.

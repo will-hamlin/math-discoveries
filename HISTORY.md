@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — One pile tests the whole range
+
+[One pile tests the whole range](results/auxiliary-nim/) proves Conjecture 3 of Boros, Gurvich, Ho and Makino and gives a sharp threshold for an entire interval of middle piles. Lean checks the result directly from the game rules.
+
 ## 30 December 2026 — It worked until 173
 
 [It worked until 173](results/four-pile-exception/) disproves two guesses about maximum scores. The [kernel check](results/four-pile-exception/lean/Audit.lean) covers the examples and larger families. Two separate searches establish the first totals.

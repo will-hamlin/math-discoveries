@@ -233,6 +233,9 @@ def main():
         "--four-pile-exception", action="store_true", help="verify the two four-pile counterexamples and the larger families"
     )
     parser.add_argument(
+        "--auxiliary-nim", action="store_true", help="verify the Auxiliary Nim boundary and its sharp threshold"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -286,6 +289,8 @@ def main():
         check_replay("pile-codes", "--recheck", "--negative")
     if args.four_pile_exception:
         check_replay("four-pile-exception", "--recheck", "--negative")
+    if args.auxiliary_nim:
+        check_replay("auxiliary-nim", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
