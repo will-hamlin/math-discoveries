@@ -254,6 +254,9 @@ def main():
         "--one-stone", action="store_true", help="verify kernel selection, the binary formula and both counterexamples"
     )
     parser.add_argument(
+        "--seven-piles", action="store_true", help="verify the large-pile bound, classification and seven-pile puzzle"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -321,6 +324,8 @@ def main():
         check_replay("many-heaps", "--recheck", "--negative")
     if args.one_stone:
         check_replay("one-stone", "--recheck", "--negative")
+    if args.seven_piles:
+        check_replay("seven-piles", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

@@ -242,6 +242,12 @@
 
 **Selective compounds, Question 5.** A criterion using kernels on the original game graphs, an exact formula for games with just two ordinary values, and a counterexample to every finite list of heap tests. [The reduction](results/one-stone/COMPUTABILITY.md) classifies the decision problem even with only one legal move.
 
+### 32. [Same total, different winner](results/seven-piles/)
+
+**Exact slow 2-Nim on seven piles.** Two boards have the same sum and the same ordered list of parities. One has three winning openings and the other has none. The [proof](results/seven-piles/PROOF.md) works for infinitely many boards. In the six-pile Moore game, adding two to the largest pile preserves the outcome once it holds at least the sum of the others minus three. The bound is sharp.
+
+**✅ Lean verified.** [Challenge](results/seven-piles/lean/Challenge.lean) proves every opening in the puzzle family. [Classify](results/seven-piles/lean/Classify.lean) characterizes every sorted addition in the even-subtotal range and restricts global shifts.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

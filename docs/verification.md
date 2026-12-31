@@ -221,3 +221,7 @@ Run `python -B verify.py --six-piles` to replay the [six-pile proof](../results/
 ## One stone turns zero into n + 3
 
 [Kernels.lean](../results/one-stone/lean/Kernels.lean) checks the two conditions in the periodicity criterion. [Binary.lean](../results/one-stone/lean/Binary.lean), [Sparse.lean](../results/one-stone/lean/Sparse.lean) and [Three.lean](../results/one-stone/lean/Three.lean) prove the threshold results and counterexamples. Run `python -B verify.py --one-stone` for a second kernel replay and a negative control. The program reduction has a written proof.
+
+## Same total, different winner
+
+Run `python -B verify.py --seven-piles` to replay the [seven-pile proof](../results/seven-piles/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the goal file digest, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect opening. The [independent verifier](../results/seven-piles/verify.py) checks the 1,024 local identities and all 42 labeled opening choices across both positions.

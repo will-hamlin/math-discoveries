@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Same total, different winner
+
+[Same total, different winner](results/seven-piles/) gives a [seven-pile puzzle](results/seven-piles/note.pdf), the sharp bound for adding two counters in the six-pile Moore game and a classification of shifts in the even-subtotal range.
+
 ## 31 December 2026 — One stone turns zero into n + 3
 
 [One stone turns zero into n + 3](results/one-stone/) characterizes sequences that stay periodic under every fixed auxiliary heap. It proves that arbitrarily many tests can all pass before the first failure.
