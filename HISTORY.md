@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — A team wins at the printed cutoff
+
+[A team wins at the printed cutoff](results/team-bound/) refutes the printed team bound at 16 and proves unbounded failures for every team size of at least two.
+
 ## 31 December 2026 — Sharp multiplayer Zeckendorf cutoffs
 
 [Sharp multiplayer Zeckendorf cutoffs](results/multiplayer/) determines the exact multiplayer cutoff, including the isolated return of a forcing seat.

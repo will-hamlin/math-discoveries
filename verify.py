@@ -302,6 +302,9 @@ def main():
         "--multiplayer", action="store_true", help="verify every multiplayer forcing seat and the sharp cutoff for p >= c+2"
     )
     parser.add_argument(
+        "--team-bound", action="store_true", help="verify counterexamples to the printed equal-team bound, including an unbounded family"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -401,6 +404,8 @@ def main():
         check_replay("diagonal-period", "--recheck", "--negative")
     if args.multiplayer:
         check_replay("multiplayer", "--recheck", "--negative")
+    if args.team_bound:
+        check_replay("team-bound", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

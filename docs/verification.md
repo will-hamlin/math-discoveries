@@ -285,3 +285,7 @@ Run `python -B verify.py --diagonal-period` to replay the [proofs of periodicity
 ## Sharp multiplayer Zeckendorf cutoffs
 
 [Result.lean](../results/multiplayer/lean/Result.lean) checks all forcing seats and the least cutoff for $p\ge c+2$. Run `python -B verify.py --multiplayer` for the proof, kernel replay and negative control.
+
+## A team wins at the printed cutoff
+
+[Examples.lean](../results/team-bound/lean/Examples.lean) and [Choices.lean](../results/team-bound/lean/Choices.lean) refute the printed team threshold for forced play and for a game with decisions. Run `python -B verify.py --team-bound` for both examples and the unbounded family.

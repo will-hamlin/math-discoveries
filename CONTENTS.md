@@ -320,6 +320,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Miller, Sosis and Ye, §5.** Determine all forcing seats for $p\ge c+2$ and the least threshold beyond which no player can force the final move. A second interval appears only for $p=c+2$ and $c\ge2$. Lean verifies both conclusions.
 
+### 48. [A team wins at the printed cutoff](results/team-bound/)
+
+[Proof](results/team-bound/PROOF.md) · [Lean](results/team-bound/lean/Audit.lean) · [Source and scope](results/team-bound/STATUS.md)
+
+**Miller, Sosis and Ye, Theorem 1.9 as printed.** With six teams of two and $c=4$, play ends after three forced moves at the stated cutoff. Four teams of two also give a win with choices. Lean verifies both examples and an unbounded family for every fixed team size.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)
