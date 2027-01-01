@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — One coin can escape the main branch
+
+[One coin can escape the main branch](results/branches/) classifies every possible use of a second branch in a longest game, with a seven-coin example and a label-preserving proof of lazy factorization.
+
 ## 31 December 2026 — Five ones and a mountain
 
 [Five ones and a mountain](results/pass-length/) gives a [million-turn puzzle](results/pass-length/note.pdf), a sharp large-pile bound for any number of piles and two sharp thresholds for games with a shared counter.

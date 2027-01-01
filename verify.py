@@ -272,6 +272,9 @@ def main():
         "--pass-length", action="store_true", help="verify both period theorems, sharpness and the million-turn puzzle"
     )
     parser.add_argument(
+        "--branches", action="store_true", help="check labeled Zeckendorf longest plays and the exact exception"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -351,6 +354,8 @@ def main():
         check_replay("tribonacci", "--recheck", "--negative")
     if args.pass_length:
         check_replay("pass-length", "--recheck", "--negative")
+    if args.branches:
+        check_replay("branches", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

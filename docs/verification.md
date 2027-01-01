@@ -245,3 +245,7 @@ The [full Lean module](../results/girth-seven/lean/SevenCycle.lean) imports Quin
 ## Five ones and a mountain
 
 Run `python -B verify.py --pass-length` to replay the [period proof](../results/pass-length/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the goal file digest, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect game length. The [independent verifier](../results/pass-length/verify.py) checks the entire 1,428-entry table, all 7,839 eligible partitions through 31 counters, and the game graph examples through height 80.
+
+## One coin can escape the main branch
+
+[BranchCounts.lean](../results/branches/lean/BranchCounts.lean) proves the exact four-digit criterion and the seven-coin witness. [BranchGame.lean](../results/branches/lean/BranchGame.lean) proves label-preserving factorization. Run `python -B verify.py --branches` for the axiom audit, second replay and false-digit control.

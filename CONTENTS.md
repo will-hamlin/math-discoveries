@@ -278,6 +278,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **✅ Lean verified.** [Sharp](results/pass-length/lean/Sharp.lean) proves that for any number of piles, adding two to a largest pile adds exactly two turns once it holds at least the total outside it minus three. A [general game graph theorem](results/pass-length/GRAPH.md) gives separate sharp thresholds for the winner and the length.
 
+### 38. [One coin can escape the main branch](results/branches/)
+
+[Proof](results/branches/PROOF.md) · [Lean](results/branches/lean/Audit.lean) · [Source and scope](results/branches/STATUS.md)
+
+**Multi-branch Zeckendorf game, §3 extension question.** Every longest play has the ordinary move counts and can be reordered through the lazy expansion while retaining all labels. The exceptional root move changes the count of labeled combining vectors from m to m².
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
