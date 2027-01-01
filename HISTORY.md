@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Chomp with hidden rows
+
+[Two bounds on every losing board](results/hidden-rows/PROOF.md) imply a finite cutoff at any fixed gap between the top and bottom lengths. The [hidden-row puzzle](results/hidden-rows/) gives a rule for choosing a winning opening without seeing the bottom length. The exact growth limits from 2005 remain open here.
+
 ## 31 December 2026 — Eleven losing shapes
 
 [Three-row Chomp](results/eleven/) has exactly eleven losing shapes with $q+r\le p+9$ from width 64 onward. The [proof](results/eleven/PROOF.md) uses the first 41 columns to bound all later columns and supplies a [previously requested diagonal bound](results/eleven/STATUS.md).

@@ -364,6 +364,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **How many losing shapes fit under a row budget?** If the shorter two rows together have at most nine squares more than the top row, width 63 has thirteen losing shapes. Every width from 64 on has exactly eleven. The same proof settles an [explicit diagonal estimate](results/eleven/STATUS.md).
 
+### 59. [Chomp with hidden rows](results/hidden-rows/)
+
+[Puzzle](results/hidden-rows/puzzle.png) · [Solution](results/hidden-rows/answer.png) · [Illustrated note](results/hidden-rows/note.pdf) · [Proof](results/hidden-rows/PROOF.md) · [Lean](results/hidden-rows/lean/Audit.lean) · [Prior work](results/hidden-rows/STATUS.md)
+
+**Can you choose the winning row before you see the bar?** If each shorter row is missing at most $g$ squares from the right and $1663g<p+1579$, choose the row from the top length $p$ and the square from the middle length. The proof puts a uniform linear bound on every losing board and separates the three-row diagonal from slopes $3/2$ and $2$ up to additive constants.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

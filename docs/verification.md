@@ -326,6 +326,10 @@ Use `python -B verify.py --chomp-growth` after running `lake exe cache get` in [
 
 Run `python -B verify.py --eleven` with Lean 4.33.1 and Std. The [replay](../results/eleven/replay.py) rebuilds nine modules, checks the [axioms](../results/eleven/lean/Audit.lean), runs leanchecker and rejects a stronger bound that fails at 37. Lean verifies every entry of the finite certificate in the kernel. The [Python check](../results/eleven/verify.py) independently rebuilds the table and offsets and compares every board through width 100 with direct play.
 
+## Chomp with hidden rows
+
+Run `python -B verify.py --hidden-rows` after `lake exe cache get` in [formal](../formal/). The [replay](../results/hidden-rows/replay.py) checks 22 modules using Lean and mathlib 4.33.1, verifies the [axiom reports](../results/hidden-rows/lean/Audit.lean), replays declarations and rejects a modification that would fail already at index zero. The [Python check](../results/hidden-rows/verify.py) compares direct play through width 64, tests all 501,501 table entries through index 1,000 and reconstructs the counting argument on 2,011 windows.
+
 ## Five players, three against two
 
 Run `python -B verify.py --five-players` with Lean 4.33.1 and Std. [Final.lean](../results/five-players/lean/Final.lean) proves the exact least cutoffs of 11, 28 and 62, the three lower-bound witnesses, and the Fibonacci impossibility for seats 3 and 5. The [replay](../results/five-players/replay.py) generates the 30 seating proofs, checks their axioms, replays them with leanchecker and rejects a changed transition. The SAT solver used in discovery is unnecessary.
