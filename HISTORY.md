@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — How long can you hold out?
+
+[How long can you hold out?](results/shortest-play/) gives a [17-counter puzzle](results/shortest-play/note.pdf), a full classification of equality in the lower bound for six-pile slow Moore Nim and consequences for seven-pile shifts.
+
 ## 31 December 2026 — Same total, different winner
 
 [Same total, different winner](results/seven-piles/) gives a [seven-pile puzzle](results/seven-piles/note.pdf), the sharp bound for adding two counters in the six-pile Moore game and a classification of shifts in the even-subtotal range.

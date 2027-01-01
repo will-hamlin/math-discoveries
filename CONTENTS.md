@@ -248,6 +248,12 @@
 
 **✅ Lean verified.** [Challenge](results/seven-piles/lean/Challenge.lean) proves every opening in the puzzle family. [Classify](results/seven-piles/lean/Classify.lean) characterizes every sorted addition in the even-subtotal range and restricts global shifts.
 
+### 33. [How long can you hold out?](results/shortest-play/)
+
+**How long can the losing player delay defeat?** On six nonempty piles, exactly one family of losing boards attains the unrounded lower bound. Start with four ones, a two and an odd pile of at least three. The [pairing strategy](results/shortest-play/PROOF.md) works for every such board.
+
+**✅ Lean verified.** [Answer](results/shortest-play/lean/Answer.lean) gives the full test for equality at the rounded bound, including zeros and winning boards. [Consequences](results/shortest-play/lean/Consequences.lean) links the test to the seven-pile game. The [shift theorem](results/shortest-play/SHIFTS.md) restricts how universal additions can change game length.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

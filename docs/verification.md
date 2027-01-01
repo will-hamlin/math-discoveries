@@ -225,3 +225,7 @@ Run `python -B verify.py --six-piles` to replay the [six-pile proof](../results/
 ## Same total, different winner
 
 Run `python -B verify.py --seven-piles` to replay the [seven-pile proof](../results/seven-piles/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the goal file digest, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect opening. The [independent verifier](../results/seven-piles/verify.py) checks the 1,024 local identities and all 42 labeled opening choices across both positions.
+
+## How long can you hold out?
+
+Run `python -B verify.py --shortest-play` to replay the [game length proof](../results/shortest-play/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the goal file digest, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect game length. The [independent verifier](../results/shortest-play/verify.py) checks 38,760 six-pile boards, 31,824 seven-pile boards and 4,945 replies in the strategy.
