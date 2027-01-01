@@ -45,6 +45,11 @@ def onset(m, k):
 
 
 def verify():
+    # The prior-work note uses Chakrawar's T(2,5) shifts. Only the two
+    # starting outcomes are needed here. Compute both from the moves alone.
+    prior = table(((2, 5), (5, 2), (7, 7)), 56, 61)
+    require((prior[0][5], prior[56][61]) == (0, 1), "T(2,5) witness")
+
     families = boards = diagonals = periods = lines = 0
     for k in range(1, 7):
         d = k+1

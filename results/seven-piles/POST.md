@@ -22,6 +22,8 @@ You can replace 21 with any odd number at least that big, and 43 with anything a
 
 [Answer](answer.png) · [How it works](trick.png) · [The theorem](theorem.png) · [Proof checked in Lean](https://github.com/will-hamlin/math-discoveries/tree/main/results/seven-piles)
 
+[Earlier work by Sánchez Galán and Xu](https://arxiv.org/html/2611.27343v1) gives an example with different totals. Here the totals match too.
+
 ## Alt text
 
 Board A shows seven piles of 3, 3, 3, 3, 10, 21 and 43 counters. Board B moves two from each of the first three piles into the fourth. That leaves 1, 1, 1, 9, 10, 21 and 43. Orange circles mark the six moved counters on both boards.

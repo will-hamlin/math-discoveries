@@ -26,4 +26,6 @@ With 1,001 piles the trick is to take from every pile your opponent missed. Afte
 
 The same thing happens for any limit k ≥ 2. With k, k+1 and k+2 piles of two, the game lasts 2k, 4 and 2k+2 turns. The second player wins every time.
 
+[Earlier results](https://github.com/will-hamlin/math-discoveries/blob/main/docs/counter-games-priority.md#43-more-piles) give the winners and the four-turn case. The length formula goes further, covering every board with at most 3k+2 counters.
+
 [Short argument, general proof and Lean verification](https://github.com/will-hamlin/math-discoveries/tree/main/results/more-piles)

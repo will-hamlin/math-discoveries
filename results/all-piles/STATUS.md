@@ -1,5 +1,7 @@
 # Status of the minimum-list questions
 
+**[Follow-up on prior work](../../docs/counter-games-priority.md#54-minimum-move-lists).** Smith’s 1966 minimum rule yields the winner with the full list. The minimum list, its classification and the count require a further argument.
+
 Checked 31 December 2026 in Denver.
 
 **Questions posed here.** Take a positive amount from each pile, with a separate fixed upper limit per pile. What is the full nim-value? How few distinct move types preserve every winner, and what are all such minimum lists?

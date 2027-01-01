@@ -36,4 +36,6 @@ At 999,998 you lose. Jump forward by **any** positive multiple of four and you w
 
 ![A family of parallel lines](theorem.png)
 
+Their Lemma 18 describes the one-move game. The trick is to see exactly how late the pattern can start. [Another route uses Chakrawar’s earlier three-move theorem.](https://github.com/will-hamlin/math-discoveries/blob/main/results/diagonal-period/RELATED.md)
+
 [Full argument and Lean proof](https://github.com/will-hamlin/math-discoveries/tree/main/results/diagonal-period)

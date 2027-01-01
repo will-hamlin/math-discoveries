@@ -1,5 +1,7 @@
 # Exact slow Nim, status before investigation
 
+**[Follow-up on prior work](../../docs/counter-games-priority.md#28-six-piles).** The later check includes citing papers and the ATLAS formalization.
+
 Checked 31 December 2026 UTC. Sort the nonnegative pile sizes, subtract one from each of exactly k positive coordinates, sort again. The player without a move loses. Call a losing position P. A P-shift is a fixed nonnegative nondecreasing vector added in order that preserves P membership in both directions, on the stated domain.
 
 ## Questions before our work
@@ -15,7 +17,7 @@ We prove both parts of question 1 and the full classification in question 3. The
 
 ## Scope
 
-No competing resolution or specific objection surfaced. There was no dedicated discussion located for these two statements. The ATLAS slow Nim index appeared in search results but its direct page was unavailable. The search snippets concern several move rules. We found no claim there of a matching solution. We did not recheck every earlier theorem or unpublished work. No priority claim.
+No competing resolution or specific objection surfaced. There was no dedicated discussion located for these two statements. The ATLAS index was unavailable during the initial check. We subsequently inspected the [ATLAS source](https://github.com/facebookresearch/atlas-lean/commit/37cc059b8c26d6e58c1cf94e3b4b7f5db2d6b2be). Its exact slow Nim classification uses k+1 piles with k selected each turn. We did not recheck every earlier theorem or unpublished work. No priority claim.
 
 ## Search log
 

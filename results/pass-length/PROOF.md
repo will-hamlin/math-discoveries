@@ -23,7 +23,7 @@ For the puzzle, reduce 1,000,001 to 3. Only five counters are outside the distin
 
 Each line is small enough to check by backwards play. At each step choose the shortest even reply length if available, otherwise the longest odd one, and add one. The last line is the only winning choice and the game takes five turns. All four remaining boards still meet the bound. Their lengths increase by the same 999,998 turns. Hence the opening classification persists and the game lasts 1,000,003 turns. This leaves exactly three turns taking two.
 
-At $n=M-4$ the conclusion already fails on six ones. Each turn consumes either one or two ones. The losing counts are multiples of three, and optimal play from six takes four turns. Increasing one pile to three gives the five-turn win above. The witness for the **winner** is the same one used in the [six-pile result](../seven-piles/PROOF.md). The length identity and its general domain are the new conclusions here.
+At $n=M-4$ the conclusion already fails on six ones. Each turn consumes either one or two ones. The losing counts are multiples of three, and optimal play from six takes four turns. Increasing one pile to three gives the five-turn win above. The [six-pile result](../seven-piles/PROOF.md) credits the earlier example with a three. The special case of singletons beside one pile [also follows from earlier work](../../docs/counter-games-priority.md#37-a-large-pile). We prove the threshold for arbitrary other piles.
 
 ## Why it works for any number of piles
 

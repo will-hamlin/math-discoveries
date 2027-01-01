@@ -1,6 +1,6 @@
 # Verification
 
-[Home](../README.md) · [Catalogue](../CONTENTS.md)
+[Home](../README.md) · [Catalogue](../CONTENTS.md) · [Prior work on ten counter games](counter-games-priority.md)
 
 A ✅ refers to the main statement listed in the catalogue. Additional consequences are identified separately. The Python checks are independent of the Lean computations. All commands below start at the repository root.
 
@@ -280,7 +280,7 @@ Run `python -B verify.py --more-piles` to replay the [game-length proofs](../res
 
 ## The last false start
 
-Run `python -B verify.py --diagonal-period` to replay the [proofs of periodicity and exact starting indices](../results/diagonal-period/lean/Audit.lean) with Lean 4.33.1 and Std. This checks source digests, rebuilds in a temporary directory, runs leanchecker, audits axioms and tests a false earlier cutoff. The [independent verifier](../results/diagonal-period/verify.py) checks 1,016,073 positions in 29 rulesets, 12,673 lines and 50,808 candidate periods.
+Run `python -B verify.py --diagonal-period` to replay the [proofs of periodicity and exact starting indices](../results/diagonal-period/lean/Audit.lean) with Lean 4.33.1 and Std. This checks source digests, rebuilds in a temporary directory, runs leanchecker, audits axioms and tests a false earlier cutoff. The [independent verifier](../results/diagonal-period/verify.py) checks 1,016,073 positions in 29 rulesets, 12,673 lines and 50,808 candidate periods. It also checks the two outcomes used in [the prior-work comparison](../results/diagonal-period/RELATED.md) directly from the three moves.
 
 ## Sharp multiplayer Zeckendorf cutoffs
 

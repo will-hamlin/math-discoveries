@@ -34,7 +34,7 @@ This works with any number of piles once the largest pile holds at least the tot
 
 Why minus 3? Six piles of one take four turns. Change one pile to three and the game takes five turns. The winner flips.
 
-We proved the bound in Lean, including the million-counter example.
+The puzzle’s length also follows from [Sánchez Galán and Xu, Corollary 8.6](https://arxiv.org/html/2611.27343v1). We proved the sharp bound in Lean for any number of piles, whatever sizes the smaller piles have.
 
 [Proof and verification](https://github.com/will-hamlin/math-discoveries/tree/main/results/pass-length)
 

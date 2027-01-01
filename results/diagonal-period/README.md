@@ -36,6 +36,8 @@ One subtraction vector, **(1, 2)**, suffices. On any such line, the limiting col
 
 The [full proof](PROOF.md) covers extra moves and gives **all** valid starts and periods on every diagonal with m ≥ 0. One example allows (1, 2), (1, 3) and (2, 4). The distinction remains if we count successive lattice points on a line. [Conjecture 57](https://arxiv.org/pdf/2307.12458v4#page=30) asks a different question.
 
+The original paper's Lemma 18 gives the one-move losing set. [An earlier three-move theorem also implies a negative answer](RELATED.md). Our example gives the exact start by counting turns.
+
 ## Check it
 
 From this directory, run

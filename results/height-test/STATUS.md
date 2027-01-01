@@ -1,5 +1,7 @@
 # Status of the finite-test question
 
+**[Follow-up on prior work](../../docs/counter-games-priority.md#53-height-test).** Earlier one-heap examples also force nim-values from losing positions. The review compares their hypotheses with the finite box used here.
+
 Checked 31 December 2026 in Denver.
 
 **Question posed here.** If a bounded vector subtraction game agrees on a finite box with the test “the smallest number of complete units is divisible by d”, what is the sharp universal size of box needed to certify the whole game? Do the same checks force every nim-value?

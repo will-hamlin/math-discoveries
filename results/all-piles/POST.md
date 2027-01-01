@@ -32,4 +32,6 @@ There are exactly **45** ways to choose the ten moves. Can you see why?
 
 ![Why nine moves cannot work](proof.png)
 
+[Smith's 1966 rule](https://github.com/will-hamlin/math-discoveries/blob/main/docs/counter-games-priority.md#54-minimum-move-lists) gives the winner with all 90 moves. The puzzle asks how many moves we can erase.
+
 [The count, the general proof and Lean verification](https://github.com/will-hamlin/math-discoveries/tree/main/results/all-piles)

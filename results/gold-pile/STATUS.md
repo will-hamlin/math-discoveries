@@ -1,5 +1,7 @@
 # Status of the gold-pile question
 
+**[Follow-up on prior work](../../docs/counter-games-priority.md#51-gold-pile).** The general formula includes ordinary bounded subtraction when the red limit equals the total limit.
+
 Checked 31 December 2026 in Denver.
 
 **Question posed here.** Fix a limit a on red counters and a total limit k on red plus blue, with 1 ≤ a ≤ k. Does adding a reds and k+1−a blues preserve the Sprague-Grundy function? Can one compute the function, its range and every maximizer in closed form?

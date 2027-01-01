@@ -1,6 +1,6 @@
 # Math discoveries
 
-[Catalogue](CONTENTS.md) · [Verification](docs/verification.md) · [History](HISTORY.md)
+[Catalogue](CONTENTS.md) · [Verification](docs/verification.md) · [History](HISTORY.md) · [Prior work on ten counter games](docs/counter-games-priority.md)
 
 Counterexamples and proofs by [Will Hamlin](https://github.com/will-hamlin) with OpenAI Codex and Claude. Each entry links to the original question, a written argument and the code needed to check it.
 

@@ -28,7 +28,7 @@ For example, with 24 red and 37 blue the remainders are 2 and 17. Take two of ea
 
 [All 45 solutions as a CSV](45-move-lists.csv). Each row gives the blue amount for each of the ten possible red amounts.
 
-The [full proof](PROOF.md) gives a formula for the winner and the Sprague-Grundy value for any number of piles with different limits. It also characterizes **every** minimum list preserving all winners and counts the lists by set partitions. The [status note](STATUS.md) describes the scope.
+For the full game, [Smith's minimum rule](../../docs/counter-games-priority.md#54-minimum-move-lists) already determines the winner. Crossing out moves can tie the two choices together. The [full proof](PROOF.md) gives a formula for the winner and the Sprague-Grundy value for any number of piles with different limits. It also characterizes **every** minimum list preserving all winners and counts the lists by set partitions. The [status note](STATUS.md) describes the scope.
 
 ## Check it
 

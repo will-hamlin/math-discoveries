@@ -1,5 +1,7 @@
 # Status check for the duration questions
 
+**[Follow-up on prior work](../../docs/counter-games-priority.md#33-equality-in-the-length-bound).** This is a classification of equality cases in a bound of Sánchez Galán and Xu.
+
 Searches on 31 December 2026 UTC, continuing the [original source review](../seven-piles/STATUS.md). Positions are sorted, normal play is used and remoteness means that the winner plays as fast as possible while the loser delays defeat.
 
 ## Statements and evidence

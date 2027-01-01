@@ -14,6 +14,8 @@ In the corresponding six-pile game a turn uses one or two piles. When the larges
 
 [Proof and classification](PROOF.md) · [Source and status checks](STATUS.md) · [Lean audit](lean/Audit.lean)
 
+[Sánchez Galán and Xu, §4](https://arxiv.org/html/2611.27343v1) already gave two boards with the same ordered parities and opposite winners. Their totals differ. Here the totals agree throughout the family, and we determine all winning openings.
+
 This is partial progress on the seven-pile problems in [Sánchez Galán and Xu, §9](https://arxiv.org/pdf/2611.27343#page=17). We prove restrictions on global shifts. The general remoteness question and the existence of any nonzero global shift are outside the conclusions of this result. The stronger zero-only proposition `Seven.Nonzero` in [Goal](lean/Goal.lean) is a research target and is **not** included in the audit.
 
 ## Verification

@@ -38,7 +38,7 @@ There are two further theorems for arbitrary pile sizes in slow Moore Nim.
 * **Count the piles.** Up to a total of 3k+2, the total and four counts give the winner and exact length. The proof covers many positions of unbounded total too. At 3k+3, a row of singles defeats the three-class description of the losing boards.
 * **Add two to a largest pile.** If its size is n and there are M counters outside it, then M ≤ n+2k−1 guarantees exactly two more turns. At M = n+2k, the only change of winner comes from 2k+2 singles. An independent shift for either of two large piles holds for every k ≥ 3 under a bound on the other piles. See the [precise statements and proof](PROOF.md).
 
-The three-game puzzle is an illustration of our results. The general questions extend the [two-pile move theorem](../pass-length/). [Status and related work](STATUS.md) records the search and its limits.
+The winners and the four-turn middle case [follow from earlier results](../../docs/counter-games-priority.md#43-more-piles). The general questions extend the [two-pile move theorem](../pass-length/). [Status and related work](STATUS.md) records the search and its limits.
 
 ## Verify
 

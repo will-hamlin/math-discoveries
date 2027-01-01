@@ -1,5 +1,7 @@
 # Status of the nested-limit questions
 
+**[Follow-up on prior work](../../docs/counter-games-priority.md#49-nested-limits).** The review distinguishes nested quotas from the distinct-pile rule of slow Nim.
+
 Checked on 31 December 2026 in Denver.
 
 **Questions posed here.** For any number of colors, fix strictly increasing positive integer bounds on the numbers removed from successive prefixes of the colors. Can one predict the winner, a winning move and the length of every play with no missed wins? Which additions preserve the outcome on every board? Does that symmetry survive an independent pile with free choice of the amount removed?
