@@ -330,6 +330,14 @@ Run `python -B verify.py --eleven` with Lean 4.33.1 and Std. The [replay](../res
 
 Run `python -B verify.py --hidden-rows` after `lake exe cache get` in [formal](../formal/). The [replay](../results/hidden-rows/replay.py) checks 22 modules using Lean and mathlib 4.33.1, verifies the [axiom reports](../results/hidden-rows/lean/Audit.lean), replays declarations and rejects a modification that would fail already at index zero. The [Python check](../results/hidden-rows/verify.py) compares direct play through width 64, tests all 501,501 table entries through index 1,000 and reconstructs the counting argument on 2,011 windows.
 
+## Eight cards, 480 turns
+
+Run `python -B verify.py --eight` after `lake exe cache get` in [formal](../formal/). The [proof map](../results/eight/LEAN.md) covers the printed inequalities, the general upper bound and attainment. The [replay](../results/eight/replay.py) checks 22 modules with Lean and mathlib 4.33.1, replays declarations and rejects substituting 42 for 60. The [finite tests](../results/eight/verify.py) include 9,600 direct terms and 276 constructions.
+
+## Three-row Chomp periods
+
+Run `python -B verify.py --chomp-periods` with the same mathlib cache. The [replay](../results/chomp-periods/replay.py) checks 12 modules, including three from the growth argument and six from the eight-card result. It audits the [axioms](../results/chomp-periods/lean/Audit.lean) and rejects a change to the exponent. The [finite check](../results/chomp-periods/verify.py) compares 20,824 boards with direct play, checks two joint state returns, and computes the new and previous bounds. The [optional ordering experiment](../results/chomp-periods/experiment/) is independent of the proof.
+
 ## Five players, three against two
 
 Run `python -B verify.py --five-players` with Lean 4.33.1 and Std. [Final.lean](../results/five-players/lean/Final.lean) proves the exact least cutoffs of 11, 28 and 62, the three lower-bound witnesses, and the Fibonacci impossibility for seats 3 and 5. The [replay](../results/five-players/replay.py) generates the 30 seating proofs, checks their axioms, replays them with leanchecker and rejects a changed transition. The SAT solver used in discovery is unnecessary.

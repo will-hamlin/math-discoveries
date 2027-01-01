@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — An eight-card puzzle and periods in three-row Chomp
+
+[Eight cards, 480 turns](results/eight/) gives a nonrotation counterexample to the published period bound and proves a [sharp formula with attaining examples](results/eight/PROOF.md). [Jin Xu](results/eight/STATUS.md) had already recorded rotation counterexamples. A finite test for when a permutation starts describing the updates also gives [a quantitative Chomp theorem](results/chomp-periods/), including an onset bound linear in any actual common period.
+
 ## 31 December 2026 — Chomp with hidden rows
 
 [Two bounds on every losing board](results/hidden-rows/PROOF.md) imply a finite cutoff at any fixed gap between the top and bottom lengths. The [hidden-row puzzle](results/hidden-rows/) gives a rule for choosing a winning opening without seeing the bottom length. The exact growth limits from 2005 remain open here.

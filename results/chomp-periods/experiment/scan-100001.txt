@@ -1,0 +1,19 @@
+r=0 d=1 claimed=1 starts=0 ties=0 inversions=0
+r=4096 d=6994 claimed=6496 starts=2399 ties=12404 inversions=0
+r=8192 d=13986 claimed=12992 starts=4799 ties=44823 inversions=0
+r=12288 d=20978 claimed=19487 starts=7198 ties=82134 inversions=0
+r=16384 d=27970 claimed=25983 starts=9598 ties=140321 inversions=0
+r=20480 d=34962 claimed=32478 starts=11997 ties=211529 inversions=0
+r=24576 d=41953 claimed=38973 starts=14396 ties=306972 inversions=0
+r=28672 d=48947 claimed=45469 starts=16796 ties=396629 inversions=0
+r=32768 d=55940 claimed=51964 starts=19195 ties=501283 inversions=0
+r=36864 d=62931 claimed=58459 starts=21594 ties=656157 inversions=0
+r=40960 d=69924 claimed=64955 starts=23994 ties=832231 inversions=0
+r=45056 d=76917 claimed=71450 starts=26393 ties=985955 inversions=0
+r=49152 d=83909 claimed=77946 starts=28793 ties=1151333 inversions=0
+r=53248 d=90901 claimed=84441 starts=31192 ties=1330777 inversions=0
+r=57344 d=97893 claimed=90937 starts=33592 ties=1426370 inversions=0
+r=61440 d=100002 claimed=94571 starts=35991 ties=1431519 inversions=0
+r=65536 d=100002 claimed=96970 starts=38390 ties=1431547 inversions=0
+r=69632 d=100002 claimed=99370 starts=40790 ties=1431577 inversions=0
+B=100001 claims=100001 starts=41421 comparisons=3180260819 ties=1431585 streak=1 inversions=0 max=0 source-inv=0 drops=845 separators=0

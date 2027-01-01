@@ -338,6 +338,12 @@ def main():
         "--hidden-rows", action="store_true", help="verify uniform Chomp bounds and hidden rows (mathlib)"
     )
     parser.add_argument(
+        "--eight", action="store_true", help="verify the sharp additive period bound (mathlib)"
+    )
+    parser.add_argument(
+        "--chomp-periods", action="store_true", help="verify Chomp period and onset bounds (mathlib)"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -461,6 +467,10 @@ def main():
         check_replay("eleven", "--recheck", "--negative")
     if args.hidden_rows:
         check_replay("hidden-rows", "--recheck", "--negative")
+    if args.eight:
+        check_replay("eight", "--recheck", "--negative")
+    if args.chomp_periods:
+        check_replay("chomp-periods", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
