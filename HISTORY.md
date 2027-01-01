@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Every possible length of the nonconstant game
+
+[Every possible length of the nonconstant game](results/variable-game/) determines the entire interval of attainable lengths, computes the maximum and extends both strategies to arbitrary positive coefficients.
+
 ## 31 December 2026 — The constant behind 0.6601
 
 [The constant behind 0.6601](results/combine-constant/) evaluates the limiting slope of the shortest game, bounds the error and identifies the worst initial number at every scale.

@@ -296,6 +296,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Bołdyriew et al., §7.** Exact value and integer enclosures for the asymptotic slope. The largest discrepancy below the next denomination is $r-\log r+C+O(1/r)$. Lean checks the finite bounds and exact maximizers for rational approximants. The series and limiting arguments are written.
 
+### 41. [Every possible length of the nonconstant game](results/variable-game/)
+
+[Proof](results/variable-game/PROOF.md) · [Lean](results/variable-game/lean/Audit.lean) · [Source and scope](results/variable-game/STATUS.md)
+
+**Bołdyriew et al., §7.** Take any split, otherwise the lowest combine. Every longest play has the same move counts. The endpoint algorithms take a linear number of digit operations. Arbitrary boards can miss one length at a time.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

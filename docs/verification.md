@@ -257,3 +257,7 @@ Run `python -B verify.py --pass-length` to replay the [period proof](../results/
 ## The constant behind 0.6601
 
 [Enclosure.lean](../results/combine-constant/lean/Enclosure.lean) proves an integer interval containing every later ratio. [Extremes.lean](../results/combine-constant/lean/Extremes.lean) checks the unique maximizing digits for these ratios. [Balance.lean](../results/combine-constant/lean/Balance.lean) checks the finite adjoint identity and six decimal places. Run `python -B verify.py --combine-constant` for the recheck and negative control. The real analysis is in the written proof.
+
+## Every possible length of the nonconstant game
+
+[Policy.lean](../results/variable-game/lean/Policy.lean) and [Interval.lean](../results/variable-game/lean/Interval.lean) prove the longest-play and interval theorems. [Linear.lean](../results/variable-game/lean/Linear.lean) checks the exact coin accounting in the original game. Run `python -B verify.py --variable-game` for the second replay and the false-weight control. The linear scan, sharp deficit and bound on missing lengths for arbitrary starts are written proofs.

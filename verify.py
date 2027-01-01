@@ -281,6 +281,9 @@ def main():
         "--combine-constant", action="store_true", help="verify the finite enclosures, adjoint identity and worst-case digits"
     )
     parser.add_argument(
+        "--variable-game", action="store_true", help="verify optimal policies and attainable lengths for arbitrary positive coefficients"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -366,6 +369,8 @@ def main():
         check_replay("no-split", "--recheck", "--negative")
     if args.combine_constant:
         check_replay("combine-constant", "--recheck", "--negative")
+    if args.variable_game:
+        check_replay("variable-game", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
