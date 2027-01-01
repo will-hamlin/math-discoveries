@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Gaussian summand counts and a one-third gap law
+
+[Gaussian summand counts and a one-third gap law](results/digit-laws/) proves the Gaussian conjecture and gives the distribution of gaps, including a one-third limit with explicit error.
+
 ## 31 December 2026 — Every possible length of the nonconstant game
 
 [Every possible length of the nonconstant game](results/variable-game/) determines the entire interval of attainable lengths, computes the maximum and extends both strategies to arbitrary positive coefficients.

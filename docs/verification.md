@@ -261,3 +261,7 @@ Run `python -B verify.py --pass-length` to replay the [period proof](../results/
 ## Every possible length of the nonconstant game
 
 [Policy.lean](../results/variable-game/lean/Policy.lean) and [Interval.lean](../results/variable-game/lean/Interval.lean) prove the longest-play and interval theorems. [Linear.lean](../results/variable-game/lean/Linear.lean) checks the exact coin accounting in the original game. Run `python -B verify.py --variable-game` for the second replay and the false-weight control. The linear scan, sharp deficit and bound on missing lengths for arbitrary starts are written proofs.
+
+## Gaussian summand counts and a one-third gap law
+
+[Matching.lean](../results/digit-laws/lean/Matching.lean) proves the joint generating recurrence. [Gaps.lean](../results/digit-laws/lean/Gaps.lean) and [Third.lean](../results/digit-laws/lean/Third.lean) verify the finite gap identities and convergence bound. Run `python -B verify.py --digit-laws` for the recheck and false-count control. The local limit theorem and distributional analysis are written proofs.

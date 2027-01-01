@@ -284,6 +284,9 @@ def main():
         "--variable-game", action="store_true", help="verify optimal policies and attainable lengths for arbitrary positive coefficients"
     )
     parser.add_argument(
+        "--digit-laws", action="store_true", help="verify weighted digit counts, gap formulas and the one-third bound"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -371,6 +374,8 @@ def main():
         check_replay("combine-constant", "--recheck", "--negative")
     if args.variable_game:
         check_replay("variable-game", "--recheck", "--negative")
+    if args.digit_laws:
+        check_replay("digit-laws", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

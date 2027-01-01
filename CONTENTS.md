@@ -302,6 +302,14 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Bołdyriew et al., §7.** Take any split, otherwise the lowest combine. Every longest play has the same move counts. The endpoint algorithms take a linear number of digit operations. Arbitrary boards can miss one length at a time.
 
+## Numeration and probability
+
+### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)
+
+[Proof](results/digit-laws/PROOF.md) · [Lean lemmas](results/digit-laws/lean/Audit.lean) · [Source and scope](results/digit-laws/STATUS.md)
+
+**Bołdyriew et al., §§4 and 7.** A weighted matching makes the remaining digits independent. Exact counts at every gap size lead to a factorial tail. Lean checks the finite identities and the one-third bound. The Gaussian and limiting distribution proofs are written.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
