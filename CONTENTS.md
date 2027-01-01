@@ -302,6 +302,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Bołdyriew et al., §7.** Take any split, otherwise the lowest combine. Every longest play has the same move counts. The endpoint algorithms take a linear number of digit operations. Arbitrary boards can miss one length at a time.
 
+### 44. [The winner for every nonconstant game from units](results/all-starts/)
+
+[Proof](results/all-starts/PROOF.md) · [Lean](results/all-starts/lean/Audit.lean) · [Source and scope](results/all-starts/STATUS.md)
+
+**Bołdyriew et al., §7.** Flip the minimum-length parity just when the greedy word has one unit and its next occupied index is 5, 9, 13, … . A single choice between two legal combines forces the correction. Lean proves the classification and the strategy for all unit starts.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

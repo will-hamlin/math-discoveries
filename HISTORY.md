@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — The winner for every nonconstant game from units
+
+[The winner for every nonconstant game from units](results/all-starts/) classifies both seats for every initial number of units and proves an explicit winning strategy against all replies.
+
 ## 31 December 2026 — One more pile
 
 [One more pile](results/more-piles/) explains a [1,996-turn drop](results/more-piles/note.pdf) and gives two sharp game-length theorems for arbitrary move caps.
