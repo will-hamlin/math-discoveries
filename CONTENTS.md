@@ -346,6 +346,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **✅ Lean verified.** The [proof](results/diagonal-period/PROOF.md) covers a family of games with extra moves and gives all possible starts and periods on every diagonal with nonnegative intercept. See the [four cards](results/diagonal-period/note.pdf) and [scope note](results/diagonal-period/STATUS.md).
 
+### 49. [The 2,027-counter game](results/nested-colors/)
+
+**Which of eleven moves wins?** With 1,002 red and 1,025 blue counters, take one to four, at most two red. The only winning opening takes two of each. The [nine-point strategy](results/nested-colors/) wins on turn 895. Repainting four reds blue gives the other player the win on turn 894.
+
+**✅ Lean verified.** [The general result](results/nested-colors/PROOF.md) gives an exact length, a winning strategy and all additions preserving the winner for arbitrary nested limits. A separate pile breaks the symmetry for three colors. See the [puzzle cards](results/nested-colors/note.pdf).
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

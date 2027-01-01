@@ -305,6 +305,9 @@ def main():
         "--team-bound", action="store_true", help="verify counterexamples to the printed equal-team bound, including an unbounded family"
     )
     parser.add_argument(
+        "--nested-colors", action="store_true", help="verify the nested color formula, addition criterion and side-pile counterexample"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -406,6 +409,8 @@ def main():
         check_replay("multiplayer", "--recheck", "--negative")
     if args.team_bound:
         check_replay("team-bound", "--recheck", "--negative")
+    if args.nested_colors:
+        check_replay("nested-colors", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

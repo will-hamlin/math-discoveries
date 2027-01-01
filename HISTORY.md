@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — The 2,027-counter game
+
+[The 2,027-counter game](results/nested-colors/) gives the only winning opening, a fixed duration and [general results](results/nested-colors/PROOF.md) for any number of colors under nested limits.
+
 ## 31 December 2026 — A team wins at the printed cutoff
 
 [A team wins at the printed cutoff](results/team-bound/) refutes the printed team bound at 16 and proves unbounded failures for every team size of at least two.

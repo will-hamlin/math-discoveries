@@ -289,3 +289,7 @@ Run `python -B verify.py --diagonal-period` to replay the [proofs of periodicity
 ## A team wins at the printed cutoff
 
 [Examples.lean](../results/team-bound/lean/Examples.lean) and [Choices.lean](../results/team-bound/lean/Choices.lean) refute the printed team threshold for forced play and for a game with decisions. Run `python -B verify.py --team-bound` for both examples and the unbounded family.
+
+## The 2,027-counter game
+
+Run `python -B verify.py --nested-colors` to replay the [proofs for nested limits](../results/nested-colors/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks statement digests, rebuilds, runs leanchecker, audits axioms and tests an incorrect duration. The [independent verifier](../results/nested-colors/verify.py) checks 15,315 boards in 56 systems, 1,050 certificate entries and 3,080 larger three-color boards with an independent pile.
