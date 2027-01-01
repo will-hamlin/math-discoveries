@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Knowing the period without knowing the start
+
+[Two chains and a pile of three](results/two-chains/) separate the calculation of any single losing position from the problem of computing a start for the repeating pattern. Even the shortest period is known in advance. The [input distinction](results/two-chains/STATUS.md) matters for interpreting Byrnes's 2003 finite search.
+
 ## 31 December 2026 — An eight-card puzzle and periods in three-row Chomp
 
 [Eight cards, 480 turns](results/eight/) gives a nonrotation counterexample to the published period bound and proves a [sharp formula with attaining examples](results/eight/PROOF.md). [Jin Xu](results/eight/STATUS.md) had already recorded rotation counterexamples. A finite test for when a permutation starts describing the updates also gives [a quantitative Chomp theorem](results/chomp-periods/), including an onset bound linear in any actual common period.

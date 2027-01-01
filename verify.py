@@ -344,6 +344,9 @@ def main():
         "--chomp-periods", action="store_true", help="verify Chomp period and onset bounds (mathlib)"
     )
     parser.add_argument(
+        "--two-chains", action="store_true", help="verify the uncomputable start bound (mathlib)"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -471,6 +474,8 @@ def main():
         check_replay("eight", "--recheck", "--negative")
     if args.chomp_periods:
         check_replay("chomp-periods", "--recheck", "--negative")
+    if args.two_chains:
+        check_replay("two-chains", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

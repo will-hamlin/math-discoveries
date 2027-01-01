@@ -338,6 +338,10 @@ Run `python -B verify.py --eight` after `lake exe cache get` in [formal](../form
 
 Run `python -B verify.py --chomp-periods` with the same mathlib cache. The [replay](../results/chomp-periods/replay.py) checks 24 modules, including nine from the growth argument, two from the hidden-row bounds and six from the eight-card result. It audits the [axioms](../results/chomp-periods/lean/Audit.lean) and rejects changes to both the exponent and the deletion index. The [finite check](../results/chomp-periods/verify.py) compares 20,824 boards with direct play, checks two joint state returns, computes the new and previous bounds and tests the [deletion rule](../results/chomp-periods/STARTS.md) on all 75,466 pairs of starts through width 940. The [optional ordering experiment](../results/chomp-periods/experiment/) is independent of the proof.
 
+## Two chains
+
+Run `python -B verify.py --two-chains` with Lean and mathlib 4.33.1. Include `Mathlib.Computability.Halting` in the compiled cache. The [replay](../results/two-chains/replay.py) rebuilds ten modules, runs leanchecker, checks [49 declarations](../results/two-chains/lean/Audit.lean) for extra axioms and requires Lean to reject moving a start from eight to seven. The [finite test](../results/two-chains/verify.py) builds nine orders from their edges and plays 19,044 distinct boards counted separately by order. The [positive result for formulas](../results/two-chains/FORMULAS.md) is a written proof.
+
 ## Five players, three against two
 
 Run `python -B verify.py --five-players` with Lean 4.33.1 and Std. [Final.lean](../results/five-players/lean/Final.lean) proves the exact least cutoffs of 11, 28 and 62, the three lower-bound witnesses, and the Fibonacci impossibility for seats 3 and 5. The [replay](../results/five-players/replay.py) generates the 30 seating proofs, checks their axioms, replays them with leanchecker and rejects a changed transition. The SAT solver used in discovery is unnecessary.
