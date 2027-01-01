@@ -26,6 +26,8 @@ For example, with 24 red and 37 blue the remainders are 2 and 17. Take two of ea
 
 **Exactly 45.** Put the ten moves in order of red amount. Pick any two rows to share a blue amount. Give the other eight rows their own amounts. Number these nine groups in order of first appearance, starting at one. This gives every optimal list once.
 
+[All 45 solutions as a CSV](45-move-lists.csv). Each row gives the blue amount for each of the ten possible red amounts.
+
 The [full proof](PROOF.md) gives a formula for the winner and the Sprague-Grundy value for any number of piles with different limits. It also characterizes **every** minimum list preserving all winners and counts the lists by set partitions. The [status note](STATUS.md) describes the scope.
 
 ## Check it

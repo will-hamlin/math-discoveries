@@ -1,6 +1,8 @@
 """Compare the full and reduced move sets by independent enumeration."""
 
 from itertools import combinations, product
+from pathlib import Path
+import csv
 
 
 def value(caps, x):
@@ -104,6 +106,14 @@ def check_words():
             raise ValueError(word)
     if len(count) != 45:
         raise ValueError(len(count))
+    with (Path(__file__).parent/"45-move-lists.csv").open(encoding="utf8", newline="") as stream:
+        rows = list(csv.reader(stream))[1:]
+    if len(rows) != len(count):
+        raise ValueError("Wrong number of solutions")
+    for i, (row, word) in enumerate(zip(rows, sorted(count)), 1):
+        repeated = next(v for v in word if word.count(v) == 2)
+        if list(map(int, row)) != [i, *word, repeated]:
+            raise ValueError((row, word))
     print(f"Compared all {tested} small words and all 45 optimal lists for the 90-move game.")
 
 
