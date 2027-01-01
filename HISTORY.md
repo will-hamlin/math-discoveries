@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Either player can prevent all splits
+
+[Either player can prevent all splits](results/no-split/) proves the split-prevention conjecture, computes the forced length and gives a winning strategy at every term of the nonconstant recurrence.
+
 ## 31 December 2026 — One coin can escape the main branch
 
 [One coin can escape the main branch](results/branches/) classifies every possible use of a second branch in a longest game, with a seven-coin example and a label-preserving proof of lazy factorization.

@@ -284,6 +284,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Multi-branch Zeckendorf game, §3 extension question.** Every longest play has the ordinary move counts and can be reordered through the lazy expansion while retaining all labels. The exceptional root move changes the count of labeled combining vectors from m to m².
 
+### 39. [Either player can prevent all splits](results/no-split/)
+
+[Proof](results/no-split/PROOF.md) · [Lean](results/no-split/lean/Audit.lean) · [Source and scope](results/no-split/STATUS.md)
+
+**Bołdyriew et al., Conjecture 6.7.** An invariant on the number of smaller coins proves the strategy for either seat. Player 1 wins at indices 2, 3, 4 and 7 modulo 8. Player 2 wins at the others.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

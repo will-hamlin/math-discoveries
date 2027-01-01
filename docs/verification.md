@@ -249,3 +249,7 @@ Run `python -B verify.py --pass-length` to replay the [period proof](../results/
 ## One coin can escape the main branch
 
 [BranchCounts.lean](../results/branches/lean/BranchCounts.lean) proves the exact four-digit criterion and the seven-coin witness. [BranchGame.lean](../results/branches/lean/BranchGame.lean) proves label-preserving factorization. Run `python -B verify.py --branches` for the axiom audit, second replay and false-digit control.
+
+## Either player can prevent all splits
+
+[Force.lean](../results/no-split/lean/Force.lean) verifies the published priority rule from either seat. [ExactLength.lean](../results/no-split/lean/ExactLength.lean) checks the length and the period-eight outcome. Run `python -B verify.py --no-split` for the second replay and false-length control.

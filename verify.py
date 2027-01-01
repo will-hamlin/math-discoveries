@@ -275,6 +275,9 @@ def main():
         "--branches", action="store_true", help="check labeled Zeckendorf longest plays and the exact exception"
     )
     parser.add_argument(
+        "--no-split", action="store_true", help="verify both strategy trees and the period-eight winner"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -356,6 +359,8 @@ def main():
         check_replay("pass-length", "--recheck", "--negative")
     if args.branches:
         check_replay("branches", "--recheck", "--negative")
+    if args.no_split:
+        check_replay("no-split", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
