@@ -2,9 +2,9 @@
 
 **Theorem.** Every finite nonempty well-ve-covered graph of minimum degree at least three has a cycle of length at most six.
 
-This settles [Büyükçolak and Kuenzel, Conjecture 5.6](https://arxiv.org/pdf/2612.08962v1#page=20). The new step is that under the hypotheses, if the girth were at least seven, a suitably chosen independent isolating set would be an efficient dominating set. [Quintero, Theorem 1.3](https://doi.org/10.5281/zenodo.25372806) excludes that possibility. Neither step requires connectivity.
+This gives another proof of [Büyükçolak and Kuenzel, Conjecture 5.6](https://arxiv.org/pdf/2612.08962v1#page=20), [previously proved elsewhere](STATUS.md). If the girth were at least seven, a suitably chosen independent isolating set would be an efficient dominating set. [Quintero, Theorem 1.3](https://doi.org/10.5281/zenodo.25372806) excludes that possibility. Neither step requires connectivity.
 
-We also prove a [stronger structural statement](#6-the-stronger-conclusion-without-a-degree-bound) in which the only connected exception to efficient domination is the seven-cycle.
+We also reprove a [stronger structural statement](#6-the-stronger-conclusion-without-a-degree-bound) in which the only connected exception to efficient domination is the seven-cycle.
 
 All graphs are simple. A set is **isolating** when the vertices outside its closed neighborhood are independent. Equivalently, every edge has a dominated endpoint. We assume every inclusion-minimal independent isolating set has size $m$ (the well-ve-covered condition), the minimum degree is at least three and the girth is at least seven.
 

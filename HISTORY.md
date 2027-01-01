@@ -84,7 +84,7 @@
 
 ## 31 December 2026 — The seven-cycle is the only exception
 
-[The seven-cycle is the only exception](results/girth-seven/) settles the girth-seven conjecture for well-ve-covered graphs by combining an efficient domination theorem with Bernardo Quintero’s exclusion. It also identifies the unique connected exception without a degree bound.
+[The seven-cycle is the only exception](results/girth-seven/) identifies the unique connected exception to efficient domination without a degree bound. Combined with Bernardo Quintero’s exclusion it gives another proof of Conjecture 5.6. Our initial search missed [prior work on both conclusions](results/girth-seven/STATUS.md), including a December 9 manuscript and two earlier Lean proofs of the conjecture.
 
 ## 31 December 2026 — How long can you hold out?
 

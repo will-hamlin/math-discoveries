@@ -56,7 +56,7 @@
 
 [Proof](results/girth-seven/PROOF.md) · [Lean](results/girth-seven/lean/SevenCycle.lean) · [Source and scope](results/girth-seven/STATUS.md)
 
-At girth at least seven, a connected well-ve-covered graph on at least two vertices admits an efficient dominating set exactly when it is not the seven-cycle. This supplies the missing implication in Conjecture 5.6. [Quintero’s earlier theorem](https://doi.org/10.5281/zenodo.25372806) excludes efficient domination at minimum degree three.
+At girth at least seven, a connected well-ve-covered graph on at least two vertices admits an efficient dominating set exactly when it is not the seven-cycle. [Earlier work covers this characterization and Conjecture 5.6](results/girth-seven/STATUS.md). This formalization uses [Quintero’s earlier exclusion](https://doi.org/10.5281/zenodo.25372806) at minimum degree three.
 
 ## Combinatorial games
 

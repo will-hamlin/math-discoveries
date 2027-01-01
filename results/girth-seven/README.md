@@ -8,14 +8,16 @@ Choose vertices of a graph so no two chosen vertices are adjacent. Each chosen v
 
 **No. Every finite nonempty well-ve-covered graph with minimum degree at least three has a cycle of length at most six.** This also holds for well-ve-dominated graphs.
 
+[Earlier work](STATUS.md) covers both this conjecture and the seven-cycle exception below. This entry gives another proof in Lean and checks two examples.
+
 ## Why seven matters
 
 In fact, take any connected finite well-ve-covered graph on at least two vertices with no cycle shorter than seven. Can we choose vertices so that every vertex is covered **exactly once**?
 
 * On the seven-cycle this is impossible. Each choice covers three vertices, and three does not divide seven. All seven minimal independent isolating sets have size two.
-* In every other case it is possible. This is the new implication. The proof shows how to move a single uncovered vertex around a seven-cycle. Every vertex that can be left uncovered this way has degree at most two, so the cycle cannot have an edge leading out of it.
+* In every other case it is possible. The proof shows how to move a single uncovered vertex around a seven-cycle. Every vertex that can be left uncovered this way has degree at most two, so the cycle cannot have an edge leading out of it.
 
-[Bernardo Quintero, Theorem 1.3](https://doi.org/10.5281/zenodo.25372806) already excluded exact coverage under the minimum-degree-three hypothesis. His theorem and the new implication together give the bound. The Lean proof imports his theorem directly.
+[Bernardo Quintero, Theorem 1.3](https://doi.org/10.5281/zenodo.25372806) already excluded exact coverage under the minimum-degree-three hypothesis. His theorem and the classification above together give the bound. The Lean proof imports his theorem directly.
 
 ## Two test graphs
 
