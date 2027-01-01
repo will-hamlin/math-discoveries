@@ -290,6 +290,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Bołdyriew et al., Conjecture 6.7.** An invariant on the number of smaller coins proves the strategy for either seat. Player 1 wins at indices 2, 3, 4 and 7 modulo 8. Player 2 wins at the others.
 
+### 40. [The constant behind 0.6601](results/combine-constant/)
+
+[Proof](results/combine-constant/PROOF.md) · [Lean](results/combine-constant/lean/Audit.lean) · [Source and scope](results/combine-constant/STATUS.md)
+
+**Bołdyriew et al., §7.** Exact value and integer enclosures for the asymptotic slope. The largest discrepancy below the next denomination is $r-\log r+C+O(1/r)$. Lean checks the finite bounds and exact maximizers for rational approximants. The series and limiting arguments are written.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — The constant behind 0.6601
+
+[The constant behind 0.6601](results/combine-constant/) evaluates the limiting slope of the shortest game, bounds the error and identifies the worst initial number at every scale.
+
 ## 31 December 2026 — Either player can prevent all splits
 
 [Either player can prevent all splits](results/no-split/) proves the split-prevention conjecture, computes the forced length and gives a winning strategy at every term of the nonconstant recurrence.

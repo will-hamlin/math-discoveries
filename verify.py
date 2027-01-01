@@ -278,6 +278,9 @@ def main():
         "--no-split", action="store_true", help="verify both strategy trees and the period-eight winner"
     )
     parser.add_argument(
+        "--combine-constant", action="store_true", help="verify the finite enclosures, adjoint identity and worst-case digits"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -361,6 +364,8 @@ def main():
         check_replay("branches", "--recheck", "--negative")
     if args.no_split:
         check_replay("no-split", "--recheck", "--negative")
+    if args.combine_constant:
+        check_replay("combine-constant", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

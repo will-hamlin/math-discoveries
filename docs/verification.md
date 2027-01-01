@@ -253,3 +253,7 @@ Run `python -B verify.py --pass-length` to replay the [period proof](../results/
 ## Either player can prevent all splits
 
 [Force.lean](../results/no-split/lean/Force.lean) verifies the published priority rule from either seat. [ExactLength.lean](../results/no-split/lean/ExactLength.lean) checks the length and the period-eight outcome. Run `python -B verify.py --no-split` for the second replay and false-length control.
+
+## The constant behind 0.6601
+
+[Enclosure.lean](../results/combine-constant/lean/Enclosure.lean) proves an integer interval containing every later ratio. [Extremes.lean](../results/combine-constant/lean/Extremes.lean) checks the unique maximizing digits for these ratios. [Balance.lean](../results/combine-constant/lean/Balance.lean) checks the finite adjoint identity and six decimal places. Run `python -B verify.py --combine-constant` for the recheck and negative control. The real analysis is in the written proof.
