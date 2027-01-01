@@ -376,6 +376,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **✅ Lean verified.** The [proof](results/height-test/PROOF.md) also forces every nim-value. It covers unequal unit sizes and gives a sharp family for every cap of at least two. See the [puzzle cards](results/height-test/note.pdf).
 
+### 54. [Cross out 80 moves](results/all-piles/)
+
+**How many moves can you erase?** Take one to ten red counters and one to nine blue. Exactly 45 ten-move lists preserve the winner for all boards, and no shorter list does. See the [puzzle](results/all-piles/note.pdf).
+
+**✅ Lean verified.** The [general theorem](results/all-piles/PROOF.md) gives the full nim-value, the necessary amounts and the order criterion for all optimal lists, for any number of piles with distinct or equal limits. A set-partition argument counts the lists.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

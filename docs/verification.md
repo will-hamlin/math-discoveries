@@ -309,3 +309,7 @@ Run `python -B verify.py --gold-pile` to replay the [Sprague-Grundy proofs](../r
 ## The 121-board trap
 
 Run `python -B verify.py --height-test` to replay the [finite test proofs](../results/height-test/lean/HeightAudit.lean) with Lean 4.33.1 and Std. This checks file digests, rebuilds, runs leanchecker, audits axioms and checks rejection of a swapped board. The [independent verifier](../results/height-test/verify.py) checks 6,144 proposed tests and 39 sharp examples.
+
+## Cross out 80 moves
+
+Run `python -B verify.py --all-piles` to replay the [minimum-list proofs](../results/all-piles/lean/AllAudit.lean) with Lean 4.33.1 and Std. This checks source digests, rebuilds, runs leanchecker, audits axioms and rejects a deliberately broken cap. The [Python check](../results/all-piles/verify.py) compares 46,871 boards, 604 smaller words and all 45 solutions to the puzzle.

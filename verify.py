@@ -320,6 +320,9 @@ def main():
         "--height-test", action="store_true", help="check the sharp finite box theorem for vector subtraction"
     )
     parser.add_argument(
+        "--all-piles", action="store_true", help="verify all minimum lists for simultaneous bounded removals"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -431,6 +434,8 @@ def main():
         check_replay("two-allies", "--recheck", "--negative")
     if args.height_test:
         check_replay("height-test", "--recheck", "--negative")
+    if args.all_piles:
+        check_replay("all-piles", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
