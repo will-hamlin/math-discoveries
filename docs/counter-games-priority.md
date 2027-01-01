@@ -1,6 +1,6 @@
 # Prior work on ten counter games
 
-[Home](../README.md) · [Verification](verification.md) · [Repository activity](https://github.com/will-hamlin/math-discoveries/activity)
+[Home](../README.md) · [Verification](verification.md) · [Other twenty entries](prior-work.md) · [Repository activity](https://github.com/will-hamlin/math-discoveries/activity)
 
 Checked on **31 December 2026 in Denver** (1 January 2027 UTC). The strongest match to a published conjecture is [the six-pile game](#28-six-piles). For a puzzle with a particularly short statement, [the 45 solutions](#54-minimum-move-lists) illustrate the classification of minimum lists.
 

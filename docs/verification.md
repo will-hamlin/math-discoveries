@@ -1,6 +1,6 @@
 # Verification
 
-[Home](../README.md) · [Catalogue](../CONTENTS.md) · [Prior work on ten counter games](counter-games-priority.md)
+[Home](../README.md) · [Catalogue](../CONTENTS.md) · [Prior work](prior-work.md) · [Counter games](counter-games-priority.md)
 
 A ✅ refers to the main statement listed in the catalogue. Additional consequences are identified separately. The Python checks are independent of the Lean computations. All commands below start at the repository root.
 
