@@ -326,6 +326,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Miller, Sosis and Ye, Theorem 1.9 as printed.** With six teams of two and $c=4$, play ends after three forced moves at the stated cutoff. Four teams of two also give a win with choices. Lean verifies both examples and an unbounded family for every fixed team size.
 
+### 50. [A corrected team bound](results/team-repair/)
+
+[Proof](results/team-repair/PROOF.md) · [Lean](results/team-repair/lean/Audit.lean) · [Source and scope](results/team-repair/STATUS.md)
+
+**Miller, Sosis and Ye, Theorem 1.9 and §5.** The two ways to reach a board one team apart force growth in the second box when opponents are short of turns. Lean verifies the corrected theorem for arbitrary team size, including extra initial tokens.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

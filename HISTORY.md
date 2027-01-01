@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — A corrected team bound
+
+[A corrected team bound](results/team-repair/) gives a sufficient replacement for the failed bound and allows team size to vary independently.
+
 ## 31 December 2026 — The 2,027-counter game
 
 [The 2,027-counter game](results/nested-colors/) gives the only winning opening, a fixed duration and [general results](results/nested-colors/PROOF.md) for any number of colors under nested limits.
