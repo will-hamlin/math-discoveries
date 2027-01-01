@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Which row wins?
+
+[Three-row Chomp](results/chomp-growth/) has two new [frequency estimates](results/chomp-growth/PROOF.md) for its diagonal and the count of winning bottom-row openings. The [scope note](results/chomp-growth/STATUS.md) separates the growth question from the earlier uniqueness theorem.
+
 ## 31 December 2026 — Five players, three against two
 
 [Five players, three against two](results/five-players/) extends the alliance results to five players in three games. Seats 3 and 5 can never force a win together in the ordinary Fibonacci game. The [prior work review](docs/prior-work.md) also records the earlier results behind [the seven-cycle characterization](results/girth-seven/STATUS.md).

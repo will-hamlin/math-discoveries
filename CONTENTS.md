@@ -352,6 +352,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **What changes at five players?** The least cutoffs for the team of three are 11, 28 and 62 for $k=1,2,3$ and $c=1$. In the Fibonacci game, players 3 and 5 cannot force a win together at any playable start. Lean checks these statements. Two computations also give the full win lists for each pair.
 
+### 57. [Which row wins?](results/chomp-growth/)
+
+[Illustrated note](results/chomp-growth/note.pdf) · [Proof](results/chomp-growth/PROOF.md) · [Lean](results/chomp-growth/lean/Audit.lean) · [Python](results/chomp-growth/verify.py) · [Prior work](results/chomp-growth/STATUS.md)
+
+**Two growth bounds for three-row Chomp.** For any fixed margin $M$, a positive fraction of indices have $D(q)>1.621q+M$. A separate positive fraction have $A(q)>0.382q+M$, where $A(q)$ counts the winning bottom-row openings up to width $q$. Lean proves both frequency estimates from the moves. The limits suggested in 2005 remain open here.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

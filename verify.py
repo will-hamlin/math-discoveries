@@ -329,6 +329,9 @@ def main():
         "--chomp", action="store_true", help="verify the four-row Chomp extension bounds"
     )
     parser.add_argument(
+        "--chomp-growth", action="store_true", help="verify the three-row Chomp growth bounds (mathlib)"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -446,6 +449,8 @@ def main():
         check_replay("all-piles", "--recheck", "--negative")
     if args.chomp:
         check_replay("chomp", "--recheck", "--negative")
+    if args.chomp_growth:
+        check_replay("chomp-growth", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
