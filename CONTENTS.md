@@ -358,6 +358,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **✅ Lean verified.** [The general result](results/nested-colors/PROOF.md) gives an exact length, a winning strategy and all additions preserving the winner for arbitrary nested limits. A separate pile breaks the symmetry for three colors. See the [puzzle cards](results/nested-colors/note.pdf).
 
+### 51. [How much gold?](results/gold-pile/)
+
+**Which extra pile beats six red and two blue?** Take one to four counters with at most two red, or take any positive amount from a separate gold pile. Only eight gold counters give the second player the win. The [three-row grid](results/gold-pile/grid.png) gives an elementary solution.
+
+**✅ Lean verified.** The [proof](results/gold-pile/PROOF.md) gives the full Sprague-Grundy function for all positive red and total limits with red limit at most the total. It includes a winning move, the sharp maximum and every mix attaining it. See the [puzzle cards](results/gold-pile/note.pdf).
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

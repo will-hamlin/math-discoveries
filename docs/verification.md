@@ -297,3 +297,7 @@ Run `python -B verify.py --nested-colors` to replay the [proofs for nested limit
 ## A corrected team bound
 
 [Corrected.lean](../results/team-repair/lean/Corrected.lean) verifies a replacement for the printed team bound. Run `python -B verify.py --team-repair` to replay the proof, coupling argument and growth calculation.
+
+## How much gold?
+
+Run `python -B verify.py --gold-pile` to replay the [Sprague-Grundy proofs](../results/gold-pile/lean/GoldAudit.lean) with Lean 4.33.1 and Std. The replay checks source digests, rebuilds, runs leanchecker, audits axioms and tests a false losing count. The [independent verifier](../results/gold-pile/verify.py) checks 101,695 values, 657,020 winning moves and 64,736 combined positions.

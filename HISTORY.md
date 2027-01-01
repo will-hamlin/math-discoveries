@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — How much gold?
+
+[How much gold?](results/gold-pile/) gives a [formula](results/gold-pile/PROOF.md) for the unique losing gold count and the sharp maximum over all colored boards.
+
 ## 31 December 2026 — A corrected team bound
 
 [A corrected team bound](results/team-repair/) gives a sufficient replacement for the failed bound and allows team size to vary independently.
