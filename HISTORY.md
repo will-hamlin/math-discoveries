@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Five ones and a mountain
+
+[Five ones and a mountain](results/pass-length/) gives a [million-turn puzzle](results/pass-length/note.pdf), a sharp large-pile bound for any number of piles and two sharp thresholds for games with a shared counter.
+
 ## 31 December 2026 — Every turn between the extremes
 
 [Every turn between the extremes](results/tribonacci/) proves the shortest-play conjecture in the generalized Zeckendorf game and determines the entire set of lengths from a start of identical units.

@@ -272,6 +272,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Baird-Smith et al., Conjecture 3.5.** Each proper split costs exactly one extra turn. From units every feasible length occurs in a single interval. Starting with coins in other boxes can leave arbitrarily large gaps.
 
+### 37. [Five ones and a mountain](results/pass-length/)
+
+**How many times do you take two?** Start with five singletons and one pile of 1,000,001. The first player wins in 1,000,003 turns. Exactly three turns take two counters. The [proof](results/pass-length/PROOF.md) works by reducing the largest pile to three.
+
+**✅ Lean verified.** [Sharp](results/pass-length/lean/Sharp.lean) proves that for any number of piles, adding two to a largest pile adds exactly two turns once it holds at least the total outside it minus three. A [general game graph theorem](results/pass-length/GRAPH.md) gives separate sharp thresholds for the winner and the length.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

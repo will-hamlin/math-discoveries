@@ -241,3 +241,7 @@ The [full Lean module](../results/girth-seven/lean/SevenCycle.lean) imports Quin
 ## Every turn between the extremes
 
 [Greedy.lean](../results/tribonacci/lean/Greedy.lean) and [Interval.lean](../results/tribonacci/lean/Interval.lean) prove Conjecture 3.5 and the interval theorem. Use `python -B verify.py --tribonacci` for the full replay and a test of the corrected third denomination.
+
+## Five ones and a mountain
+
+Run `python -B verify.py --pass-length` to replay the [period proof](../results/pass-length/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the goal file digest, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect game length. The [independent verifier](../results/pass-length/verify.py) checks the entire 1,428-entry table, all 7,839 eligible partitions through 31 counters, and the game graph examples through height 80.
