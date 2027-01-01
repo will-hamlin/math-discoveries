@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Sharp winner thresholds for uniform Zeckendorf games
+
+[Sharp winner thresholds for uniform Zeckendorf games](results/winner-thresholds/) settles the exact two-player threshold and every earlier start in the uniform Zeckendorf game.
+
 ## 31 December 2026 — The winner for every nonconstant game from units
 
 [The winner for every nonconstant game from units](results/all-starts/) classifies both seats for every initial number of units and proves an explicit winning strategy against all replies.

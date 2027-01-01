@@ -273,3 +273,7 @@ Run `python -B verify.py --more-piles` to replay the [game-length proofs](../res
 ## The winner for every nonconstant game from units
 
 [Solution.lean](../results/all-starts/lean/Solution.lean) constructs the forced-length strategy for all starts. [Outcome.lean](../results/all-starts/lean/Outcome.lean) proves the winner equivalence and checks the exceptional 74-unit start. Run `python -B verify.py --all-starts` to replay the proof and reject the altered length.
+
+## Sharp winner thresholds for uniform Zeckendorf games
+
+[Sharp.lean](../results/winner-thresholds/lean/Sharp.lean) proves the classification and least threshold for every pair of parameters. Run `python -B verify.py --winner-thresholds` to replay it with the shared uniform move rules and a negative control.

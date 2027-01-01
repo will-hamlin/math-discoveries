@@ -308,6 +308,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Bołdyriew et al., §7.** Flip the minimum-length parity just when the greedy word has one unit and its next occupied index is 5, 9, 13, … . A single choice between two legal combines forces the correction. Lean proves the classification and the strategy for all unit starts.
 
+### 45. [Sharp winner thresholds for uniform Zeckendorf games](results/winner-thresholds/)
+
+[Proof](results/winner-thresholds/PROOF.md) · [Lean](results/winner-thresholds/lean/Audit.lean) · [Source and scope](results/winner-thresholds/STATUS.md)
+
+**Miller, Sosis and Ye, §5.** Determine both players’ outcomes at every start and the last failure of the eventual parity rule. A choice between moves at the fourth denomination fixes all larger starts. Lean proves the full classification.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

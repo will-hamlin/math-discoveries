@@ -293,6 +293,9 @@ def main():
         "--all-starts", action="store_true", help="verify the two-player outcome and forced winning strategy for all unit starts"
     )
     parser.add_argument(
+        "--winner-thresholds", action="store_true", help="verify every two-player winner and the optimal uniform Zeckendorf thresholds"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -386,6 +389,8 @@ def main():
         check_replay("more-piles", "--recheck", "--negative")
     if args.all_starts:
         check_replay("all-starts", "--recheck", "--negative")
+    if args.winner_thresholds:
+        check_replay("winner-thresholds", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
