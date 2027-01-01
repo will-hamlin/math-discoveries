@@ -322,6 +322,10 @@ Run `python -B verify.py --chomp` for the [extension theorems](../results/chomp/
 
 Use `python -B verify.py --chomp-growth` after running `lake exe cache get` in [formal](../formal/). The [replay](../results/chomp-growth/replay.py) uses Lean and mathlib 4.33.1. It checks file digests, rebuilds all 18 proof modules in isolation, audits the [axioms](../results/chomp-growth/lean/Audit.lean), replays the declarations with leanchecker and rejects the use of the 1.621 proof at 1.622. The default [finite check](../results/chomp-growth/verify.py) compares all 39,710 boards through width 60, builds the sequences through 1,000 and checks the weighted estimates with exact fractions. The [proof](../results/chomp-growth/PROOF.md) explains how the finite inequalities imply lower density bounds.
 
+## Eleven losing shapes
+
+Run `python -B verify.py --eleven` with Lean 4.33.1 and Std. The [replay](../results/eleven/replay.py) rebuilds nine modules, checks the [axioms](../results/eleven/lean/Audit.lean), runs leanchecker and rejects a stronger bound that fails at 37. Lean verifies every entry of the finite certificate in the kernel. The [Python check](../results/eleven/verify.py) independently rebuilds the table and offsets and compares every board through width 100 with direct play.
+
 ## Five players, three against two
 
 Run `python -B verify.py --five-players` with Lean 4.33.1 and Std. [Final.lean](../results/five-players/lean/Final.lean) proves the exact least cutoffs of 11, 28 and 62, the three lower-bound witnesses, and the Fibonacci impossibility for seats 3 and 5. The [replay](../results/five-players/replay.py) generates the 30 seating proofs, checks their axioms, replays them with leanchecker and rejects a changed transition. The SAT solver used in discovery is unnecessary.

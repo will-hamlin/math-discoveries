@@ -358,6 +358,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Two growth bounds for three-row Chomp.** For any fixed margin $M$, a positive fraction of indices have $D(q)>1.621q+M$. A separate positive fraction have $A(q)>0.382q+M$, where $A(q)$ counts the winning bottom-row openings up to width $q$. Lean proves both frequency estimates from the moves. The limits suggested in 2005 remain open here.
 
+### 58. [Eleven losing shapes](results/eleven/)
+
+[Proof](results/eleven/PROOF.md) · [Lean](results/eleven/lean/Audit.lean) · [Python](results/eleven/verify.py) · [Prior work](results/eleven/STATUS.md)
+
+**How many losing shapes fit under a row budget?** If the shorter two rows together have at most nine squares more than the top row, width 63 has thirteen losing shapes. Every width from 64 on has exactly eleven. The same proof settles an [explicit diagonal estimate](results/eleven/STATUS.md).
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

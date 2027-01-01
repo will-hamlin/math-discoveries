@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Eleven losing shapes
+
+[Three-row Chomp](results/eleven/) has exactly eleven losing shapes with $q+r\le p+9$ from width 64 onward. The [proof](results/eleven/PROOF.md) uses the first 41 columns to bound all later columns and supplies a [previously requested diagonal bound](results/eleven/STATUS.md).
+
 ## 31 December 2026 — Which row wins?
 
 [Three-row Chomp](results/chomp-growth/) has two new [frequency estimates](results/chomp-growth/PROOF.md) for its diagonal and the count of winning bottom-row openings. The [scope note](results/chomp-growth/STATUS.md) separates the growth question from the earlier uniqueness theorem.
