@@ -287,6 +287,9 @@ def main():
         "--digit-laws", action="store_true", help="verify weighted digit counts, gap formulas and the one-third bound"
     )
     parser.add_argument(
+        "--more-piles", action="store_true", help="verify the general cap formula, sharp thresholds and the extra pile puzzle"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -376,6 +379,8 @@ def main():
         check_replay("variable-game", "--recheck", "--negative")
     if args.digit_laws:
         check_replay("digit-laws", "--recheck", "--negative")
+    if args.more_piles:
+        check_replay("more-piles", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

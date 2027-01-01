@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — One more pile
+
+[One more pile](results/more-piles/) explains a [1,996-turn drop](results/more-piles/note.pdf) and gives two sharp game-length theorems for arbitrary move caps.
+
 ## 31 December 2026 — Gaussian summand counts and a one-third gap law
 
 [Gaussian summand counts and a one-third gap law](results/digit-laws/) proves the Gaussian conjecture and gives the distribution of gaps, including a one-third limit with explicit error.

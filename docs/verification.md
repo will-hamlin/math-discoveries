@@ -265,3 +265,7 @@ Run `python -B verify.py --pass-length` to replay the [period proof](../results/
 ## Gaussian summand counts and a one-third gap law
 
 [Matching.lean](../results/digit-laws/lean/Matching.lean) proves the joint generating recurrence. [Gaps.lean](../results/digit-laws/lean/Gaps.lean) and [Third.lean](../results/digit-laws/lean/Third.lean) verify the finite gap identities and convergence bound. Run `python -B verify.py --digit-laws` for the recheck and false-count control. The local limit theorem and distributional analysis are written proofs.
+
+## One more pile
+
+Run `python -B verify.py --more-piles` to replay the [game-length proofs](../results/more-piles/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the goal file digests, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect game length. The [independent verifier](../results/more-piles/verify.py) recomputes 3,564 certificate entries and checks 34,746 formula evaluations, 33,193 winners, 31,479 largest-pile shifts, 66,623 further shifts and 280 opening types.

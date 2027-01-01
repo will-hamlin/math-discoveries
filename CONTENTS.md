@@ -310,6 +310,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Bołdyriew et al., §§4 and 7.** A weighted matching makes the remaining digits independent. Exact counts at every gap size lead to a factorial tail. Lean checks the finite identities and the one-third bound. The Gaussian and limiting distribution proofs are written.
 
+### 43. [One more pile](results/more-piles/)
+
+**Can two more counters shorten a game by 1,996 turns?** With a limit of 1,000 piles per turn, games with 1,000, 1,001 and 1,002 pairs last 2,000, four and 2,002 turns. The second player wins all three. See the [elementary proof](results/more-piles/) and [four puzzle cards](results/more-piles/note.pdf).
+
+**✅ Lean verified.** [Theorems](results/more-piles/lean/Audit.lean) cover every cap k ≥ 2. Four counts and the total determine the length through 3k+2 counters. Adding two to a largest pile of size n adds two turns when the other piles total at most n+2k−1. Both cutoffs are [sharp](results/more-piles/PROOF.md).
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
