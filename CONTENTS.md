@@ -370,6 +370,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **✅ Lean verified.** The [proof](results/gold-pile/PROOF.md) gives the full Sprague-Grundy function for all positive red and total limits with red limit at most the total. It includes a winning move, the sharp maximum and every mix attaining it. See the [puzzle cards](results/gold-pile/note.pdf).
 
+### 53. [The 121-board trap](results/height-test/)
+
+**How much evidence suffices?** A game passes [121 checks](results/height-test/grid.png) and fails one step later. For any number of piles, testing a divisibility rule through one unit beyond the move cap certifies the whole game.
+
+**✅ Lean verified.** The [proof](results/height-test/PROOF.md) also forces every nim-value. It covers unequal unit sizes and gives a sharp family for every cap of at least two. See the [puzzle cards](results/height-test/note.pdf).
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

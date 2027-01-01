@@ -317,6 +317,9 @@ def main():
         "--two-allies", action="store_true", help="verify large starts for every placement of two opposing seats"
     )
     parser.add_argument(
+        "--height-test", action="store_true", help="check the sharp finite box theorem for vector subtraction"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -426,6 +429,8 @@ def main():
         check_replay("gold-pile", "--recheck", "--negative")
     if args.two_allies:
         check_replay("two-allies", "--recheck", "--negative")
+    if args.height_test:
+        check_replay("height-test", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

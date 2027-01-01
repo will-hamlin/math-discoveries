@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — The 121-board trap
+
+[The 121-board trap](results/height-test/) explains a [sharp finite test](results/height-test/PROOF.md) for losing boards in multidimensional subtraction games.
+
 ## 31 December 2026 — Two allies against everyone else
 
 [Two allies against everyone else](results/two-allies/) gives sharp cutoffs for the larger alliance over every placement of two opposing players.

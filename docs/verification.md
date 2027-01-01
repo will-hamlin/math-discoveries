@@ -305,3 +305,7 @@ Run `python -B verify.py --gold-pile` to replay the [Sprague-Grundy proofs](../r
 ## Two allies against everyone else
 
 [Majority.lean](../results/two-allies/lean/Majority.lean) proves the infinite tail. [verify.py](../results/two-allies/verify.py) and [rotations.py](../results/two-allies/rotations.py) check the finite ranges by two representations. Run `python -B verify.py --two-allies` for the Lean proof and `python -B results/two-allies/rotations.py` for the independent game check.
+
+## The 121-board trap
+
+Run `python -B verify.py --height-test` to replay the [finite test proofs](../results/height-test/lean/HeightAudit.lean) with Lean 4.33.1 and Std. This checks file digests, rebuilds, runs leanchecker, audits axioms and checks rejection of a swapped board. The [independent verifier](../results/height-test/verify.py) checks 6,144 proposed tests and 39 sharp examples.
