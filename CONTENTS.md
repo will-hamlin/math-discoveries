@@ -314,6 +314,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Miller, Sosis and Ye, §5.** Determine both players’ outcomes at every start and the last failure of the eventual parity rule. A choice between moves at the fourth denomination fixes all larger starts. Lean proves the full classification.
 
+### 47. [Sharp multiplayer Zeckendorf cutoffs](results/multiplayer/)
+
+[Proof](results/multiplayer/PROOF.md) · [Lean](results/multiplayer/lean/Audit.lean) · [Source and scope](results/multiplayer/STATUS.md)
+
+**Miller, Sosis and Ye, §5.** Determine all forcing seats for $p\ge c+2$ and the least threshold beyond which no player can force the final move. A second interval appears only for $p=c+2$ and $c\ge2$. Lean verifies both conclusions.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

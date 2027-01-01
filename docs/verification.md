@@ -281,3 +281,7 @@ Run `python -B verify.py --more-piles` to replay the [game-length proofs](../res
 ## The last false start
 
 Run `python -B verify.py --diagonal-period` to replay the [proofs of periodicity and exact starting indices](../results/diagonal-period/lean/Audit.lean) with Lean 4.33.1 and Std. This checks source digests, rebuilds in a temporary directory, runs leanchecker, audits axioms and tests a false earlier cutoff. The [independent verifier](../results/diagonal-period/verify.py) checks 1,016,073 positions in 29 rulesets, 12,673 lines and 50,808 candidate periods.
+
+## Sharp multiplayer Zeckendorf cutoffs
+
+[Result.lean](../results/multiplayer/lean/Result.lean) checks all forcing seats and the least cutoff for $p\ge c+2$. Run `python -B verify.py --multiplayer` for the proof, kernel replay and negative control.

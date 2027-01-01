@@ -299,6 +299,9 @@ def main():
         "--diagonal-period", action="store_true", help="verify the counterexample to Problem 58 and the exact periods on diagonals"
     )
     parser.add_argument(
+        "--multiplayer", action="store_true", help="verify every multiplayer forcing seat and the sharp cutoff for p >= c+2"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -396,6 +399,8 @@ def main():
         check_replay("winner-thresholds", "--recheck", "--negative")
     if args.diagonal_period:
         check_replay("diagonal-period", "--recheck", "--negative")
+    if args.multiplayer:
+        check_replay("multiplayer", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

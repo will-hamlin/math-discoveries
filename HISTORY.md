@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Sharp multiplayer Zeckendorf cutoffs
+
+[Sharp multiplayer Zeckendorf cutoffs](results/multiplayer/) determines the exact multiplayer cutoff, including the isolated return of a forcing seat.
+
 ## 31 December 2026 — The last false start
 
 [The last false start](results/diagonal-period/) answers [Problem 58](https://arxiv.org/pdf/2307.12458v4#page=30) with a single subtraction move. Even parallel lines need arbitrarily late starts.
