@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — The last false start
+
+[The last false start](results/diagonal-period/) answers [Problem 58](https://arxiv.org/pdf/2307.12458v4#page=30) with a single subtraction move. Even parallel lines need arbitrarily late starts.
+
 ## 31 December 2026 — Sharp winner thresholds for uniform Zeckendorf games
 
 [Sharp winner thresholds for uniform Zeckendorf games](results/winner-thresholds/) settles the exact two-player threshold and every earlier start in the uniform Zeckendorf game.

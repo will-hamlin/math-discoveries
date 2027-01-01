@@ -296,6 +296,9 @@ def main():
         "--winner-thresholds", action="store_true", help="verify every two-player winner and the optimal uniform Zeckendorf thresholds"
     )
     parser.add_argument(
+        "--diagonal-period", action="store_true", help="verify the counterexample to Problem 58 and the exact periods on diagonals"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -391,6 +394,8 @@ def main():
         check_replay("all-starts", "--recheck", "--negative")
     if args.winner_thresholds:
         check_replay("winner-thresholds", "--recheck", "--negative")
+    if args.diagonal_period:
+        check_replay("diagonal-period", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

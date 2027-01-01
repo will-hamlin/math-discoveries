@@ -277,3 +277,7 @@ Run `python -B verify.py --more-piles` to replay the [game-length proofs](../res
 ## Sharp winner thresholds for uniform Zeckendorf games
 
 [Sharp.lean](../results/winner-thresholds/lean/Sharp.lean) proves the classification and least threshold for every pair of parameters. Run `python -B verify.py --winner-thresholds` to replay it with the shared uniform move rules and a negative control.
+
+## The last false start
+
+Run `python -B verify.py --diagonal-period` to replay the [proofs of periodicity and exact starting indices](../results/diagonal-period/lean/Audit.lean) with Lean 4.33.1 and Std. This checks source digests, rebuilds in a temporary directory, runs leanchecker, audits axioms and tests a false earlier cutoff. The [independent verifier](../results/diagonal-period/verify.py) checks 1,016,073 positions in 29 rulesets, 12,673 lines and 50,808 candidate periods.

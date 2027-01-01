@@ -328,6 +328,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **✅ Lean verified.** [Theorems](results/more-piles/lean/Audit.lean) cover every cap k ≥ 2. Four counts and the total determine the length through 3k+2 counters. Adding two to a largest pile of size n adds two turns when the other piles total at most n+2k−1. Both cutoffs are [sharp](results/more-piles/PROOF.md).
 
+### 46. [The last false start](results/diagonal-period/)
+
+**When does a block start repeating forever?** In the [million-counter puzzle](results/diagonal-period/puzzle.png) the first such index is 999,999. Every rational line of positive slope eventually repeats, but no uniform starting bound works even on parallel lines. This answers [Problem 58 of Larsson, Saha and Yokoo, v4](https://arxiv.org/pdf/2307.12458v4#page=30) in the negative.
+
+**✅ Lean verified.** The [proof](results/diagonal-period/PROOF.md) covers a family of games with extra moves and gives all possible starts and periods on every diagonal with nonnegative intercept. See the [four cards](results/diagonal-period/note.pdf) and [scope note](results/diagonal-period/STATUS.md).
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
