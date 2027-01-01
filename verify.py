@@ -260,6 +260,9 @@ def main():
         "--shortest-play", action="store_true", help="verify the game length classification, shift theorem and 17-counter puzzle"
     )
     parser.add_argument(
+        "--girth-seven", action="store_true", help="check the girth conjecture and its unique exception with WELL_VE_PROJECT"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -331,6 +334,8 @@ def main():
         check_replay("seven-piles", "--recheck", "--negative")
     if args.shortest_play:
         check_replay("shortest-play", "--recheck", "--negative")
+    if args.girth_seven:
+        check_replay("girth-seven", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

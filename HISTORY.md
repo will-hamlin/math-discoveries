@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — The seven-cycle is the only exception
+
+[The seven-cycle is the only exception](results/girth-seven/) settles the girth-seven conjecture for well-ve-covered graphs by combining an efficient domination theorem with Bernardo Quintero’s exclusion. It also identifies the unique connected exception without a degree bound.
+
 ## 31 December 2026 — How long can you hold out?
 
 [How long can you hold out?](results/shortest-play/) gives a [17-counter puzzle](results/shortest-play/note.pdf), a full classification of equality in the lower bound for six-pile slow Moore Nim and consequences for seven-pile shifts.

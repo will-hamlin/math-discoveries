@@ -229,3 +229,7 @@ Run `python -B verify.py --seven-piles` to replay the [seven-pile proof](../resu
 ## How long can you hold out?
 
 Run `python -B verify.py --shortest-play` to replay the [game length proof](../results/shortest-play/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks the goal file digest, rebuilds in a temporary directory, runs the kernel checker, audits axioms and tests an incorrect game length. The [independent verifier](../results/shortest-play/verify.py) checks 38,760 six-pile boards, 31,824 seven-pile boards and 4,945 replies in the strategy.
+
+## The seven-cycle is the only exception
+
+The [full Lean module](../results/girth-seven/lean/SevenCycle.lean) imports Quintero’s theorem from a [pinned project](https://github.com/king-tero/well-ve-covered-girth/tree/bd2afbfd9ce209f56c636f6b78f1b0f335772d41) using Lean and mathlib 4.34.1. Follow [the setup instructions](../results/girth-seven/README.md#reproduce) and set `WELL_VE_PROJECT` to that checkout. Run `python -B verify.py --girth-seven` to audit the nine declarations, replay the module and reject an altered size on the seven-cycle. The [Python checks](../results/girth-seven/verify.py) enumerate unicyclic graphs and count the minimal sets of the McGee and Coxeter graphs.

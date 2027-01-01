@@ -52,6 +52,12 @@
 
 **✅ Lean verified for all four refutations, the corrected inequalities, sharpness and equality.** [Two graphs](results/randic-rank/HUBS.md) suffice in [Lean](formal/Cazenave/RankBoundsAnswer.lean). The [Python checker](results/randic-rank/verify.py) also verifies the original smaller witnesses. Lean [proves the corrected bounds](formal/Cazenave/RankReplacement.lean). It also proves the [optimality statements](formal/Cazenave/RankOptimal.lean) and the rank-six threshold. The [equality proof](formal/Cazenave/RankAttained.lean) classifies all three cases.
 
+### 34. [The seven-cycle is the only exception](results/girth-seven/)
+
+[Proof](results/girth-seven/PROOF.md) · [Lean](results/girth-seven/lean/SevenCycle.lean) · [Source and scope](results/girth-seven/STATUS.md)
+
+At girth at least seven, a connected well-ve-covered graph on at least two vertices admits an efficient dominating set exactly when it is not the seven-cycle. This supplies the missing implication in Conjecture 5.6. [Quintero’s earlier theorem](https://doi.org/10.5281/zenodo.25372806) excludes efficient domination at minimum degree three.
+
 ## Combinatorial games
 
 ### 3. [Exactly half the openings win at 8 × 8 LinkStones](results/linkstones/)
