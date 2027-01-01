@@ -260,6 +260,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **✅ Lean verified.** [Answer](results/shortest-play/lean/Answer.lean) gives the full test for equality at the rounded bound, including zeros and winning boards. [Consequences](results/shortest-play/lean/Consequences.lean) links the test to the seven-pile game. The [shift theorem](results/shortest-play/SHIFTS.md) restricts how universal additions can change game length.
 
+### 35. [Longest generalized Zeckendorf games](results/zeckendorf/)
+
+[Proof](results/zeckendorf/PROOF.md) · [Lean](results/zeckendorf/lean/Audit.lean) · [Source and scope](results/zeckendorf/STATUS.md)
+
+**Generalized Zeckendorf game, §3 extension question.** Any split is safe, followed on a stable board by the lowest legal combine. Every longest play reorders through the same lazy board. With 15 coins it can miss that board in its original order.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)

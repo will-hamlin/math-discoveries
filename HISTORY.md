@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Longest generalized Zeckendorf games
+
+[Longest generalized Zeckendorf games](results/zeckendorf/) extends the classical uniqueness and lazy factorization theorems to every constant-coefficient generalized k-nacci game, including arbitrary finite input boards.
+
 ## 31 December 2026 — The seven-cycle is the only exception
 
 [The seven-cycle is the only exception](results/girth-seven/) settles the girth-seven conjecture for well-ve-covered graphs by combining an efficient domination theorem with Bernardo Quintero’s exclusion. It also identifies the unique connected exception without a degree bound.

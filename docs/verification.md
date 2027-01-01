@@ -233,3 +233,7 @@ Run `python -B verify.py --shortest-play` to replay the [game length proof](../r
 ## The seven-cycle is the only exception
 
 The [full Lean module](../results/girth-seven/lean/SevenCycle.lean) imports Quintero’s theorem from a [pinned project](https://github.com/king-tero/well-ve-covered-girth/tree/bd2afbfd9ce209f56c636f6b78f1b0f335772d41) using Lean and mathlib 4.34.1. Follow [the setup instructions](../results/girth-seven/README.md#reproduce) and set `WELL_VE_PROJECT` to that checkout. Run `python -B verify.py --girth-seven` to audit the nine declarations, replay the module and reject an altered size on the seven-cycle. The [Python checks](../results/girth-seven/verify.py) enumerate unicyclic graphs and count the minimal sets of the McGee and Coxeter graphs.
+
+## Longest generalized Zeckendorf games
+
+[Strategy.lean](../results/zeckendorf/lean/Strategy.lean) proves optimality, uniqueness and factorization. Use `python -B verify.py --zeckendorf` to run the second kernel replay and negative control. The direct counting formulas have a [written proof](../results/zeckendorf/PROOF.md) and independent Python checks.

@@ -263,6 +263,9 @@ def main():
         "--girth-seven", action="store_true", help="check the girth conjecture and its unique exception with WELL_VE_PROJECT"
     )
     parser.add_argument(
+        "--zeckendorf", action="store_true", help="verify longest plays and split stabilization for all c and k"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -336,6 +339,8 @@ def main():
         check_replay("shortest-play", "--recheck", "--negative")
     if args.girth_seven:
         check_replay("girth-seven", "--recheck", "--negative")
+    if args.zeckendorf:
+        check_replay("zeckendorf", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
