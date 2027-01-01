@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Five players, three against two
+
+[Five players, three against two](results/five-players/) extends the alliance results to five players in three games. Seats 3 and 5 can never force a win together in the ordinary Fibonacci game. The [prior work review](docs/prior-work.md) also records the earlier results behind [the seven-cycle characterization](results/girth-seven/STATUS.md).
+
 ## 31 December 2026 — Can you make me lose at Chomp?
 
 [Four-row Chomp](results/chomp/) answers [Garg's 2026 extension question](https://arxiv.org/pdf/2604.25952v2#page=9) with a single bite and two [majority bounds](results/chomp/PROOF.md). The [width-10 table](results/chomp/table.png) has 21 successes and 45 failures.

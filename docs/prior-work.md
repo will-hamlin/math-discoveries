@@ -61,6 +61,8 @@ The central comparisons are [Miller, Sosis and Ye, Theorems 1.6–1.10](https://
 | [50 · Corrected team bound](../results/team-repair/STATUS.md) | [18:44:51](https://github.com/will-hamlin/math-discoveries/commit/0ee55a42906c3607e96957932e17f58bdd2ea037) | The authors use a shortening argument. This note gives a sufficient replacement with team size independent of team count. It assumes equal consecutive blocks and makes no claim of optimality. |
 | [52 · Two allies](../results/two-allies/STATUS.md) | [18:50:56](https://github.com/will-hamlin/math-discoveries/commit/22eae6e7084bc62854063b2839adf9f50e574cca) | Earlier bounds are 30 and 32 in the ordinary game and 36 in the generalized one. This entry gives the sharp thresholds over all placements for six or more players. The finite and unbounded parts use different checks. |
 
+The [five-player extension](../results/five-players/STATUS.md) was checked after the twenty pushes listed here. The two published bounds above both assume at least six players.
+
 ## Limits of the review
 
 The review used the original articles, references and citing-paper searches, public code and commit searches, and problem catalogues. Searches included alternate names for the games, theorem numbers, thresholds and corrections. Code search by itself missed the older graph results. Searching commit messages and following links within the repositories recovered them. Manuscript dates and current public availability do not prove when those repositories became public.

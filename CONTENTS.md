@@ -346,6 +346,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **✅ Lean verified.** Both majority bounds and the counterexample families follow from the legal moves. A [separate finite-state check](results/chomp/PERIOD.md) proves an exact period of 96 for one extension question.
 
+### 56. [Five players, three against two](results/five-players/)
+
+[Proof](results/five-players/PROOF.md) · [Lean](results/five-players/lean/Final.lean) · [Win lists](results/five-players/WINS.md) · [Sources](results/five-players/STATUS.md)
+
+**What changes at five players?** The least cutoffs for the team of three are 11, 28 and 62 for $k=1,2,3$ and $c=1$. In the Fibonacci game, players 3 and 5 cannot force a win together at any playable start. Lean checks these statements. Two computations also give the full win lists for each pair.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

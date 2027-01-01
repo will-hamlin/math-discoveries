@@ -1,0 +1,11 @@
+# Five players in the literature
+
+[Steven J. Miller, Eliel Sosis and Jingkai Ye](https://www.fq.math.ca/Papers1/60-5/miller1.pdf#page=15), *Winning Strategies for Generalized Zeckendorf Games*, The Fibonacci Quarterly 60 (2022), no. 5, Theorem 1.10, take $c=1$, **at least six** players and a team of two against all other players. They give a sufficient starting bound of 36. [Section 5](https://www.fq.math.ca/Papers1/60-5/miller1.pdf#page=17) proposes improving the bounds for multiplayer and multialliance games. See also the [preprint](https://arxiv.org/abs/2211.14973).
+
+[Anna Cusenza et al.](https://www.fq.math.ca/Papers/59-4/miller10182020.pdf#page=2), *Winning Strategy for Multiplayer and Multialliance Zeckendorf Games*, The Fibonacci Quarterly 59 (2021), no. 4, Theorems 1.6 and 1.7, give bounds 30 and 32 in the ordinary game at six and at least seven players respectively. The paper’s five-person alliance in a seven-player game is a different seating problem.
+
+[Entry 52](../two-allies/) gives the sharp cutoffs in the six-or-more-player setting. This note treats **exactly five players**. It extends the parameter range for $k=1,2,3$. The five-player question here is our specialization of the broader research direction, with no claim that the authors posed these specific three cutoffs. The [coupling argument](../team-repair/lean/Apart.lean) is reused.
+
+On 31 December 2026 Mountain time we checked the two source papers and searched by title, the authors, theorem number, five-player games, three against two, seats 3 and 5, coalitions, sharp thresholds, Fibonacci, Tribonacci and the generalized game. Searches included indexed papers, citing papers and public code. No matching five-player classification was found in the sources reviewed. **Priority remains unconfirmed.**
+
+The search used the Glucose solver through PySAT to find contradictions on finite collections of positions. The published [certificates](certificates.json) are sufficient to reproduce the arguments without that solver. The statement checked in [Lean](lean/Final.lean) includes the three exact least cutoffs and the losing pair in the Fibonacci game. The full lists of small starts use the two Python computations. OpenAI Codex assisted with research, proof, programming, formalization and writing. No independent human review is claimed.

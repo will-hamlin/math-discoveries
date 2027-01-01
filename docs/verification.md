@@ -317,3 +317,9 @@ Run `python -B verify.py --all-piles` to replay the [minimum-list proofs](../res
 ## Four-row Chomp
 
 Run `python -B verify.py --chomp` for the [extension theorems](../results/chomp/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks source hashes, rebuilds every module, runs leanchecker, audits the axioms and requires rejection of a false inequality. The default [Python check](../results/chomp/verify.py) compares every board through width 18 against direct play and checks an exact period by two implementations. Run `python -B results/chomp/verify.py --catalogue` to reproduce the total through width 500 and compare 301 width summaries with the [published reference](../results/chomp/STATUS.md#computational-comparison).
+
+## Five players, three against two
+
+Run `python -B verify.py --five-players` with Lean 4.33.1 and Std. [Final.lean](../results/five-players/lean/Final.lean) proves the exact least cutoffs of 11, 28 and 62, the three lower-bound witnesses, and the Fibonacci impossibility for seats 3 and 5. The [replay](../results/five-players/replay.py) generates the 30 seating proofs, checks their axioms, replays them with leanchecker and rejects a changed transition. The SAT solver used in discovery is unnecessary.
+
+The [default computation](../results/five-players/verify.py) checks 183,757 board and turn combinations and 1,584 certificate rows. Run `python -B results/five-players/independent.py` for [a second calculation](../results/five-players/independent.py) that uses relative seats, works from the larger team’s point of view, and checks the unbounded cases without the learned clauses.
