@@ -338,6 +338,14 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Miller, Sosis and Ye, Theorem 1.10 and §5.** The sharp cutoffs for two allies against all other players are 13 or 8 for Fibonacci, 11 for Tribonacci and 12 for longer recurrences. Lean proves the large-start bounds. Two finite game checks settle the rest.
 
+### 55. [Can you make me lose at Chomp?](results/chomp/)
+
+[Puzzle](results/chomp/puzzle.png) · [Illustrated note](results/chomp/note.pdf) · [Proof](results/chomp/PROOF.md) · [Lean](results/chomp/lean/Audit.lean) · [Python](results/chomp/verify.py) · [Scope](results/chomp/STATUS.md)
+
+**Negative answer to [Garg, §8 question 1](https://arxiv.org/pdf/2604.25952v2#page=9).** Start with rows of 9, 8 and 6 squares. A single bite wins against all seven possible last rows. For every width $a\ge3$, at most $\lfloor a^2/4\rfloor+2$ of the $(a+1)(a+2)/2$ prefixes can be completed to losing boards. More than half fail even among positive, strictly decreasing prefixes.
+
+**✅ Lean verified.** Both majority bounds and the counterexample families follow from the legal moves. A [separate finite-state check](results/chomp/PERIOD.md) proves an exact period of 96 for one extension question.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

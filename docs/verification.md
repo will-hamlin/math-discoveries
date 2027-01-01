@@ -313,3 +313,7 @@ Run `python -B verify.py --height-test` to replay the [finite test proofs](../re
 ## Cross out 80 moves
 
 Run `python -B verify.py --all-piles` to replay the [minimum-list proofs](../results/all-piles/lean/AllAudit.lean) with Lean 4.33.1 and Std. This checks source digests, rebuilds, runs leanchecker, audits axioms and rejects a deliberately broken cap. The [Python check](../results/all-piles/verify.py) compares 46,871 boards, 604 smaller words and all 45 solutions to the puzzle.
+
+## Four-row Chomp
+
+Run `python -B verify.py --chomp` for the [extension theorems](../results/chomp/lean/Audit.lean) with Lean 4.33.1 and Std. The replay checks source hashes, rebuilds every module, runs leanchecker, audits the axioms and requires rejection of a false inequality. The default [Python check](../results/chomp/verify.py) compares every board through width 18 against direct play and checks an exact period by two implementations. Run `python -B results/chomp/verify.py --catalogue` to reproduce the total through width 500 and compare 301 width summaries with the [published reference](../results/chomp/STATUS.md#computational-comparison).

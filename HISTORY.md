@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Can you make me lose at Chomp?
+
+[Four-row Chomp](results/chomp/) answers [Garg's 2026 extension question](https://arxiv.org/pdf/2604.25952v2#page=9) with a single bite and two [majority bounds](results/chomp/PROOF.md). The [width-10 table](results/chomp/table.png) has 21 successes and 45 failures.
+
 ## 31 December 2026 — Cross out 80 moves
 
 [Cross out 80 moves](results/all-piles/) gives a [complete characterization](results/all-piles/PROOF.md) of the smallest move lists that preserve winners under simultaneous bounded subtraction.

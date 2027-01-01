@@ -323,6 +323,9 @@ def main():
         "--all-piles", action="store_true", help="verify all minimum lists for simultaneous bounded removals"
     )
     parser.add_argument(
+        "--chomp", action="store_true", help="verify the four-row Chomp extension bounds"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -436,6 +439,8 @@ def main():
         check_replay("height-test", "--recheck", "--negative")
     if args.all_piles:
         check_replay("all-piles", "--recheck", "--negative")
+    if args.chomp:
+        check_replay("chomp", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")
