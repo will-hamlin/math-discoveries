@@ -22,7 +22,11 @@ The key step is to follow pairs of slots in a moving set of previous answers. On
 
 For $r=120$ the earlier closed-form onset estimate $4\prod_{k=1}^r\binom{k}{\lfloor k/2\rfloor}$ has 6,890 binary digits. The new $2n+n^6 B_n$ has 2,334. Both vastly overestimate the actual onset of 170. Even the smaller estimate using the known $P=2$ has a long way to go. The improvement is asymptotic and does not require observed period data.
 
-[Proof](PROOF.md) · [Prior results and comparisons](STATUS.md) · [Lean theorem](lean/Cascade.lean) · [Separate experiment on the order of starting points](experiment/)
+[Proof](PROOF.md) · [Prior results and comparisons](STATUS.md) · [Lean theorem](lean/Cascade.lean) · [Order and growth of the starts](STARTS.md) · [Experiments](experiment/)
+
+## A related question from 2005
+
+A start is a losing board of the form $(p,p,s)$. As the width $p$ increases, must $s$ always increase? [A deletion rule](STARTS.md) recovers each new row from entries of earlier frozen rows. It gives an exact test for a reversal, a formula for the largest row seen so far, and an equivalent formulation of the growth question. The 2005 ordering and growth conjectures remain open here.
 
 ## Verification
 
@@ -31,6 +35,6 @@ python -B results/chomp-periods/verify.py
 python -B results/chomp-periods/replay.py --recheck --negative
 ```
 
-The first command needs only Python. It checks all 20,824 boards through width 48 by direct play, certifies both examples by returning the entire state to its initial value and recomputes the numerical comparisons. The second uses Lean and mathlib 4.33.1 with the cache from [formal](../../formal/). It checks 12 modules, including the game rules from [the growth result](../chomp-growth/lean/Game.lean) and the permutation lemma from [the eight-card result](../eight/PROOF.md). It also replays the declarations with `leanchecker`, checks the [axiom reports](lean/Audit.lean) and attempts to reuse a proof after changing its conclusion.
+The first command needs only Python. It checks all 20,824 boards through width 48 by direct play, certifies both examples by returning the entire state to its initial value and recomputes the numerical comparisons. The second uses Lean and mathlib 4.33.1 with the cache from [formal](../../formal/). It checks 24 modules, including the game rules from [the growth result](../chomp-growth/lean/Game.lean) and the permutation lemma from [the eight-card result](../eight/PROOF.md). It also replays the declarations with `leanchecker`, checks the [axiom reports](lean/Audit.lean) and requires Lean to reject changes to both the exponent and the row index.
 
-The general theorem is formalized. The asymptotic comparison, numerical examples and separate ordering experiment are outside the Lean claim.
+The general period theorem, the ordering criteria and the finite bounds transferring errors between the two sequences are formalized. The asymptotic comparisons, numerical examples and experimental observations are outside the Lean claim.

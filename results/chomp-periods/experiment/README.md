@@ -22,6 +22,10 @@ These are the columns between $r$ and $x-1$ still available for a copy of $x$. T
 
 The scanner discards answers above the chosen bound $B$. A discarded value cannot exclude any candidate at most $B$. In a row not yet frozen, the mex is at least the current column, so contributions from earlier frozen values below that column can also be skipped. The `d` field clips larger diagonal entries to $B+1$. The auxiliary `drops` field counts decreases of this clipped sequence only. The last optional argument prints the claim for every label, positive for a diagonal and negative for a start, with absolute value equal to one plus the row index.
 
+## A second scan
+
+For each start of width $p$ the [extra check](order.h) stores the larger labels used by its row before it froze. It then processes all the starts in order of width. A bit for each row already deleted lets it count the surviving indices before the actual row and test the [deletion rule](../STARTS.md). Intersecting the history of the larger label with the complement of the smaller label's history, restricted to rows frozen strictly before the smaller width, counts the skips. The [scan through 32,768](scan-32768.txt) found only zero or one skip per consecutive pair. The Lean proof concerns the implication from a reversal to at least two skips. No finite test is assumed by that proof.
+
 ## Reproduce
 
 Run from this directory with a 64-bit GCC or Clang and Python 3.10 or later. The full scan needs approximately 1.25 GB of memory.
@@ -30,6 +34,9 @@ Run from this directory with a 64-bit GCC or Clang and Python 3.10 or later. The
 cc -std=c11 -O3 -march=native rankscan.c -o rankscan
 python -B compare.py ./rankscan
 ./rankscan 100001
+cc -std=c11 -O3 -march=native -DCHECK_ORDER rankscan.c -o rank-order
+python -B compare.py ./rank-order
+./rank-order 32768
 ```
 
-For the Windows Lean compiler use `leanc -O3 -march=native -DLEAN_STANDALONE rankscan.c -o rankscan.exe`. The [comparison](compare.py) uses literal sets of occupied columns encoded as Python integers. It checks seven bounds including word boundaries and every label through 1,850 against the [C implementation](rankscan.c). The recorded long run used the same scan before minor portability and counter-width changes. The smaller tests were repeated after those changes. Neither this experiment nor its output is used as a lemma by the Lean proofs.
+For the Windows Lean compiler use `leanc -O3 -march=native -DLEAN_STANDALONE rankscan.c -o rankscan.exe`. Add `-DCHECK_ORDER` to include the second scan, which uses two bit matrices and about 270 MB at 32,768. The [comparison](compare.py) uses literal sets of occupied columns encoded as Python integers. It checks seven bounds including word boundaries and every label through 1,850 against the [C implementation](rankscan.c). The recorded long run used the same scan before minor portability and counter-width changes. The smaller tests were repeated after those changes. Neither this experiment nor its output is used as a lemma by the Lean proofs.

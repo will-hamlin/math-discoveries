@@ -132,14 +132,55 @@ def estimates(g, r, sizes):
           f"earlier 4 times binomial product: {bits}")
 
 
+def deletion(f, bound):
+    """Recover each source using just earlier starts and their finite rows."""
+    diagonal = {row[r] for r, row in enumerate(f)}
+    starts = [p for p in range(1, bound + 1) if p not in diagonal]
+    free = list(range(bound + 1))
+    deleted = {}
+    row_by_width = {}
+    sources, counts, hosts = [], [], []
+    skips = []
+    for rank, p in enumerate(starts, 1):
+        hits = {v for v, history in deleted.items() if p in history}
+        s = free.pop(rank - len(hits))
+        # Check the prediction only after selecting the surviving row by rank.
+        assert s < p and f[s][p] == p
+        assert sum(f[b][p] == p for b in range(p)) == 1
+        booked = {b for b in range(p) if p in f[b][b:p]}
+        assert len(booked) == rank
+        assert {row_by_width[v] for v in hits} == booked & set(sources)
+        old = set(sources)
+        for i, r in enumerate(sources):
+            common_count = len(hosts[i] & old)
+            crossing = len(hits) - common_count > rank - (i + 1)
+            assert crossing == (s < r)
+        if sources:
+            assert (s < sources[-1]) == (len(hits) >= counts[-1] + 2)
+            skipped = (booked - hosts[-1]) & set(sources[:-1])
+            if skipped:
+                skips.append((starts[rank - 2], p, sorted(skipped)))
+        deleted[p] = set(f[s][s:p])
+        row_by_width[p] = s
+        sources.append(s)
+        counts.append(len(hits))
+        hosts.append(booked)
+    assert len(starts) == 389 and len(skips) == 32 and skips[0] == (17, 19, [10])
+    assert max(len(rows) for _, _, rows in skips) == 1
+    assert [counts[starts.index(v)] for v in (17, 19)] == [1, 2]
+    print(f"Recovered {len(starts)} start rows, checked {comb(len(starts), 2):,} "
+          f"pairs through width {bound}.")
+
+
 def main():
-    f = build(402, 600)
+    f = build(940, 940)
     width = 48
     assert play(width) == {(f[r][q], q, r) for q in range(width + 1)
                            for r in range(q + 1) if q <= f[r][q] <= width}
     print(f"Direct game-tree comparison: {comb(width + 3, 3) - 1:,} boards.")
     certificate(f, 120, 170, (72, 70))
     certificate(f, 402, 571, (236, 237, 237, 234))
+    deletion(f, 940)
     g = landau(403)
     assert all(g[i] == by_cycles(i) for i in range(26))
     estimates(g, 120, (2292, 2334, 6890))

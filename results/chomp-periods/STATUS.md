@@ -8,6 +8,10 @@ Reviewed 31 December 2026 in Denver, 1 January 2027 UTC.
 * [Jens Askgaard (2021)](https://math.colgate.edu/~integers/vg3/vg3.pdf), especially Corollary 3, gives the reversible column argument for periodic exclusions. [Jin Xu, A025](https://zenodo.org/records/25568313) discusses the general permutation-order estimate and gives sharp results for a symmetric setting. These antecedents are relevant independently of the issue with the sharper printed bound. See [the eight-card scope note](../eight/STATUS.md).
 * [Deléglise, Nicolas and Zimmermann](https://arxiv.org/abs/0803.2160) review the permutation-order function and its asymptotics. The Lean argument only uses an elementary estimate.
 
+## The ordering supplement
+
+[The deletion rule](STARTS.md) addresses the order of the starting points in §§8.6 and 8.11 of [the 2005 paper](https://research.tue.nl/files/1993931/624288.pdf#page=8) and the related growth question. We used [the public foundation review](https://github.com/erezsheiner/three-row-chomp/blob/dff3660d25714241db79a414d5a4149c09fbf695/audit/full/CANONICAL-FOUNDATIONS.md#L31), the primary sources in the [growth entry](../chomp-growth/STATUS.md), and searches for ordering, inversions, start rows, victim ranks and A029902. The deletion formula is a short consequence of existing counts. Its use for the reversal test and the transfer of approximation errors is what we study here. We found no prior statement of these particular criteria in the material checked. The old opening uniqueness theorem is due to Sheiner.
+
 ## Comparison
 
 Use $n=r+1$ in the present theorem. For live rows the columns are indexed as in Nguyen. Frozen rows contribute offset zero in our convention. The explicit $v+1\le2r+1$ cutoff for those rows also works with the convention of recording the first undefined offset after freezing.

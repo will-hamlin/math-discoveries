@@ -1,0 +1,10 @@
+r=0 d=1 claimed=1 starts=0 ties=0 inversions=0
+r=4096 d=6994 claimed=6496 starts=2399 ties=12404 inversions=0
+r=8192 d=13986 claimed=12992 starts=4799 ties=44823 inversions=0
+r=12288 d=20978 claimed=19487 starts=7198 ties=82134 inversions=0
+r=16384 d=27970 claimed=25983 starts=9598 ties=140321 inversions=0
+r=20480 d=32769 claimed=31192 starts=11997 ties=161003 inversions=0
+B=32768 claims=32768 starts=13573 comparisons=341474825 ties=161045 streak=1 inversions=0 max=0 source-inv=0 drops=281 separators=0
+New high for skipped rows: x=17 y=19 count=1
+Verified 13573 row indices. Hit changes: +1=4299 unchanged=8949 negative=324 >=2=0
+Pairs with one skipped row=1322 several=0 maximum=1

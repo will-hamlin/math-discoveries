@@ -17,6 +17,10 @@ extern void *memcpy(void*,const void*,size_t);
 typedef uint64_t U;
 static inline U mask(int i){ return (U)1 << (i&63); }
 
+#ifdef CHECK_ORDER
+#include "order.h"
+#endif
+
 int main(int argc,char**argv) {
     int B=argc>1?atoi(argv[1]):2048;
     if(B<3||B>125000)return 2;
@@ -26,6 +30,10 @@ int main(int argc,char**argv) {
     if(!C||!seeds||!seen||!H||!state||!d)return 3;
     for(int x=1;x<=B;x++)H[x]=x;
     *seeds=1;
+#ifdef CHECK_ORDER
+    U *history=calloc((size_t)(B+1)*words,sizeof(U));
+    if(!history)return 3;
+#endif
     int claims=0, starts=0, last=0, worst=0,dec=0,stair=0,maxsame=0;
     U pairs=0,eq=0,off=0;
     unsigned long long inv=0;
@@ -74,6 +82,9 @@ int main(int argc,char**argv) {
                 if(state[x]||H[x]) {printf("INVALID start %d %d:%d H=%d\n",r,x,state[x],H[x]);return 12;}
                 if(last>=x){printf("SOURCE INVERSION at %d %d previous=%d\n",r,x,last);off++;}
                 if(first<x){printf("UNRESOLVED at %d %d unresolved=%d\n",r,x,first);stair++;}
+#ifdef CHECK_ORDER
+                record_history(x,B,words,seen,seeds,history);
+#endif
                 last=x;state[x]=-(r+1);starts++;claims++;here[k]|=mask(x);
                 break;
             }
@@ -96,6 +107,10 @@ int main(int argc,char**argv) {
         } else if(state[p]>0){if(!hi||hi>state[p])hi=state[p];}
     }
     printf("B=%d claims=%d starts=%d comparisons=%llu ties=%llu streak=%d inversions=%llu max=%d source-inv=%llu drops=%d separators=%d\n",B,claims,starts,(unsigned long long)pairs,(unsigned long long)eq,maxsame,inv,worst,(unsigned long long)off,dec,gaps);
+#ifdef CHECK_ORDER
+    int check=check_deletion(B,words,state,history);
+    if(check)return check;
+#endif
     if(argc>2)for(int p=1;p<=B;p++)printf("%d %d\n",p,state[p]);
     return claims!=B || inv || off || stair;
 }

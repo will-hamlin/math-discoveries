@@ -336,7 +336,7 @@ Run `python -B verify.py --eight` after `lake exe cache get` in [formal](../form
 
 ## Three-row Chomp periods
 
-Run `python -B verify.py --chomp-periods` with the same mathlib cache. The [replay](../results/chomp-periods/replay.py) checks 12 modules, including three from the growth argument and six from the eight-card result. It audits the [axioms](../results/chomp-periods/lean/Audit.lean) and rejects a change to the exponent. The [finite check](../results/chomp-periods/verify.py) compares 20,824 boards with direct play, checks two joint state returns, and computes the new and previous bounds. The [optional ordering experiment](../results/chomp-periods/experiment/) is independent of the proof.
+Run `python -B verify.py --chomp-periods` with the same mathlib cache. The [replay](../results/chomp-periods/replay.py) checks 24 modules, including nine from the growth argument, two from the hidden-row bounds and six from the eight-card result. It audits the [axioms](../results/chomp-periods/lean/Audit.lean) and rejects changes to both the exponent and the deletion index. The [finite check](../results/chomp-periods/verify.py) compares 20,824 boards with direct play, checks two joint state returns, computes the new and previous bounds and tests the [deletion rule](../results/chomp-periods/STARTS.md) on all 75,466 pairs of starts through width 940. The [optional ordering experiment](../results/chomp-periods/experiment/) is independent of the proof.
 
 ## Five players, three against two
 

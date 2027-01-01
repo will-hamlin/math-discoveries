@@ -378,9 +378,9 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 ### 61. [When does three-row Chomp start repeating?](results/chomp-periods/)
 
-[Proof](results/chomp-periods/PROOF.md) · [Lean](results/chomp-periods/lean/Audit.lean) · [Python](results/chomp-periods/verify.py) · [Prior work](results/chomp-periods/STATUS.md) · [Ordering experiment](results/chomp-periods/experiment/)
+[Proof](results/chomp-periods/PROOF.md) · [Lean](results/chomp-periods/lean/Audit.lean) · [Python](results/chomp-periods/verify.py) · [Prior work](results/chomp-periods/STATUS.md) · [Order and growth](results/chomp-periods/STARTS.md) · [Experiments](results/chomp-periods/experiment/)
 
-**How long must one wait before the losing boards become predictable?** For the first $n$ bottom lengths, the delay is at most $2n+n^6P$ for every eventual common period $P$. Bounding the period by permutation orders gives an asymptotic improvement over the earlier closed-form bounds for both quantities.
+**How long must one wait before the losing boards become predictable?** For the first $n$ bottom lengths, the delay is at most $2n+n^6P$ for every eventual common period $P$. Bounding the period by permutation orders gives an asymptotic improvement over the earlier closed-form bounds for both quantities. A separate count detects exactly when consecutive starting rows switch order. It leaves the question of whether this ever happens open.
 
 ## Numeration and probability
 

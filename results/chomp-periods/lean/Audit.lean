@@ -1,6 +1,13 @@
 import Cascade
+import Errors
 
 #print Chomp.Losing
+#print Chomp.Scale.oldHits
+#check Chomp.Scale.recover
+#check Chomp.Scale.adjacent_criterion
+#check Chomp.Scale.record_test
+#check Chomp.Scale.from_rows
+#check Chomp.Scale.from_hits
 #print Chomp.Pulse.Tail
 #print Chomp.Pulse.cutoff
 #print Mex.landau
@@ -25,3 +32,21 @@ import Cascade
 #print axioms Chomp.Pulse.effective
 #print axioms Chomp.Pulse.any_period
 #print axioms Chomp.Pulse.boards
+
+#print axioms Chomp.Scale.index_rule
+#print axioms Chomp.Scale.recover
+#print axioms Chomp.Scale.crossing
+#print axioms Chomp.Scale.pair_test
+#print axioms Chomp.Scale.order_criterion
+#print axioms Chomp.Scale.next_test
+#print axioms Chomp.Scale.skipped_early
+#print axioms Chomp.Scale.skipped_many
+#print axioms Chomp.Scale.two_skips
+#print axioms Chomp.Scale.adjacent_criterion
+#print axioms Chomp.Scale.balance
+#print axioms Chomp.Scale.record_test
+#print axioms Chomp.Scale.distant_inversion
+#print axioms Chomp.Scale.predicted_eq
+#print axioms Chomp.Scale.from_rows
+#print axioms Chomp.Scale.inversion_error
+#print axioms Chomp.Scale.from_hits
