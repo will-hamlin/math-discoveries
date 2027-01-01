@@ -332,6 +332,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Miller, Sosis and Ye, Theorem 1.9 and §5.** The two ways to reach a board one team apart force growth in the second box when opponents are short of turns. Lean verifies the corrected theorem for arbitrary team size, including extra initial tokens.
 
+### 52. [Two allies against everyone else](results/two-allies/)
+
+[Proof](results/two-allies/PROOF.md) · [Lean](results/two-allies/lean/Audit.lean) · [Source and scope](results/two-allies/STATUS.md)
+
+**Miller, Sosis and Ye, Theorem 1.10 and §5.** The sharp cutoffs for two allies against all other players are 13 or 8 for Fibonacci, 11 for Tribonacci and 12 for longer recurrences. Lean proves the large-start bounds. Two finite game checks settle the rest.
+
 ## Numeration and probability
 
 ### 42. [Gaussian summand counts and a one-third gap law](results/digit-laws/)

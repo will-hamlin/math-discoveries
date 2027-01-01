@@ -314,6 +314,9 @@ def main():
         "--gold-pile", action="store_true", help="verify the full two-color nim-value formula and the sharp maximum"
     )
     parser.add_argument(
+        "--two-allies", action="store_true", help="verify large starts for every placement of two opposing seats"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -421,6 +424,8 @@ def main():
         check_replay("team-repair", "--recheck", "--negative")
     if args.gold_pile:
         check_replay("gold-pile", "--recheck", "--negative")
+    if args.two_allies:
+        check_replay("two-allies", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

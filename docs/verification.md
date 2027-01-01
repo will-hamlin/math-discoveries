@@ -301,3 +301,7 @@ Run `python -B verify.py --nested-colors` to replay the [proofs for nested limit
 ## How much gold?
 
 Run `python -B verify.py --gold-pile` to replay the [Sprague-Grundy proofs](../results/gold-pile/lean/GoldAudit.lean) with Lean 4.33.1 and Std. The replay checks source digests, rebuilds, runs leanchecker, audits axioms and tests a false losing count. The [independent verifier](../results/gold-pile/verify.py) checks 101,695 values, 657,020 winning moves and 64,736 combined positions.
+
+## Two allies against everyone else
+
+[Majority.lean](../results/two-allies/lean/Majority.lean) proves the infinite tail. [verify.py](../results/two-allies/verify.py) and [rotations.py](../results/two-allies/rotations.py) check the finite ranges by two representations. Run `python -B verify.py --two-allies` for the Lean proof and `python -B results/two-allies/rotations.py` for the independent game check.

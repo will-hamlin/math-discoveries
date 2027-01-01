@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Two allies against everyone else
+
+[Two allies against everyone else](results/two-allies/) gives sharp cutoffs for the larger alliance over every placement of two opposing players.
+
 ## 31 December 2026 — How much gold?
 
 [How much gold?](results/gold-pile/) gives a [formula](results/gold-pile/PROOF.md) for the unique losing gold count and the sharp maximum over all colored boards.
