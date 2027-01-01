@@ -237,3 +237,7 @@ The [full Lean module](../results/girth-seven/lean/SevenCycle.lean) imports Quin
 ## Longest generalized Zeckendorf games
 
 [Strategy.lean](../results/zeckendorf/lean/Strategy.lean) proves optimality, uniqueness and factorization. Use `python -B verify.py --zeckendorf` to run the second kernel replay and negative control. The direct counting formulas have a [written proof](../results/zeckendorf/PROOF.md) and independent Python checks.
+
+## Every turn between the extremes
+
+[Greedy.lean](../results/tribonacci/lean/Greedy.lean) and [Interval.lean](../results/tribonacci/lean/Interval.lean) prove Conjecture 3.5 and the interval theorem. Use `python -B verify.py --tribonacci` for the full replay and a test of the corrected third denomination.

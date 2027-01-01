@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md)
 
+## 31 December 2026 — Every turn between the extremes
+
+[Every turn between the extremes](results/tribonacci/) proves the shortest-play conjecture in the generalized Zeckendorf game and determines the entire set of lengths from a start of identical units.
+
 ## 31 December 2026 — Longest generalized Zeckendorf games
 
 [Longest generalized Zeckendorf games](results/zeckendorf/) extends the classical uniqueness and lazy factorization theorems to every constant-coefficient generalized k-nacci game, including arbitrary finite input boards.

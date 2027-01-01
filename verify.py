@@ -266,6 +266,9 @@ def main():
         "--zeckendorf", action="store_true", help="verify longest plays and split stabilization for all c and k"
     )
     parser.add_argument(
+        "--tribonacci", action="store_true", help="verify the Tribonacci conjecture and the interval theorem"
+    )
+    parser.add_argument(
         "--staircases", action="store_true", help="build the staircase proofs (mathlib)"
     )
     parser.add_argument(
@@ -341,6 +344,8 @@ def main():
         check_replay("girth-seven", "--recheck", "--negative")
     if args.zeckendorf:
         check_replay("zeckendorf", "--recheck", "--negative")
+    if args.tribonacci:
+        check_replay("tribonacci", "--recheck", "--negative")
     if args.staircases:
         check_replay("staircases", "--many")
         check_replay("staircases")

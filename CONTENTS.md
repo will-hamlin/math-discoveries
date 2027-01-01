@@ -266,6 +266,12 @@ At girth at least seven, a connected well-ve-covered graph on at least two verti
 
 **Generalized Zeckendorf game, §3 extension question.** Any split is safe, followed on a stable board by the lowest legal combine. Every longest play reorders through the same lazy board. With 15 coins it can miss that board in its original order.
 
+### 36. [Every turn between the extremes](results/tribonacci/)
+
+[Proof](results/tribonacci/PROOF.md) · [Lean](results/tribonacci/lean/Audit.lean) · [Source and scope](results/tribonacci/STATUS.md)
+
+**Baird-Smith et al., Conjecture 3.5.** Each proper split costs exactly one extra turn. From units every feasible length occurs in a single interval. Starting with coins in other boxes can leave arbitrarily large gaps.
+
 ## Partitions
 
 ### 4. [Moving one square among any number of staircases](results/staircases/)
